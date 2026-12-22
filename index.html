@@ -2,7 +2,8 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
 <title>컴활 1급 필기 초고속 유기연결 학습기</title>
 <style>
 :root {
@@ -63,21 +64,24 @@
   --shadow: 0 8px 28px rgba(31, 35, 40, 0.14);
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
   margin: 0; padding: 0;
   background: var(--bg); color: var(--text);
-  font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 15px; line-height: 1.55;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px; line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: none; background: none; }
+button:active { transform: scale(0.985); }
 
 /* Header */
 .topbar {
   position: sticky; top: 0; z-index: 40;
-  background: var(--bg-elev);
+  background: color-mix(in srgb, var(--bg-elev) 92%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   padding: 10px 16px;
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
@@ -308,12 +312,12 @@ kbd {
 }
 
 /* Options */
-.opt-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.opt-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 13px; }
 .opt-item {
-  display: flex; align-items: flex-start; gap: 9px;
-  padding: 9px 12px; border-radius: var(--radius-sm);
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 13px; min-height: 44px; border-radius: var(--radius-sm);
   border: 1.5px solid var(--border); background: var(--bg);
-  text-align: left; transition: 0.14s; width: 100%;
+  text-align: left; transition: border-color 0.14s, background 0.14s, transform 0.1s; width: 100%;
 }
 .opt-item.clickable:hover { border-color: var(--accent); background: var(--accent-bg); }
 .opt-item.is-ans {
@@ -325,12 +329,12 @@ kbd {
 .opt-item.is-wrong {
   border-color: var(--red-border); background: var(--red-bg);
 }
-.opt-num { font-weight: 800; flex-shrink: 0; color: var(--text-muted); }
+.opt-num { font-weight: 800; flex-shrink: 0; color: var(--text-muted); margin-top: 1px; }
 .opt-item.is-ans .opt-num { color: var(--green); }
 .opt-item.is-wrong .opt-num { color: var(--red); }
-.opt-body { flex: 1; font-size: 14.2px; line-height: 1.5; word-break: keep-all; }
+.opt-body { flex: 1; font-size: 14.4px; line-height: 1.55; word-break: keep-all; }
 .opt-tag {
-  flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; align-self: center;
 }
 .opt-tag-ans { background: var(--green); color: #fff; }
 .opt-tag-cross { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
@@ -338,37 +342,48 @@ kbd {
 
 /* Explanation Box */
 .exp-toggle-row {
-  display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;
 }
 .exp-toggle-btn {
   font-size: 12.5px; font-weight: 700; color: var(--accent);
-  padding: 3px 8px; border-radius: 6px; background: var(--accent-bg);
+  padding: 5px 10px; border-radius: 7px; background: var(--accent-bg);
 }
 .exp-box {
-  background: var(--bg-soft); border: 1px solid var(--border);
-  border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px;
+  background: var(--bg-soft); border: 1px solid var(--border); border-left: 3.5px solid var(--green);
+  border-radius: var(--radius-sm); padding: 13px 15px; margin-bottom: 10px;
 }
 .exp-box.hidden { display: none; }
 .exp-grid {
-  display: grid; grid-template-columns: 1fr; gap: 10px;
+  display: grid; grid-template-columns: 1fr; gap: 12px;
 }
-.exp-grid.two-col { grid-template-columns: 1.15fr 1fr; }
+.exp-grid.two-col { grid-template-columns: 1.2fr 1fr; }
 .exp-sec-title {
-  font-size: 12px; font-weight: 800; color: var(--green); margin-bottom: 5px;
-  letter-spacing: 0.2px;
+  font-size: 12.5px; font-weight: 800; color: var(--green); margin-bottom: 7px;
+  letter-spacing: 0.2px; display: flex; align-items: center; gap: 5px;
 }
 .exp-sec-title.cross { color: var(--yellow); }
-.exp-text { font-size: 13.8px; line-height: 1.58; margin: 0 0 8px; word-break: keep-all; }
+.exp-text {
+  font-size: 14px; line-height: 1.68; margin: 0 0 10px; word-break: keep-all;
+}
+.exp-text .exp-line { margin-bottom: 5px; }
+.exp-text .exp-line:last-child { margin-bottom: 0; }
+.exp-code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.9em; font-weight: 700;
+  background: var(--bg-card); border: 1px solid var(--border-strong);
+  color: var(--accent); padding: 1px 6px; border-radius: 5px;
+  word-break: break-all;
+}
 .trap-box {
   background: var(--accent-bg); border-left: 3px solid var(--accent);
-  padding: 7px 10px; border-radius: 6px; font-size: 13px; font-weight: 800; color: var(--text);
+  padding: 8px 11px; border-radius: 6px; font-size: 13.2px; font-weight: 700; color: var(--text); line-height: 1.5;
 }
 .cross-item {
   background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: 7px; padding: 7px 10px; margin-bottom: 6px; font-size: 13px;
+  border-radius: 8px; padding: 9px 11px; margin-bottom: 7px; font-size: 13.2px;
 }
 .cross-item:last-child { margin-bottom: 0; }
-.cross-note { margin-bottom: 5px; line-height: 1.45; }
+.cross-note { margin-bottom: 6px; line-height: 1.52; }
 
 /* Related Links */
 .links-row {
@@ -497,37 +512,74 @@ kbd {
   z-index: 82; opacity: 0; pointer-events: none; transition: opacity 0.2s;
 }
 .sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
+.sidebar-footer {
+  display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+  gap: 6px; flex-wrap: wrap;
+}
 .mobile-filter-bar { display: none; }
+.mobile-sec-pill {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
+  padding: 8px 11px; border-radius: var(--radius-sm);
+  background: var(--bg-card); border: 1px solid var(--border);
+  font-size: 13px; font-weight: 700; text-align: left;
+}
+.mobile-sec-pill span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-weight: 600; }
+.scroll-top-btn {
+  position: fixed; right: 18px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 60;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 18px; font-weight: 800;
+  box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity 0.18s, transform 0.18s;
+}
+.scroll-top-btn.show { opacity: 0.94; pointer-events: auto; transform: translateY(0); }
+.drawer-handle { display: none; }
+.omr-toggle-btn { display: none; width: 100%; margin-bottom: 10px; padding: 9px 12px; text-align: center; }
 
 @media (max-width: 900px) {
   .topbar { padding: 8px 10px; gap: 6px; }
   .brand { font-size: 14.5px; margin-right: 0; }
   .brand-badge, #btnHelp, #btnBackup, #btnRestore, .kbd-hint { display: none !important; }
-  .subject-tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
-  .subj-tab { white-space: nowrap; padding: 6px 11px; font-size: 13px; }
+  .subject-tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; scrollbar-width: none; }
+  .subject-tabs::-webkit-scrollbar { display: none; }
+  .subj-tab { white-space: nowrap; padding: 7px 12px; font-size: 13px; min-height: 36px; }
   .topbar-right { gap: 5px; }
-  .switch-wrap { padding: 4px 8px; font-size: 12px; }
+  .switch-wrap { padding: 5px 9px; font-size: 12px; min-height: 34px; }
   .app-shell { grid-template-columns: 1fr; }
-  .mobile-menu-btn { display: inline-flex; padding: 5px 9px; }
+  .mobile-menu-btn { display: inline-flex; padding: 6px 10px; min-height: 34px; align-items: center; }
   .sidebar {
-    position: fixed; left: 0; top: 0; bottom: 0; width: 280px; z-index: 85;
-    height: 100vh; transform: translateX(-100%); transition: transform 0.2s;
-    box-shadow: var(--shadow);
+    position: fixed; left: 0; top: 0; bottom: 0; width: min(300px, 85vw); z-index: 85;
+    height: 100dvh; transform: translateX(-100%); transition: transform 0.22s ease;
+    box-shadow: var(--shadow); padding-bottom: calc(28px + env(safe-area-inset-bottom));
   }
   .sidebar.mobile-open { transform: translateX(0); }
-  .main-area { padding: 10px 10px 60px; }
-  .mobile-filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .sidebar-footer { display: flex; }
+  .main-area { padding: 10px 10px calc(76px + env(safe-area-inset-bottom)); }
+  .mobile-filter-bar { display: flex; align-items: stretch; gap: 6px; margin-bottom: 10px; }
   .filter-panel.mobile-collapsed { display: none; }
   .cs-body { grid-template-columns: 1fr; }
   .exp-grid.two-col { grid-template-columns: 1fr; }
   .score-cards { grid-template-columns: repeat(2, 1fr); }
-  .q-card { padding: 13px 13px; }
+  .q-card { padding: 14px 13px; margin-bottom: 12px; }
+  .q-text { font-size: 15px; line-height: 1.62; }
+  .opt-item { padding: 11px 11px; min-height: 46px; }
+  .opt-body { font-size: 14.2px; }
+  .status-btns { width: 100%; justify-content: flex-end; margin-top: 4px; }
+  .st-btn { padding: 6px 11px; min-height: 34px; font-size: 12.5px; }
+  .mock-bar { top: 88px; padding: 10px 11px; gap: 7px; }
+  .omr-toggle-btn { display: block; }
+  .omr-grid.mobile-omr-collapsed { display: none; }
   .drawer {
-    top: auto; left: 0; right: 0; bottom: 0; width: 100vw; height: 92vh;
+    top: auto; left: 0; right: 0; bottom: 0; width: 100vw; height: 90dvh;
     border-left: none; border-top: 1px solid var(--border);
-    border-radius: 16px 16px 0 0; transform: translateY(100%);
+    border-radius: 18px 18px 0 0; transform: translateY(100%);
+    padding-bottom: env(safe-area-inset-bottom);
   }
   .drawer.open { transform: translateY(0); }
+  .drawer-handle {
+    display: block; width: 40px; height: 4px; border-radius: 999px;
+    background: var(--border-strong); margin: 8px auto 2px; flex-shrink: 0;
+  }
+  .scroll-top-btn { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); }
 }
 </style>
 </head>
@@ -566,16 +618,20 @@ kbd {
       <span id="sidebarOverallPct">0%</span>
     </div>
     <div id="sectionList"></div>
+    <div class="sidebar-footer">
+      <button class="icon-btn" id="btnBackupMobile" style="flex:1">💾 백업</button>
+      <button class="icon-btn" id="btnRestoreMobile" style="flex:1">📂 복원</button>
+    </div>
   </aside>
 
   <main class="main-area" id="mainArea">
     <!-- Study Mode Container -->
     <div id="studyView">
-      <section class="cheatsheet" id="cheatsheetBox"></section>
-
       <div class="mobile-filter-bar">
-        <button class="icon-btn" id="btnFilterToggle" style="flex:1;text-align:center">🎛️ 필터 · 검색 열기</button>
+        <button class="mobile-sec-pill" id="btnMobileSecPill"><strong id="mobileSecCode">S2-01</strong><span id="mobileSecTitle">섹션 선택</span></button>
+        <button class="icon-btn" id="btnFilterToggle" style="white-space:nowrap">🎛️ 필터</button>
       </div>
+      <section class="cheatsheet" id="cheatsheetBox"></section>
       <section class="filter-panel mobile-collapsed" id="filterPanel">
         <div class="filter-row">
           <div class="switch-wrap on" id="toggleCompress">
@@ -599,7 +655,12 @@ kbd {
           </div>
         </div>
         <div class="filter-row">
-          <input type="search" class="search-input" id="searchInput" placeholder="문제, 보기, 해설, 3초 공식, 문항ID 검색...">
+          <input type="search" class="search-input" id="searchInput" placeholder="문제, 보기, 해설, 3초 공식, 문항ID 검색 (예: -7, 기본키)...">
+          <div class="switch-wrap" id="toggleGlobalSearch" title="켜면 현재 섹션뿐 아니라 전 과목 1,860문항에서 검색합니다">
+            <span>🌐 전체 검색</span>
+            <span class="switch-dot"></span>
+          </div>
+          <button class="icon-btn" id="btnResetFilters" style="display:none">↺ 필터 초기화</button>
         </div>
         <div class="kw-bar" id="kwBar"></div>
       </section>
@@ -625,7 +686,8 @@ kbd {
         <button class="primary-btn" id="btnMockSubmit" style="margin-left:auto">채점 및 제출</button>
       </div>
       <div id="mockScoreBoard" style="display:none"></div>
-      <div class="omr-grid" id="mockOmr"></div>
+      <button class="icon-btn omr-toggle-btn" id="btnOmrToggle">📋 OMR 답안표 펼치기 (60문항)</button>
+      <div class="omr-grid mobile-omr-collapsed" id="mockOmr"></div>
       <div id="mockQuestions"></div>
     </div>
   </main>
@@ -634,10 +696,11 @@ kbd {
 <!-- Drawer -->
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-handle"></div>
   <div class="drawer-head">
     <button class="icon-btn" id="btnDrawerBack" style="display:none">← 이전 문제</button>
     <div class="drawer-title" id="drawerTitle">연관 기출 보기</div>
-    <button class="icon-btn" id="btnDrawerClose">✕ 닫기 (Esc)</button>
+    <button class="icon-btn" id="btnDrawerClose">✕ 닫기</button>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
@@ -647,6 +710,7 @@ kbd {
   <button class="lightbox-close" id="btnImgClose">✕ 닫기 (Esc)</button>
   <img class="lightbox-img" id="imgModalTarget" src="" alt="확대 이미지">
 </div>
+<button class="scroll-top-btn" id="btnScrollTop" title="맨 위로" aria-label="맨 위로">↑</button>
 <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
 <!-- Shortcut Help Modal -->
@@ -695,6 +759,7 @@ kbd {
     statusFilter: "all",
     kw: "ALL",
     search: "",
+    globalSearch: false,
     csOpen: true,
     focusIdx: 0,
     visibleLimit: 60,
@@ -729,6 +794,15 @@ kbd {
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+  function fmtExp(str) {
+    if (!str) return "";
+    return String(str).split("\n").map(line => {
+      let s = esc(line);
+      s = s.replace(/`([^`]+)`/g, '<code class="exp-code">$1</code>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      return '<div class="exp-line">' + s + '</div>';
+    }).join("");
   }
   function fmtIdLabel(id) {
     return "[" + id + "번]";
@@ -783,6 +857,13 @@ kbd {
 
     const overallPct = totalBase ? Math.round((totalDone / totalBase) * 100) : 0;
     document.getElementById("sidebarOverallPct").textContent = `완료 ${overallPct}%`;
+    const curSec = secs.find(s => s.code === state.section) || secs[0];
+    if (curSec) {
+      const mc = document.getElementById("mobileSecCode");
+      const mt = document.getElementById("mobileSecTitle");
+      if (mc) mc.textContent = curSec.code;
+      if (mt) mt.textContent = curSec.title;
+    }
     const listEl = document.getElementById("sectionList");
     listEl.innerHTML = html;
     listEl.querySelectorAll(".sec-item").forEach(btn => {
@@ -861,11 +942,16 @@ kbd {
   // Filtering & Sorting
   function computeFilteredItems() {
     const q = state.search.trim().toLowerCase();
+    const useGlobal = state.globalSearch && q.length > 0;
+    const hasActiveFilter = !!(q || state.statusFilter !== "all" || state.kw !== "ALL" || state.globalSearch);
+    const resetBtn = document.getElementById("btnResetFilters");
+    if (resetBtn) resetBtn.style.display = hasActiveFilter ? "inline-flex" : "none";
+
     let list = DATA.items.filter(it => {
-      if (it.c !== state.section) return false;
+      if (!useGlobal && it.c !== state.section) return false;
       if (state.compress && !it.is_rep) return false;
       if (state.hideSkip && it.priority === "SKIP") return false;
-      if (state.kw !== "ALL" && it.kw !== state.kw) return false;
+      if (!useGlobal && state.kw !== "ALL" && it.kw !== state.kw) return false;
 
       const st = state.progress[it.id] || "";
       if (state.statusFilter === "unchecked" && st !== "") return false;
@@ -873,7 +959,7 @@ kbd {
       if (state.statusFilter === "core" && it.priority !== "CORE") return false;
 
       if (q) {
-        const hay = [it.id, it.kw, it.q, it.tbl || "", it.ans_exp || "", it.trap || "", ...(it.opt || [])]
+        const hay = [it.id, it.c, it.kw, it.q, it.tbl || "", it.ans_exp || "", it.trap || "", ...(it.opt || [])]
           .join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -931,7 +1017,7 @@ kbd {
           tag = `<span class="opt-tag opt-tag-wrong">오답</span>`;
         } else if (isCross) {
           cls += " is-cross";
-          tag = `<span class="opt-tag opt-tag-cross">📌 타기출 정답</span>`;
+          tag = `<span class="opt-tag opt-tag-cross" title="이 문제에서는 오답이지만, 다른 기출에서 핵심 출제되는 지문입니다">📌 타기출 핵심지문</span>`;
         }
       } else {
         cls += " clickable";
@@ -956,7 +1042,7 @@ kbd {
           <div class="exp-sec-title cross">📌 같이 외울 고가치 지문</div>
           ${item.cross_opts.map(co => `
             <div class="cross-item">
-              <div class="cross-note"><strong>${CIRCLED[(co.opt_idx || 1) - 1]}</strong> ${esc(co.note)}</div>
+              <div class="cross-note"><strong>${CIRCLED[(co.opt_idx || 1) - 1]}</strong> ${fmtExp(co.note)}</div>
               <div style="display:flex;flex-wrap:wrap;gap:5px">
                 ${(co.links || []).map(lid => `<button class="link-chip" data-open-id="${lid}">${fmtIdLabel(lid)}</button>`).join("")}
               </div>
@@ -967,8 +1053,8 @@ kbd {
         <div class="exp-grid ${hasCross ? "two-col" : ""}">
           <div>
             <div class="exp-sec-title">💡 정답 핵심 (${CIRCLED[(item.ans || 1) - 1]})</div>
-            <p class="exp-text">${esc(item.ans_exp)}</p>
-            ${item.trap ? `<div class="trap-box">⚡ 3초 컷: ${esc(item.trap)}</div>` : ""}
+            <div class="exp-text">${fmtExp(item.ans_exp)}</div>
+            ${item.trap ? `<div class="trap-box">⚡ 3초 컷: ${fmtExp(item.trap)}</div>` : ""}
           </div>
           ${crossHtml}
         </div>`;
@@ -990,6 +1076,7 @@ kbd {
     return `
       <div class="q-meta">
         <span class="badge badge-id">${fmtIdLabel(item.id)}</span>
+        ${state.globalSearch && state.search.trim() ? `<span class="badge" style="background:var(--accent-bg);color:var(--accent)">${esc(item.c)}</span>` : ""}
         <span class="badge badge-kw">${esc(item.kw)}</span>
         ${freqBadge}
         ${prioBadge}
@@ -1297,10 +1384,15 @@ kbd {
     document.getElementById("sidebar").classList.remove("mobile-open");
     document.getElementById("sidebarBackdrop").classList.remove("open");
   }
+  function openMobileSidebar() {
+    document.getElementById("sidebar").classList.add("mobile-open");
+    document.getElementById("sidebarBackdrop").classList.add("open");
+  }
   document.getElementById("btnMobileMenu").addEventListener("click", () => {
     const open = document.getElementById("sidebar").classList.toggle("mobile-open");
     document.getElementById("sidebarBackdrop").classList.toggle("open", open);
   });
+  document.getElementById("btnMobileSecPill").addEventListener("click", openMobileSidebar);
   document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
   document.getElementById("sectionList").addEventListener("click", e => {
     if (e.target.closest(".sec-item")) closeMobileSidebar();
@@ -1308,8 +1400,41 @@ kbd {
   document.getElementById("btnFilterToggle").addEventListener("click", () => {
     const fp = document.getElementById("filterPanel");
     const collapsed = fp.classList.toggle("mobile-collapsed");
-    document.getElementById("btnFilterToggle").textContent = collapsed ? "🎛️ 필터 · 검색 열기" : "▲ 필터 · 검색 접기";
+    document.getElementById("btnFilterToggle").textContent = collapsed ? "🎛️ 필터" : "▲ 접기";
   });
+  document.getElementById("toggleGlobalSearch").addEventListener("click", () => {
+    state.globalSearch = !state.globalSearch;
+    document.getElementById("toggleGlobalSearch").classList.toggle("on", state.globalSearch);
+    state.focusIdx = 0;
+    state.visibleLimit = 60;
+    renderQuestions();
+    showToast(state.globalSearch ? "🌐 전체 1,860문항 검색 켜짐" : "현재 섹션 내 검색");
+  });
+  document.getElementById("btnResetFilters").addEventListener("click", () => {
+    state.search = "";
+    state.statusFilter = "all";
+    state.kw = "ALL";
+    state.globalSearch = false;
+    document.getElementById("searchInput").value = "";
+    document.getElementById("toggleGlobalSearch").classList.remove("on");
+    document.querySelectorAll("#statusFilterGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.st === "all"));
+    state.focusIdx = 0;
+    state.visibleLimit = 60;
+    renderKwBar();
+    renderQuestions();
+  });
+  document.getElementById("btnOmrToggle").addEventListener("click", () => {
+    const omr = document.getElementById("mockOmr");
+    const collapsed = omr.classList.toggle("mobile-omr-collapsed");
+    document.getElementById("btnOmrToggle").textContent = collapsed ? "📋 OMR 답안표 펼치기 (60문항)" : "▲ OMR 답안표 접기";
+  });
+  document.getElementById("btnBackupMobile").addEventListener("click", () => document.getElementById("btnBackup").click());
+  document.getElementById("btnRestoreMobile").addEventListener("click", () => document.getElementById("btnRestore").click());
+  const scrollBtn = document.getElementById("btnScrollTop");
+  window.addEventListener("scroll", () => {
+    scrollBtn.classList.toggle("show", window.scrollY > 360);
+  }, { passive: true });
+  scrollBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   // Modals
   document.getElementById("imgModal").addEventListener("click", () => {
