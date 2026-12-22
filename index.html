@@ -425,6 +425,168 @@ mark.hl {
 }
 .app-shell.no-sidebar .sidebar { display: none; }
 
+/* In-list Visual Category Divider ("여기부터 다른 영역") */
+.kw-divider {
+  margin-top: var(--s-6);
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-solid);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  scroll-margin-top: calc(var(--topbar-h) + 56px);
+}
+.kw-divider:first-child { margin-top: 0; }
+.kw-divider.done { border-left-color: var(--green-solid); }
+.kw-div-left {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.kw-div-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+}
+.kw-divider.done .kw-div-num {
+  color: var(--green);
+  background: var(--green-bg);
+}
+.kw-div-title {
+  font-size: var(--text-md);
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.kw-div-meta {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.kw-div-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-shrink: 0;
+}
+.kw-done-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--green);
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+}
+.resume-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.resume-chip:hover {
+  background: var(--accent-solid);
+  color: #fff;
+}
+.badge-last {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+/* Similar-Question Cluster Visuals (Lead vs Connected Similar Children) */
+.q-card.cluster-lead {
+  border-left: 4px solid var(--accent-solid);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-bg) 42%, var(--bg-card)) 0%, var(--bg-card) 140px);
+  margin-top: var(--s-2);
+}
+.kw-divider + .q-card.cluster-lead,
+.q-card.cluster-lead:first-child {
+  margin-top: 0;
+}
+.q-card.cluster-child {
+  position: relative;
+  margin-left: 28px;
+  margin-top: -6px;
+  border-left: 3px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg-subtle) 35%, var(--bg-card));
+}
+.q-card.cluster-child.rel-same {
+  border-left-color: var(--amber-border);
+}
+.q-card.cluster-child::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: -12px;
+  bottom: -12px;
+  width: 2px;
+  background: var(--border-strong);
+  pointer-events: none;
+}
+.q-card.cluster-child.cluster-child-last::before {
+  bottom: auto;
+  height: 38px;
+}
+.q-card.cluster-child::after {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 24px;
+  width: 14px;
+  height: 2px;
+  background: var(--border-strong);
+  pointer-events: none;
+}
+.badge-lead {
+  background: var(--accent-solid);
+  color: #fff;
+  border: 1px solid var(--accent-solid);
+}
+.badge-child-sim {
+  background: var(--purple-bg);
+  color: var(--purple);
+  border: 1px solid color-mix(in srgb, var(--purple) 40%, transparent);
+}
+.badge-child-same {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 1px solid var(--amber-border);
+}
+.cluster-toggle-btn {
+  margin-left: auto;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.cluster-toggle-btn:hover {
+  background: var(--accent-solid);
+  color: #fff;
+}
+
 .sidebar {
   background: var(--bg-elev);
   border-right: 1px solid var(--border);
@@ -1711,6 +1873,13 @@ kbd {
     padding: var(--s-4);
     border-radius: var(--r-md);
   }
+  .q-card.cluster-child {
+    margin-left: 16px;
+    margin-top: -4px;
+  }
+  .q-card.cluster-child::before { left: -11px; }
+  .q-card.cluster-child::after { left: -11px; width: 9px; }
+  .cluster-toggle-btn { height: 32px; padding: 0 12px; font-size: 12px; }
   .q-text { font-size: 15.5px; }
   .opt-item {
     min-height: 48px;
@@ -1825,7 +1994,7 @@ kbd {
    ===================================================================== */
 @media print {
   body { background: #fff !important; color: #000 !important; }
-  .topbar, .sidebar, .bottom-nav, .filter-panel, .mobile-toolbar, .scroll-top-btn, .toast, .drawer, .drawer-backdrop, .sidebar-backdrop, .modal-backdrop, .mode-banner, .status-btns, .opt-strike-btn, .load-more-wrap, .exp-toggle-row, .flag-btn { display: none !important; }
+  .topbar, .sidebar, .bottom-nav, .filter-panel, .mobile-toolbar, .scroll-top-btn, .toast, .drawer, .drawer-backdrop, .sidebar-backdrop, .modal-backdrop, .mode-banner, .status-btns, .opt-strike-btn, .load-more-wrap, .exp-toggle-row, .flag-btn, .resume-chip, .cluster-toggle-btn { display: none !important; }
   .app-shell { display: block !important; }
   .main-area { max-width: 100% !important; padding: 0 !important; }
   .q-card, .cheatsheet { background: #fff !important; color: #000 !important; border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; margin-bottom: 12px; }
@@ -1922,6 +2091,7 @@ kbd {
             <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
           </button>
           <select class="select-box" id="sortSelect" aria-label="정렬 기준">
+            <option value="cluster" selected>유사 문제 묶음 (대표+유사)</option>
             <option value="freq">빈출순 (많이 나온 순)</option>
             <option value="latest">최신 기출순</option>
             <option value="round">과거 회차순</option>
@@ -1950,7 +2120,10 @@ kbd {
 
       <!-- Result Bar -->
       <div class="result-bar">
-        <span class="tnum" id="resultCount">0문항</span>
+        <div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="tnum" id="resultCount">0문항</span>
+          <button class="resume-chip" id="btnResumeLast" style="display:none" title="이 단원에서 마지막으로 보던 문제로 바로 이동"></button>
+        </div>
         <div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">
           <button class="btn btn-ghost" id="btnToggleAllExp" style="height:30px;font-size:12px">해설 모두 접기</button>
           <span class="kbd-hint desktop-only">
@@ -2057,6 +2230,7 @@ kbd {
   const FONT_KEY = "comhwal_study_font_v1";
   const STATE_KEY = "comhwal_study_state_v1";
   const DAILY_KEY = "comhwal_study_daily_v1";
+  const LASTSEEN_KEY = "comhwal_study_lastseen_v1";
 
   function todayStr() {
     const d = new Date();
@@ -2085,7 +2259,12 @@ kbd {
     quizMode: false,
     compress: typeof savedMeta.compress === "boolean" ? savedMeta.compress : true,
     hideSkip: typeof savedMeta.hideSkip === "boolean" ? savedMeta.hideSkip : true,
-    sort: "freq",
+    sort: "cluster",
+    collapsedKws: {},
+    collapsedBundles: {},
+    clusterMeta: new Map(),
+    kwGroups: [],
+    lastSeen: loadJSON(LASTSEEN_KEY, {}),
     shuffleSeed: 1,
     shuffleMap: {},
     statusFilter: "all",
@@ -2120,6 +2299,33 @@ kbd {
       compress: state.compress,
       hideSkip: state.hideSkip
     });
+  }
+  function markLastSeen(qid) {
+    if (!qid || state.subject === "mock") return;
+    const it = DATA.itemsById[qid];
+    const sec = it ? it.c : state.section;
+    if (state.lastSeen[sec] === qid) return;
+    state.lastSeen[sec] = qid;
+    saveJSON(LASTSEEN_KEY, state.lastSeen);
+    if (sec === state.section) {
+      document.querySelectorAll("#questionList .badge-last").forEach(el => el.remove());
+      const card = document.querySelector(`#questionList .q-card[data-qid="${CSS.escape(qid)}"]`);
+      if (card) {
+        const meta = card.querySelector(".q-meta");
+        if (meta && !meta.querySelector(".badge-last")) {
+          const b = document.createElement("span");
+          b.className = "badge badge-last";
+          b.textContent = "📍 최근 본 문제";
+          const toggle = meta.querySelector(".cluster-toggle-btn");
+          if (toggle) meta.insertBefore(b, toggle); else meta.appendChild(b);
+        }
+      }
+    }
+    updateResumeChip();
+  }
+  function isClusterMode() {
+    const useGlobal = state.globalSearch && state.search.trim().length > 0;
+    return state.sort === "cluster" && !useGlobal;
   }
   function bumpDaily() {
     const t = todayStr();
@@ -2360,8 +2566,102 @@ kbd {
       return true;
     });
 
-    if (state.sort === "freq") {
-      list.sort((a, b) => (b.freq - a.freq) || (fileOrderIndex(a.file) - fileOrderIndex(b.file)) || (a.num - b.num));
+    const byFreqLatest = (a, b) => (b.freq - a.freq) || (fileOrderIndex(a.file) - fileOrderIndex(b.file)) || (a.num - b.num);
+    state.clusterMeta = new Map();
+
+    if (state.sort === "cluster") {
+      const byKw = new Map();
+      list.forEach(it => {
+        const key = useGlobal ? (it.c + " · " + it.kw) : (it.kw || "기타");
+        if (!byKw.has(key)) byKw.set(key, []);
+        byKw.get(key).push(it);
+      });
+      const groups = Array.from(byKw.entries()).map(([kw, arr]) => ({
+        kw,
+        arr,
+        sumFreq: arr.reduce((acc, x) => acc + (x.freq || 1), 0)
+      }));
+      groups.sort((a, b) => (b.sumFreq - a.sumFreq) || (b.arr.length - a.arr.length) || a.kw.localeCompare(b.kw, "ko"));
+      const ordered = [];
+      let bundleSeq = 0;
+      groups.forEach(g => {
+        const sorted = g.arr.slice().sort(byFreqLatest);
+        const idMap = new Map(sorted.map(x => [x.id, x]));
+        const sameAdj = new Map(sorted.map(x => [x.id, new Set()]));
+        const simAdj = new Map(sorted.map(x => [x.id, new Set()]));
+        const resolveTarget = lid => {
+          if (idMap.has(lid)) return lid;
+          if (state.compress) {
+            const target = DATA.itemsById[lid];
+            if (target && target.dup_of && idMap.has(target.dup_of)) return target.dup_of;
+          }
+          return null;
+        };
+        sorted.forEach(x => {
+          (x.same_links || []).forEach(lid => {
+            const t = resolveTarget(lid);
+            if (t && t !== x.id) {
+              sameAdj.get(x.id).add(t);
+              sameAdj.get(t).add(x.id);
+            }
+          });
+          (x.sim_links || []).forEach(lid => {
+            const t = resolveTarget(lid);
+            if (t && t !== x.id) {
+              simAdj.get(x.id).add(t);
+              simAdj.get(t).add(x.id);
+            }
+          });
+        });
+        const visited = new Set();
+        sorted.forEach(seed => {
+          if (visited.has(seed.id)) return;
+          visited.add(seed.id);
+          const sameKids = Array.from(sameAdj.get(seed.id) || [])
+            .filter(nid => !visited.has(nid))
+            .map(nid => idMap.get(nid))
+            .sort(byFreqLatest);
+          sameKids.forEach(k => visited.add(k.id));
+          const simKids = Array.from(simAdj.get(seed.id) || [])
+            .filter(nid => !visited.has(nid))
+            .map(nid => idMap.get(nid))
+            .sort(byFreqLatest);
+          simKids.forEach(k => visited.add(k.id));
+          const kids = [
+            ...sameKids.map(item => ({ item, rel: "same" })),
+            ...simKids.map(item => ({ item, rel: "sim" }))
+          ];
+          ordered.push(seed);
+          if (kids.length > 0) {
+            bundleSeq += 1;
+            const bundleKey = state.section + "::" + seed.id;
+            state.clusterMeta.set(seed.id, {
+              role: "lead",
+              bundleNum: bundleSeq,
+              childCount: kids.length,
+              bundleKey
+            });
+            kids.forEach((k, idx) => {
+              ordered.push(k.item);
+              state.clusterMeta.set(k.item.id, {
+                role: "child",
+                bundleNum: bundleSeq,
+                childIdx: idx + 1,
+                childTotal: kids.length,
+                rel: k.rel,
+                leadId: seed.id,
+                bundleKey,
+                isLastChild: idx === kids.length - 1
+              });
+            });
+          } else {
+            state.clusterMeta.set(seed.id, { role: "solo" });
+          }
+        });
+      });
+      return ordered;
+    } else if (state.sort === "freq") {
+      list.sort(byFreqLatest);
     } else if (state.sort === "latest") {
       list.sort((a, b) => (fileOrderIndex(a.file) - fileOrderIndex(b.file)) || (a.num - b.num));
     } else if (state.sort === "shuffle") {
@@ -2475,13 +2775,29 @@ kbd {
       `<button class="link-chip" data-open-id="${lid}" title="유사 기출 보기">🔗 ${fmtIdLabel(lid)}</button>`
     ).join("");
 
+    const isLastSeen = !isDrawer && state.lastSeen[item.c] === item.id;
+    const cMeta = (!isDrawer && isClusterMode()) ? state.clusterMeta.get(item.id) : null;
+    let clusterBadge = "";
+    let clusterToggle = "";
+    if (cMeta && cMeta.role === "lead") {
+      const isCol = !!state.collapsedBundles[cMeta.bundleKey];
+      clusterBadge = `<span class="badge badge-lead tnum">★ 대표 #${cMeta.bundleNum} · 유사 ${cMeta.childCount}문항</span>`;
+      clusterToggle = `<button type="button" class="cluster-toggle-btn" data-toggle-bundle="${esc(cMeta.bundleKey)}">${isCol ? `유사 ${cMeta.childCount}문항 펼치기 ▼` : "유사 접기 ▲"}</button>`;
+    } else if (cMeta && cMeta.role === "child") {
+      const relCls = cMeta.rel === "same" ? "badge-child-same" : "badge-child-sim";
+      const relLbl = cMeta.rel === "same" ? "동일" : "유사";
+      clusterBadge = `<span class="badge ${relCls} tnum">↳ #${cMeta.bundleNum} ${relLbl} ${cMeta.childIdx}/${cMeta.childTotal}</span>`;
+    }
     return `
       <div class="q-meta">
+        ${clusterBadge}
         <span class="badge badge-id">${fmtIdLabel(item.id)}</span>
         ${state.globalSearch && state.search.trim() ? `<span class="badge badge-sec">${esc(item.c)}</span>` : ""}
         <span class="badge badge-kw">${esc(item.kw)}</span>
         ${freqBadge}
         ${prioBadge}
+        ${isLastSeen ? `<span class="badge badge-last">📍 최근 본 문제</span>` : ""}
+        ${clusterToggle}
       </div>
       <div class="q-text">${hlEsc(item.q)}</div>
       ${item.tbl ? `<pre class="tbl-box">${esc(item.tbl)}</pre>` : ""}
@@ -2509,12 +2825,41 @@ kbd {
       </div>`;
   }
 
+  function buildKwGroupsMeta(items) {
+    const map = new Map();
+    items.forEach((it, idx) => {
+      const kw = it.kw || "기타";
+      if (!map.has(kw)) map.set(kw, { kw, firstIdx: idx, count: 0, done: 0 });
+      const g = map.get(kw);
+      g.count += 1;
+      if (state.progress[it.id] === "ok") g.done += 1;
+    });
+    return Array.from(map.values()).map((g, i) => ({ ...g, order: i + 1 }));
+  }
+
+  function updateResumeChip() {
+    const btn = document.getElementById("btnResumeLast");
+    if (!btn) return;
+    const useGlobal = state.globalSearch && state.search.trim().length > 0;
+    if (useGlobal || state.subject === "mock") { btn.style.display = "none"; return; }
+    const lastId = state.lastSeen[state.section];
+    if (!lastId) { btn.style.display = "none"; return; }
+    const idx = state.filteredItems.findIndex(it => it.id === lastId);
+    if (idx === -1) { btn.style.display = "none"; return; }
+    btn.textContent = `📍 이어보기 ${fmtIdLabel(lastId)}`;
+    btn.style.display = "inline-flex";
+  }
+
   function renderQuestions() {
     state.filteredItems = computeFilteredItems();
     const total = state.filteredItems.length;
     const scopeLabel = state.globalSearch && state.search.trim() ? "전 과목 검색" : state.section;
     document.getElementById("resultCount").textContent =
       `${scopeLabel} · 표시 ${Math.min(state.visibleLimit, total)} / ${total}문항`;
+
+    const clusterOn = isClusterMode();
+    state.kwGroups = clusterOn ? buildKwGroupsMeta(state.filteredItems) : [];
+    updateResumeChip();
 
     const container = document.getElementById("questionList");
     if (total === 0) {
@@ -2542,18 +2887,61 @@ kbd {
     }
 
     if (state.focusIdx >= total) state.focusIdx = 0;
-    const slice = state.filteredItems.slice(0, state.visibleLimit);
-    container.innerHTML = slice.map((item, idx) => {
+    let sliceEnd = Math.min(state.visibleLimit, total);
+    if (clusterOn && sliceEnd < total) {
+      while (sliceEnd < total) {
+        const nextMeta = state.clusterMeta.get(state.filteredItems[sliceEnd].id);
+        if (nextMeta && nextMeta.role === "child") sliceEnd += 1;
+        else break;
+      }
+    }
+    state.lastSliceEnd = sliceEnd;
+    document.getElementById("resultCount").textContent =
+      `${scopeLabel} · 표시 ${sliceEnd} / ${total}문항`;
+    const slice = state.filteredItems.slice(0, sliceEnd);
+    const grpByKw = new Map(state.kwGroups.map(g => [g.kw, g]));
+    let lastKw = null;
+    const chunks = [];
+    slice.forEach((item, idx) => {
+      const kw = item.kw || "기타";
+      const colKey = state.section + "::" + kw;
+      const isCollapsed = clusterOn && !!state.collapsedKws[colKey];
+      if (clusterOn && kw !== lastKw) {
+        lastKw = kw;
+        const g = grpByKw.get(kw);
+        const isDone = g && g.count > 0 && g.done === g.count;
+        chunks.push(`
+          <div class="kw-divider ${isDone ? "done" : ""}" id="kw-grp-${g ? g.order : 0}" data-kw="${esc(kw)}">
+            <div class="kw-div-left">
+              <span class="kw-div-num tnum">${String(g ? g.order : 0).padStart(2, "0")}</span>
+              <span class="kw-div-title">${esc(kw)}</span>
+              <span class="kw-div-meta tnum">총 ${g ? g.count : 0}문항 · 완벽 ${g ? g.done : 0}/${g ? g.count : 0}</span>
+            </div>
+            <div class="kw-div-actions">
+              ${isDone ? `<span class="kw-done-badge">✓ 완료</span>` : ""}
+              <button type="button" class="btn btn-ghost" data-toggle-kw="${esc(kw)}" style="height:28px;padding:0 8px;font-size:12px">${isCollapsed ? "펼치기 ▼" : "접기 ▲"}</button>
+            </div>
+          </div>`);
+      }
+      if (isCollapsed) return;
+      const cMeta = clusterOn ? state.clusterMeta.get(item.id) : null;
+      if (cMeta && cMeta.role === "child" && state.collapsedBundles[cMeta.bundleKey]) return;
       const cls = ["q-card"];
       if (idx === state.focusIdx) cls.push("focused");
       if (item.priority === "SKIP") cls.push("skip-card");
-      return `<article class="${cls.join(" ")}" data-idx="${idx}" data-qid="${item.id}">${buildCardInnerHTML(item, { isDrawer: false })}</article>`;
-    }).join("");
+      if (cMeta && cMeta.role === "lead") cls.push("cluster-lead");
+      else if (cMeta && cMeta.role === "child") {
+        cls.push("cluster-child", cMeta.rel === "same" ? "rel-same" : "rel-sim");
+        if (cMeta.isLastChild) cls.push("cluster-child-last");
+      }
+      chunks.push(`<article class="${cls.join(" ")}" data-idx="${idx}" data-qid="${item.id}">${buildCardInnerHTML(item, { isDrawer: false })}</article>`);
+    });
+    container.innerHTML = chunks.join("");
 
     const moreWrap = document.getElementById("loadMoreWrap");
-    if (total > state.visibleLimit) {
+    if (total > sliceEnd) {
       moreWrap.style.display = "flex";
-      document.getElementById("btnLoadMore").textContent = `더 보기 (${total - state.visibleLimit}문항 남음)`;
+      document.getElementById("btnLoadMore").textContent = `더 보기 (${total - sliceEnd}문항 남음)`;
     } else {
       moreWrap.style.display = "none";
     }
@@ -2563,6 +2951,31 @@ kbd {
     const card = document.querySelector(`#questionList .q-card[data-qid="${CSS.escape(qid)}"]`);
     const item = DATA.itemsById[qid];
     if (card && item) card.innerHTML = buildCardInnerHTML(item, { isDrawer: false });
+    if (isClusterMode() && item) {
+      state.kwGroups = buildKwGroupsMeta(state.filteredItems);
+      const g = state.kwGroups.find(x => x.kw === (item.kw || "기타"));
+      if (g) {
+        const divEl = document.getElementById("kw-grp-" + g.order);
+        if (divEl) {
+          const isDone = g.count > 0 && g.done === g.count;
+          divEl.classList.toggle("done", isDone);
+          const meta = divEl.querySelector(".kw-div-meta");
+          if (meta) meta.textContent = `총 ${g.count}문항 · 완벽 ${g.done}/${g.count}`;
+          const actions = divEl.querySelector(".kw-div-actions");
+          if (actions) {
+            const existing = actions.querySelector(".kw-done-badge");
+            if (isDone && !existing) {
+              const badge = document.createElement("span");
+              badge.className = "kw-done-badge";
+              badge.textContent = "✓ 완료";
+              actions.prepend(badge);
+            } else if (!isDone && existing) {
+              existing.remove();
+            }
+          }
+        }
+      }
+    }
   }
 
   function renderAllStudy() {
@@ -2572,9 +2985,22 @@ kbd {
     renderQuestions();
   }
 
+  function isItemHiddenByCollapse(item) {
+    if (!isClusterMode() || !item) return false;
+    if (state.collapsedKws[state.section + "::" + (item.kw || "기타")]) return true;
+    const cMeta = state.clusterMeta.get(item.id);
+    if (cMeta && cMeta.role === "child" && state.collapsedBundles[cMeta.bundleKey]) return true;
+    return false;
+  }
+
   function setFocus(newIdx, scroll) {
     if (!state.filteredItems.length) return;
+    const dir = newIdx >= state.focusIdx ? 1 : -1;
     newIdx = Math.max(0, Math.min(state.filteredItems.length - 1, newIdx));
+    while (newIdx >= 0 && newIdx < state.filteredItems.length && isItemHiddenByCollapse(state.filteredItems[newIdx])) {
+      newIdx += dir;
+    }
+    if (newIdx < 0 || newIdx >= state.filteredItems.length) return;
     if (newIdx >= state.visibleLimit) {
       state.visibleLimit = newIdx + 30;
       renderQuestions();
@@ -2609,6 +3035,7 @@ kbd {
       state.progress[qid] = val;
       bumpDaily();
     }
+    markLastSeen(qid);
     haptic(8);
     saveProgress();
     renderSidebar();
@@ -2655,6 +3082,23 @@ kbd {
 
   // Card event delegation
   function handleCardInteraction(e, isDrawer) {
+    const bundleToggleBtn = e.target.closest("[data-toggle-bundle]");
+    if (bundleToggleBtn && !isDrawer) {
+      const bKey = bundleToggleBtn.dataset.toggleBundle;
+      if (state.collapsedBundles[bKey]) delete state.collapsedBundles[bKey];
+      else state.collapsedBundles[bKey] = true;
+      renderQuestions();
+      return;
+    }
+    const kwToggleBtn = e.target.closest("[data-toggle-kw]");
+    if (kwToggleBtn && !isDrawer) {
+      const kw = kwToggleBtn.dataset.toggleKw;
+      const colKey = state.section + "::" + kw;
+      if (state.collapsedKws[colKey]) delete state.collapsedKws[colKey];
+      else state.collapsedKws[colKey] = true;
+      renderQuestions();
+      return;
+    }
     const strikeBtn = e.target.closest("[data-strike-qid]");
     if (strikeBtn && !isDrawer) {
       const key = strikeBtn.dataset.strikeQid + ":" + strikeBtn.dataset.strikeOpt;
@@ -2677,6 +3121,7 @@ kbd {
     const expBtn = e.target.closest("[data-toggle-exp]");
     if (expBtn) {
       const qid = expBtn.dataset.toggleExp;
+      markLastSeen(qid);
       const defaultOpen = !state.quizMode || !!state.quizAnswers[qid];
       const cur = qid in state.expOverrides ? state.expOverrides[qid] : (!state.allExpCollapsed && defaultOpen);
       state.expOverrides[qid] = !cur;
@@ -2689,6 +3134,7 @@ kbd {
       const picked = parseInt(optBtn.dataset.opt, 10);
       state.quizAnswers[qid] = picked;
       state.expOverrides[qid] = true;
+      markLastSeen(qid);
       const item = DATA.itemsById[qid];
       haptic(item && picked === item.ans ? 10 : [15, 25, 15]);
       refreshSingleCard(qid);
@@ -2696,7 +3142,10 @@ kbd {
     }
     if (!isDrawer) {
       const card = e.target.closest(".q-card");
-      if (card) setFocus(parseInt(card.dataset.idx, 10), false);
+      if (card) {
+        setFocus(parseInt(card.dataset.idx, 10), false);
+        markLastSeen(card.dataset.qid);
+      }
     }
   }
   const qListEl = document.getElementById("questionList");
@@ -2862,7 +3311,8 @@ kbd {
   }
   document.getElementById("btnResetFilters").addEventListener("click", resetAllFilters);
   document.getElementById("btnLoadMore").addEventListener("click", () => {
-    state.visibleLimit += 60; renderQuestions();
+    state.visibleLimit = Math.max(state.visibleLimit, state.lastSliceEnd || state.visibleLimit) + 60;
+    renderQuestions();
   });
 
   // Theme & Font size toggles
@@ -2902,6 +3352,26 @@ kbd {
     const btn = document.getElementById("btnFilterToggle");
     btn.setAttribute("aria-expanded", String(!collapsed));
     btn.textContent = collapsed ? "🎛️ 필터" : "▲ 닫기";
+  });
+
+  // Resume last-seen question
+  document.getElementById("btnResumeLast").addEventListener("click", () => {
+    const lastId = state.lastSeen[state.section];
+    if (!lastId) return;
+    const idx = state.filteredItems.findIndex(it => it.id === lastId);
+    if (idx === -1) return;
+    const item = state.filteredItems[idx];
+    const colKey = state.section + "::" + (item.kw || "기타");
+    let needRender = false;
+    if (state.collapsedKws[colKey]) { delete state.collapsedKws[colKey]; needRender = true; }
+    const cMeta = state.clusterMeta.get(item.id);
+    if (cMeta && cMeta.bundleKey && state.collapsedBundles[cMeta.bundleKey]) {
+      delete state.collapsedBundles[cMeta.bundleKey];
+      needRender = true;
+    }
+    if (needRender) renderQuestions();
+    setFocus(idx, true);
+    showToast(`${fmtIdLabel(lastId)}로 이동했습니다`);
   });
 
   // Scroll to top
@@ -3001,28 +3471,30 @@ kbd {
 
     const k = e.key.toLowerCase();
     const curItem = state.filteredItems[state.focusIdx];
+    const curVisible = !!(curItem && !isItemHiddenByCollapse(curItem));
 
     if (k === "j" || e.key === "ArrowDown") {
       e.preventDefault(); setFocus(state.focusIdx + 1, true);
     } else if (k === "k" || e.key === "ArrowUp") {
       e.preventDefault(); setFocus(state.focusIdx - 1, true);
-    } else if (k === "q" && curItem) {
+    } else if (k === "q" && curVisible) {
       e.preventDefault(); setStatus(curItem.id, "ok", true);
-    } else if (k === "w" && curItem) {
+    } else if (k === "w" && curVisible) {
       e.preventDefault(); setStatus(curItem.id, "mid", true);
-    } else if (k === "e" && curItem) {
+    } else if (k === "e" && curVisible) {
       e.preventDefault(); setStatus(curItem.id, "no", true);
-    } else if (e.code === "Space" && curItem) {
+    } else if (e.code === "Space" && curVisible) {
       e.preventDefault();
       const defaultOpen = !state.quizMode || !!state.quizAnswers[curItem.id];
       const cur = curItem.id in state.expOverrides ? state.expOverrides[curItem.id] : (!state.allExpCollapsed && defaultOpen);
       state.expOverrides[curItem.id] = !cur;
       refreshSingleCard(curItem.id);
-    } else if (state.quizMode && ["1", "2", "3", "4"].includes(e.key) && curItem && !state.quizAnswers[curItem.id]) {
+    } else if (state.quizMode && ["1", "2", "3", "4"].includes(e.key) && curVisible && !state.quizAnswers[curItem.id]) {
       e.preventDefault();
       const picked = parseInt(e.key, 10);
       state.quizAnswers[curItem.id] = picked;
       state.expOverrides[curItem.id] = true;
+      markLastSeen(curItem.id);
       haptic(picked === curItem.ans ? 10 : [15, 25, 15]);
       refreshSingleCard(curItem.id);
     }
