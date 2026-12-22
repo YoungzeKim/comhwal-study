@@ -2518,13 +2518,23 @@ kbd {
 
     const container = document.getElementById("questionList");
     if (total === 0) {
+      const canTryGlobal = state.search.trim().length > 0 && !state.globalSearch;
       container.innerHTML = `
         <div class="empty-state">
           <div style="font-size:28px">🔍</div>
           <strong>조건에 맞는 문항이 없습니다.</strong>
-          <span style="font-size:13px;color:var(--text-muted)">검색어를 줄이거나 전체 검색을 켜서 다시 찾아보세요.</span>
-          <button class="btn btn-primary" id="btnEmptyReset" style="margin-top:8px">필터 초기화</button>
+          <span style="font-size:13px;color:var(--text-muted)">${canTryGlobal ? "현재 섹션에 결과가 없습니다. 전 과목 1,860문항에서 바로 찾아볼까요?" : "검색어나 필터 조건을 줄여서 다시 찾아보세요."}</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+            ${canTryGlobal ? `<button class="btn btn-primary" id="btnEmptyGlobal">전 과목에서 검색</button>` : ""}
+            <button class="btn ${canTryGlobal ? "" : "btn-primary"}" id="btnEmptyReset">필터 초기화</button>
+          </div>
         </div>`;
+      const bg = document.getElementById("btnEmptyGlobal");
+      if (bg) bg.addEventListener("click", () => {
+        state.globalSearch = true;
+        setPressed("toggleGlobalSearch", true);
+        renderQuestions();
+      });
       const br = document.getElementById("btnEmptyReset");
       if (br) br.addEventListener("click", resetAllFilters);
       document.getElementById("loadMoreWrap").style.display = "none";
@@ -2714,7 +2724,13 @@ kbd {
     document.querySelectorAll(".subj-tab").forEach(b => b.classList.toggle("active", b.dataset.subj === String(val)));
     document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.subj === String(val)));
     const shell = document.getElementById("studyShell");
-    if (val === "mock") {
+    const isMock = val === "mock";
+    const quizToggleEl = document.getElementById("quizModeToggle");
+    const mobileMenuEl = document.getElementById("btnMobileMenu");
+    if (quizToggleEl) quizToggleEl.style.display = isMock ? "none" : "";
+    if (mobileMenuEl) mobileMenuEl.style.visibility = isMock ? "hidden" : "";
+    if (isMock) {
+      closeMobileSidebar();
       state.subject = "mock";
       document.getElementById("studyView").style.display = "none";
       document.getElementById("mockView").style.display = "flex";
@@ -2752,6 +2768,8 @@ kbd {
     state.expOverrides = {};
     document.getElementById("quizModeToggle").setAttribute("aria-pressed", String(on));
     document.getElementById("quizBanner").style.display = on ? "flex" : "none";
+    const expAllBtn = document.getElementById("btnToggleAllExp");
+    if (expAllBtn) expAllBtn.style.display = on ? "none" : "";
     renderQuestions();
     showToast(on ? "풀이 모드 켜짐 (정답 숨김)" : "해설 보기 모드");
   }
@@ -3259,7 +3277,10 @@ kbd {
     const regBtn = document.getElementById("btnRegisterWrongs");
     if (regBtn) {
       regBtn.addEventListener("click", () => {
-        wrongs.forEach(w => { state.progress[w.id] = "no"; });
+        wrongs.forEach(w => {
+          state.progress[w.id] = "no";
+          if (w.dup_of) state.progress[w.dup_of] = "no";
+        });
         saveProgress();
         regBtn.disabled = true;
         regBtn.textContent = `✓ ${wrongs.length}문항 등록 완료`;
