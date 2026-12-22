@@ -1,737 +1,2044 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="dark" data-font="md">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d1117">
-<title>컴활 1급 필기 초고속 유기연결 학습기</title>
+<meta name="theme-color" content="#0b0f14" id="metaThemeColor">
+<meta name="color-scheme" content="dark light">
+<title>컴활 1급 필기 · 초고속 유기연결 학습기</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <style>
+/* =====================================================================
+   DESIGN SYSTEM TOKENS
+   - Spacing: 4 / 8 / 12 / 16 / 20 / 24 / 32 / 48 / 64px (8pt base grid)
+   - Touch targets: Desktop 40px, Mobile >= 44-48px (HIG 44pt / M3 48dp)
+   - Contrast: WCAG 2.2 AA (>= 4.5:1 normal text, >= 3:1 UI borders)
+   ===================================================================== */
 :root {
-  --bg: #0d1117;
-  --bg-elev: #161b22;
-  --bg-card: #1c2128;
-  --bg-soft: #22272e;
-  --border: #30363d;
-  --border-strong: #444c56;
-  --text: #e6edf3;
-  --text-muted: #8b949e;
-  --text-dim: #6e7681;
-  --accent: #58a6ff;
-  --accent-bg: rgba(88, 166, 255, 0.14);
-  --green: #3fb950;
-  --green-bg: rgba(63, 185, 80, 0.14);
-  --green-border: rgba(63, 185, 80, 0.65);
-  --yellow: #d29922;
-  --yellow-bg: rgba(210, 153, 34, 0.16);
-  --yellow-border: rgba(210, 153, 34, 0.6);
-  --red: #f85149;
-  --red-bg: rgba(248, 81, 73, 0.15);
-  --red-border: rgba(248, 81, 73, 0.65);
-  --purple: #bc8cff;
-  --purple-bg: rgba(188, 140, 255, 0.14);
-  --orange: #f0883e;
-  --orange-bg: rgba(240, 136, 62, 0.15);
-  --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-  --radius: 12px;
-  --radius-sm: 8px;
+  /* 8pt Grid Spacing Tokens */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  /* Radius Tokens */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* Layout Dimensions */
+  --topbar-h: 64px;
+  --sidebar-w: 304px;
+  --content-max: 920px;
+  --bottomnav-h: 64px;
+  --control-h: 40px;
+  --tap-min: 44px;
+
+  /* Typography Scale */
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+
+  /* Elevation & Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 160ms;
+
+  /* Dark Theme Palette (WCAG AA verified contrast) */
+  --bg: #0b0f14;
+  --bg-elev: #11161d;
+  --bg-card: #161c24;
+  --bg-subtle: #1d2530;
+  --bg-hover: #242e3b;
+  --border: #2a3441;
+  --border-strong: #465568;
+  --text: #f0f4f8;
+  --text-secondary: #c5d0dc;
+  --text-muted: #94a3b8;
+
+  --accent: #60a5fa;
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --accent-bg: rgba(96, 165, 250, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.45);
+
+  --green: #4ade80;
+  --green-solid: #16a34a;
+  --green-bg: rgba(74, 222, 128, 0.12);
+  --green-border: rgba(74, 222, 128, 0.52);
+
+  --amber: #fbbf24;
+  --amber-bg: rgba(251, 191, 36, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.48);
+
+  --red: #f87171;
+  --red-solid: #dc2626;
+  --red-bg: rgba(248, 113, 113, 0.12);
+  --red-border: rgba(248, 113, 113, 0.52);
+
+  --purple: #c084fc;
+  --purple-bg: rgba(192, 132, 252, 0.13);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
 }
 
 [data-theme="light"] {
-  --bg: #f4f6f9;
+  --bg: #f3f5f8;
   --bg-elev: #ffffff;
   --bg-card: #ffffff;
-  --bg-soft: #eef2f6;
-  --border: #d0d7de;
-  --border-strong: #afb8c1;
-  --text: #1f2328;
-  --text-muted: #59636e;
-  --text-dim: #768390;
-  --accent: #0969da;
-  --accent-bg: rgba(9, 105, 218, 0.1);
-  --green: #1a7f37;
-  --green-bg: rgba(26, 127, 55, 0.1);
-  --green-border: rgba(26, 127, 55, 0.55);
-  --yellow: #9a6700;
-  --yellow-bg: rgba(154, 103, 0, 0.12);
-  --yellow-border: rgba(154, 103, 0, 0.5);
-  --red: #cf222e;
-  --red-bg: rgba(207, 34, 46, 0.1);
-  --red-border: rgba(207, 34, 46, 0.55);
-  --purple: #8250df;
-  --purple-bg: rgba(130, 80, 223, 0.1);
-  --orange: #bc4c00;
-  --orange-bg: rgba(188, 76, 0, 0.1);
-  --shadow: 0 8px 28px rgba(31, 35, 40, 0.14);
+  --bg-subtle: #edf1f6;
+  --bg-hover: #e2e8f0;
+  --border: #d4dce6;
+  --border-strong: #94a3b8;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #526174;
+
+  --accent: #1d4ed8;
+  --accent-solid: #1d4ed8;
+  --accent-solid-hover: #1e40af;
+  --accent-bg: rgba(29, 78, 216, 0.08);
+  --accent-border: rgba(29, 78, 216, 0.38);
+
+  --green: #15803d;
+  --green-solid: #15803d;
+  --green-bg: rgba(21, 128, 61, 0.08);
+  --green-border: rgba(21, 128, 61, 0.45);
+
+  --amber: #92400e;
+  --amber-bg: rgba(217, 119, 6, 0.1);
+  --amber-border: rgba(217, 119, 6, 0.45);
+
+  --red: #b91c1c;
+  --red-solid: #b91c1c;
+  --red-bg: rgba(185, 28, 28, 0.08);
+  --red-border: rgba(185, 28, 28, 0.45);
+
+  --purple: #7e22ce;
+  --purple-bg: rgba(126, 34, 206, 0.08);
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.16);
 }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* Optional comfortable reading scale */
+[data-font="lg"] {
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-md: 17.5px;
+  --text-lg: 20px;
+}
+
+/* =====================================================================
+   RESET & BASE
+   ===================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 html, body {
-  margin: 0; padding: 0;
-  background: var(--bg); color: var(--text);
-  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 15px; line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Pretendard Variable", var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
+body.no-scroll {
+  overflow: hidden;
+  touch-action: none;
+}
 button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; border: none; background: none; }
-button:active { transform: scale(0.985); }
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  touch-action: manipulation;
+}
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.tnum { font-variant-numeric: tabular-nums; }
+mark.hl {
+  background: rgba(251, 191, 36, 0.28);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+[data-theme="light"] mark.hl {
+  background: rgba(251, 191, 36, 0.45);
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(4px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
-/* Header */
+/* =====================================================================
+   DESKTOP TOPBAR (64px)
+   ===================================================================== */
 .topbar {
-  position: sticky; top: 0; z-index: 40;
-  background: color-mix(in srgb, var(--bg-elev) 92%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--topbar-h);
+  padding: 0 var(--s-6);
+  background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  padding: 10px 16px;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
 }
 .brand {
-  display: flex; align-items: center; gap: 8px;
-  font-weight: 800; font-size: 16px; letter-spacing: -0.3px;
-  margin-right: 6px;
-}
-.brand-badge {
-  background: var(--accent-bg); color: var(--accent);
-  border: 1px solid rgba(88,166,255,0.35);
-  font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 700;
-}
-.subject-tabs {
-  display: flex; flex-wrap: wrap; gap: 6px;
-}
-.subj-tab {
-  padding: 7px 13px; border-radius: 999px;
-  background: var(--bg-soft); border: 1px solid var(--border);
-  font-size: 13.5px; font-weight: 700; color: var(--text-muted);
-  transition: all 0.15s;
-}
-.subj-tab:hover { color: var(--text); border-color: var(--border-strong); }
-.subj-tab.active {
-  background: var(--accent); color: #fff; border-color: var(--accent);
-}
-.topbar-right {
-  margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-}
-
-/* Toggle switch */
-.switch-wrap {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 5px 11px; border-radius: 999px;
-  background: var(--bg-soft); border: 1px solid var(--border);
-  font-size: 13px; font-weight: 700; user-select: none; cursor: pointer;
-}
-.switch-wrap.quiz-on {
-  background: var(--orange-bg); border-color: var(--orange); color: var(--orange);
-}
-.switch-dot {
-  width: 32px; height: 18px; border-radius: 999px;
-  background: var(--border-strong); position: relative; transition: 0.18s;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
   flex-shrink: 0;
 }
-.switch-dot::after {
-  content: ""; position: absolute; top: 2px; left: 2px;
-  width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: 0.18s;
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background: var(--accent-solid);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 16px;
+  box-shadow: var(--shadow-sm);
 }
-.switch-wrap.on .switch-dot { background: var(--accent); }
-.switch-wrap.quiz-on .switch-dot { background: var(--orange); }
-.switch-wrap.on .switch-dot::after,
-.switch-wrap.quiz-on .switch-dot::after { transform: translateX(14px); }
-
-.icon-btn {
-  padding: 6px 10px; border-radius: var(--radius-sm);
-  background: var(--bg-soft); border: 1px solid var(--border);
-  font-size: 12.5px; font-weight: 600; color: var(--text-muted);
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
 }
-.icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
-.mobile-menu-btn { display: none; }
+.brand-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
 
-/* Layout */
+/* Segmented Primary Navigation */
+.subject-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.subj-tab {
+  height: 36px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-sm);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.subj-tab:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+.subj-tab.active {
+  background: var(--accent-solid);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-shrink: 0;
+}
+
+/* Controls & Buttons (consistent 40px height on desktop) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: var(--control-h);
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform 80ms;
+}
+.btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.btn:active { transform: scale(0.98); }
+.btn-icon {
+  width: var(--control-h);
+  padding: 0;
+}
+.btn-primary {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: #fff;
+  font-weight: 700;
+  padding: 0 var(--s-5);
+}
+.btn-primary:hover {
+  background: var(--accent-solid-hover);
+  border-color: var(--accent-solid-hover);
+  color: #fff;
+}
+.btn-primary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.btn-ghost:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border);
+}
+
+/* Toggle Pill */
+.switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: var(--control-h);
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  user-select: none;
+  white-space: nowrap;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.switch-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.switch-track {
+  width: 34px;
+  height: 20px;
+  border-radius: var(--r-pill);
+  background: var(--border-strong);
+  position: relative;
+  flex-shrink: 0;
+  transition: background var(--dur) var(--ease);
+}
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--dur) var(--ease);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.switch-pill[aria-pressed="true"] {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.switch-pill[aria-pressed="true"] .switch-track {
+  background: var(--accent-solid);
+}
+.switch-pill[aria-pressed="true"] .switch-thumb {
+  transform: translateX(14px);
+}
+.switch-pill.quiz-pill[aria-pressed="true"] {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+.switch-pill.quiz-pill[aria-pressed="true"] .switch-track {
+  background: #d97706;
+}
+
+.mobile-only { display: none !important; }
+
+/* =====================================================================
+   APP SHELL (Sidebar 304px + Main 1fr)
+   ===================================================================== */
 .app-shell {
-  display: grid; grid-template-columns: 280px minmax(0, 1fr);
-  min-height: calc(100vh - 58px);
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: calc(100vh - var(--topbar-h));
 }
+.app-shell.no-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+}
+.app-shell.no-sidebar .sidebar { display: none; }
+
 .sidebar {
   background: var(--bg-elev);
   border-right: 1px solid var(--border);
-  padding: 14px 12px 24px;
-  position: sticky; top: 58px; height: calc(100vh - 58px);
+  padding: var(--s-4);
+  position: sticky;
+  top: var(--topbar-h);
+  height: calc(100vh - var(--topbar-h));
   overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
 }
-.sidebar-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 4px 6px 10px; font-size: 12px; font-weight: 700; color: var(--text-muted);
-  text-transform: uppercase; letter-spacing: 0.4px;
+.daily-chip {
+  margin-top: var(--s-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  padding: 3px 10px;
+  font-variant-numeric: tabular-nums;
 }
-.sec-item {
-  width: 100%; text-align: left; padding: 10px 11px; margin-bottom: 6px;
-  border-radius: var(--radius-sm); border: 1px solid transparent;
-  background: transparent; transition: 0.14s; display: block;
+.daily-chip strong { color: var(--accent); }
+.sidebar-top {
+  padding: var(--s-1) var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--border);
 }
-.sec-item:hover { background: var(--bg-soft); }
-.sec-item.active {
-  background: var(--accent-bg); border-color: rgba(88,166,255,0.45);
+.sidebar-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
 }
-.sec-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.sec-code { font-weight: 800; font-size: 13px; color: var(--accent); }
-.sec-count { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-.sec-title {
-  font-size: 12.5px; color: var(--text); margin: 3px 0 6px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+.sidebar-title {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--text);
+}
+.sidebar-pct {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--green);
+  font-family: var(--font-mono);
 }
 .prog-bar {
-  height: 5px; border-radius: 999px; background: var(--bg-soft); overflow: hidden;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--bg-subtle);
+  overflow: hidden;
 }
-.prog-fill { height: 100%; background: var(--green); transition: width 0.25s; }
-.prog-meta {
-  display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 3px;
+.prog-bar.sm { height: 4px; }
+.prog-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--green-solid);
+  transition: width 260ms var(--ease);
 }
 
+.section-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  flex: 1;
+}
+.sec-item {
+  width: 100%;
+  text-align: left;
+  padding: var(--s-3);
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.sec-item:hover {
+  background: var(--bg-subtle);
+}
+.sec-item.active {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+.sec-item.active::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent-solid);
+}
+.sec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.sec-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  color: var(--accent);
+}
+.sec-count {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.sec-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sec-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sidebar-footer {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+}
+
+/* Main Content Area (generous 24px-32px rhythm) */
 .main-area {
-  padding: 18px 22px 60px; max-width: 1060px; width: 100%; margin: 0 auto;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-6) var(--s-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+#studyView, #mockView {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
 }
 
-/* Cheatsheet Accordion */
+/* Context / Mode Guide Banner */
+.mode-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+.mode-banner strong { color: var(--amber); }
+
+/* Cheatsheet Card */
 .cheatsheet {
-  background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: var(--radius); margin-bottom: 16px; overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 .cs-head {
-  width: 100%; padding: 12px 16px;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  background: var(--bg-soft); font-weight: 800; font-size: 14.5px; text-align: left;
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-3) var(--s-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  text-align: left;
+  background: var(--bg-elev);
+  transition: background var(--dur) var(--ease);
 }
-.cs-body { padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cs-head:hover { background: var(--bg-subtle); }
+.cs-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cs-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cs-title {
+  font-size: var(--text-md);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.35;
+}
+.cs-chevron {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--bg-subtle);
+  flex-shrink: 0;
+}
+.cs-body {
+  padding: var(--s-5);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-6);
+}
 .cs-body.collapsed { display: none; }
-.cs-col h4 {
-  margin: 0 0 8px; font-size: 13px; color: var(--accent);
-  display: flex; align-items: center; gap: 6px;
+.cs-col-title {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0 0 var(--s-3);
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
 }
-.cs-col.traps h4 { color: var(--orange); }
-.cs-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text); }
-.cs-list li { margin-bottom: 5px; }
+.cs-col.traps .cs-col-title { color: var(--amber); }
+.cs-list {
+  margin: 0;
+  padding-left: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
 
-/* Filter bar */
+/* Filter Panel */
 .filter-panel {
-  background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 12px 14px; margin-bottom: 16px;
-  display: flex; flex-direction: column; gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  box-shadow: var(--shadow-sm);
 }
 .filter-row {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
 }
 .search-input {
-  flex: 1; min-width: 180px; padding: 7px 12px;
-  border-radius: var(--radius-sm); background: var(--bg);
-  border: 1px solid var(--border); font-size: 13.5px;
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 36px 0 38px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: var(--text-sm);
+  color: var(--text);
+  transition: border-color var(--dur) var(--ease);
 }
-.search-input:focus { outline: none; border-color: var(--accent); }
+.search-input::placeholder { color: var(--text-muted); }
+.search-input:focus { border-color: var(--accent); outline: none; }
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 14px;
+  pointer-events: none;
+}
+.search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+}
+.search-clear.show { display: inline-flex; }
+.search-clear:hover { color: var(--text); background: var(--bg-hover); }
 .select-box {
-  padding: 7px 10px; border-radius: var(--radius-sm);
-  background: var(--bg); border: 1px solid var(--border); font-size: 13px; font-weight: 600;
+  height: var(--control-h);
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
 }
-.seg-group { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  padding: 3px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
 .seg-btn {
-  padding: 6px 10px; border-radius: var(--radius-sm);
-  background: var(--bg-soft); border: 1px solid var(--border);
-  font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+  height: 32px;
+  padding: 0 var(--s-3);
+  border-radius: 6px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
+.seg-btn:hover { color: var(--text); background: var(--bg-subtle); }
 .seg-btn.active {
-  background: var(--accent-bg); border-color: var(--accent); color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
 }
 .kw-bar {
-  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-  max-height: 76px; overflow-y: auto; padding-top: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--border);
 }
 .kw-chip {
-  padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
-  background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-muted);
+  height: 30px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: all var(--dur) var(--ease);
 }
-.kw-chip:hover { color: var(--text); }
-.kw-chip.active { background: var(--purple-bg); border-color: var(--purple); color: var(--purple); }
+.kw-chip:hover { color: var(--text); border-color: var(--border-strong); }
+.kw-chip.active {
+  background: var(--purple-bg);
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+/* Result & Shortcut Bar */
 .result-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 8px; margin-bottom: 12px; font-size: 13px; color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: 0 var(--s-1);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
 }
-.kbd-hint { font-size: 12px; color: var(--text-dim); }
+.kbd-hint {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
 kbd {
-  display: inline-block; padding: 1px 5px; font-size: 11px; font-weight: 700;
-  background: var(--bg-soft); border: 1px solid var(--border-strong); border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--r-xs);
   color: var(--text);
 }
 
-/* Question Card */
+/* =====================================================================
+   QUESTION CARD (24px padding desktop, 16px vertical rhythm)
+   ===================================================================== */
+.q-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
 .q-card {
-  background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px;
-  transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-6);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), opacity var(--dur) var(--ease);
 }
 .q-card.focused {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.25);
+  box-shadow: 0 0 0 3px var(--accent-bg), var(--shadow-sm);
 }
-.q-card.skip-card { opacity: 0.62; }
-.q-card.skip-card:hover, .q-card.skip-card.focused { opacity: 0.92; }
+.q-card.skip-card { opacity: 0.65; }
+.q-card.skip-card:hover, .q-card.skip-card.focused { opacity: 1; }
 
 .q-meta {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-4);
 }
 .badge {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: 26px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-xs);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1;
 }
-.badge-id { background: var(--bg-soft); border: 1px solid var(--border); color: var(--text); font-family: ui-monospace, Consolas, monospace; }
-.badge-kw { background: var(--purple-bg); color: var(--purple); }
-.badge-freq { background: var(--orange-bg); color: var(--orange); }
-.badge-core { background: var(--red-bg); color: var(--red); }
-.badge-skip { background: var(--bg-soft); color: var(--text-muted); border: 1px dashed var(--border-strong); }
-
-.status-btns { margin-left: auto; display: inline-flex; gap: 4px; }
-.st-btn {
-  padding: 4px 9px; border-radius: 6px; font-size: 12px; font-weight: 700;
-  background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-muted);
+.badge-id {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
 }
-.st-btn:hover { color: var(--text); }
-.st-btn.active-ok { background: var(--green-bg); border-color: var(--green); color: var(--green); }
-.st-btn.active-mid { background: var(--yellow-bg); border-color: var(--yellow); color: var(--yellow); }
-.st-btn.active-no { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+.badge-sec {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+.badge-kw {
+  background: var(--purple-bg);
+  color: var(--purple);
+}
+.badge-freq {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.badge-muted {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+.badge-core {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+}
+.badge-skip {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px dashed var(--border-strong);
+}
 
 .q-text {
-  font-size: 15.5px; font-weight: 600; line-height: 1.62;
-  margin: 0 0 12px; white-space: pre-wrap; word-break: keep-all;
-}
-.tbl-box {
-  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
-  padding: 10px 12px; margin: 0 0 12px; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
-  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-  font-size: 12.8px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; color: var(--text);
-}
-.q-img-wrap { margin: 0 0 12px; }
-.q-img {
-  max-width: 100%; max-height: 360px; border-radius: var(--radius-sm);
-  border: 1px solid var(--border); background: #fff; cursor: zoom-in; display: block;
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--s-4);
+  white-space: pre-wrap;
+  word-break: keep-all;
+  color: var(--text);
 }
 
-/* Options */
-.opt-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 13px; }
-.opt-item {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 10px 13px; min-height: 44px; border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border); background: var(--bg);
-  text-align: left; transition: border-color 0.14s, background 0.14s, transform 0.1s; width: 100%;
+.tbl-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  margin: 0 0 var(--s-4);
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-secondary);
 }
-.opt-item.clickable:hover { border-color: var(--accent); background: var(--accent-bg); }
+
+.q-img-wrap {
+  margin: 0 0 var(--s-4);
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  max-width: 100%;
+}
+.q-img {
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: zoom-in;
+  display: block;
+}
+.q-img-caption {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Options List (min-height 48px touch target + strikeout 소거법) */
+.opt-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-bottom: var(--s-4);
+}
+.opt-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s-2);
+}
+.opt-item {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  text-align: left;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), transform 80ms, opacity var(--dur) var(--ease);
+}
+.opt-item.clickable:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.opt-item.clickable:active { transform: scale(0.99); }
+.opt-item.is-struck {
+  opacity: 0.45;
+  border-style: dashed;
+}
+.opt-item.is-struck .opt-body {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.opt-strike-btn {
+  width: 36px;
+  min-height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--dur) var(--ease);
+}
+.opt-strike-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--bg-subtle);
+}
+.opt-strike-btn.active {
+  border-color: var(--amber-border);
+  background: var(--amber-bg);
+  color: var(--amber);
+}
 .opt-item.is-ans {
-  border-color: var(--green-border); background: var(--green-bg);
+  border-color: var(--green-border);
+  background: var(--green-bg);
+  animation: popIn 180ms var(--ease);
 }
 .opt-item.is-cross {
-  border-color: var(--yellow-border); background: var(--yellow-bg);
+  border-color: var(--amber-border);
+  background: var(--amber-bg);
 }
 .opt-item.is-wrong {
-  border-color: var(--red-border); background: var(--red-bg);
+  border-color: var(--red-border);
+  background: var(--red-bg);
+  animation: popIn 180ms var(--ease);
 }
-.opt-num { font-weight: 800; flex-shrink: 0; color: var(--text-muted); margin-top: 1px; }
+.opt-num {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
 .opt-item.is-ans .opt-num { color: var(--green); }
+.opt-item.is-cross .opt-num { color: var(--amber); }
 .opt-item.is-wrong .opt-num { color: var(--red); }
-.opt-body { flex: 1; font-size: 14.4px; line-height: 1.55; word-break: keep-all; }
-.opt-tag {
-  flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; align-self: center;
+.opt-body {
+  flex: 1;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  word-break: keep-all;
+  color: var(--text);
 }
-.opt-tag-ans { background: var(--green); color: #fff; }
-.opt-tag-cross { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
-.opt-tag-wrong { background: var(--red); color: #fff; }
+.opt-tag {
+  flex-shrink: 0;
+  align-self: center;
+  height: 24px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.opt-tag-ans { background: var(--green-solid); color: #fff; }
+.opt-tag-cross { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.opt-tag-wrong { background: var(--red-solid); color: #fff; }
+.quiz-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  animation: popIn 180ms var(--ease);
+}
+.quiz-feedback.ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.quiz-feedback.no { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
 
-/* Explanation Box */
+/* Explanation Section */
 .exp-toggle-row {
-  display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
 }
 .exp-toggle-btn {
-  font-size: 12.5px; font-weight: 700; color: var(--accent);
-  padding: 5px 10px; border-radius: 7px; background: var(--accent-bg);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 36px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  transition: background var(--dur) var(--ease);
 }
+.exp-toggle-btn:hover { background: var(--bg-hover); }
+
 .exp-box {
-  background: var(--bg-soft); border: 1px solid var(--border); border-left: 3.5px solid var(--green);
-  border-radius: var(--radius-sm); padding: 13px 15px; margin-bottom: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green-solid);
+  border-radius: var(--r-md);
+  padding: var(--s-4) var(--s-5);
 }
 .exp-box.hidden { display: none; }
 .exp-grid {
-  display: grid; grid-template-columns: 1fr; gap: 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
 }
-.exp-grid.two-col { grid-template-columns: 1.2fr 1fr; }
+.exp-grid.two-col {
+  grid-template-columns: 1.25fr 1fr;
+  gap: var(--s-5);
+}
 .exp-sec-title {
-  font-size: 12.5px; font-weight: 800; color: var(--green); margin-bottom: 7px;
-  letter-spacing: 0.2px; display: flex; align-items: center; gap: 5px;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--green);
+  margin: 0 0 var(--s-2);
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
 }
-.exp-sec-title.cross { color: var(--yellow); }
+.exp-sec-title.cross { color: var(--amber); }
 .exp-text {
-  font-size: 14px; line-height: 1.68; margin: 0 0 10px; word-break: keep-all;
+  font-size: var(--text-base);
+  line-height: 1.72;
+  color: var(--text);
+  word-break: keep-all;
+  margin-bottom: var(--s-3);
 }
-.exp-text .exp-line { margin-bottom: 5px; }
-.exp-text .exp-line:last-child { margin-bottom: 0; }
+.exp-line { margin-bottom: var(--s-2); }
+.exp-line:last-child { margin-bottom: 0; }
 .exp-code {
-  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-  font-size: 0.9em; font-weight: 700;
-  background: var(--bg-card); border: 1px solid var(--border-strong);
-  color: var(--accent); padding: 1px 6px; border-radius: 5px;
-  word-break: break-all;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  font-weight: 700;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: 5px;
+  word-break: break-word;
 }
 .trap-box {
-  background: var(--accent-bg); border-left: 3px solid var(--accent);
-  padding: 8px 11px; border-radius: 6px; font-size: 13.2px; font-weight: 700; color: var(--text); line-height: 1.5;
+  background: var(--bg-card);
+  border: 1px solid var(--accent-border);
+  border-left: 3px solid var(--accent-solid);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-sm);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.55;
+}
+.trap-label {
+  color: var(--accent);
+  margin-right: var(--s-1);
+}
+.cross-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
 }
 .cross-item {
-  background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: 8px; padding: 9px 11px; margin-bottom: 7px; font-size: 13.2px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: var(--s-3);
+  font-size: var(--text-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
 }
-.cross-item:last-child { margin-bottom: 0; }
-.cross-note { margin-bottom: 6px; line-height: 1.52; }
+.cross-note {
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+.cross-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
 
-/* Related Links */
-.links-row {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-  padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px;
+/* Card Footer: Related Links (left) + Self-Check Buttons (right) */
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+  padding-top: var(--s-3);
+  border-top: 1px dashed var(--border);
 }
-.links-label { font-weight: 700; color: var(--text-muted); margin-right: 2px; }
+.links-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  flex: 1;
+  min-width: 180px;
+}
+.links-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
 .link-chip {
-  display: inline-flex; align-items: center; gap: 3px;
-  padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700;
-  font-family: ui-monospace, Consolas, monospace;
-  background: var(--bg-soft); border: 1px solid var(--border); color: var(--accent);
-  transition: 0.14s;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: 30px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  transition: all var(--dur) var(--ease);
 }
-.link-chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-.link-chip.same { border-color: rgba(240, 136, 62, 0.55); color: var(--orange); background: var(--orange-bg); }
-.link-chip.same:hover { background: var(--orange); color: #fff; }
+.link-chip:hover {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: #fff;
+}
+.link-chip.same {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+.link-chip.same:hover {
+  background: #d97706;
+  border-color: #d97706;
+  color: #fff;
+}
 
-/* Drawer */
-.drawer-backdrop {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.52);
-  z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+.status-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-left: auto;
 }
-.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+.st-btn {
+  height: 36px;
+  min-width: 64px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: all var(--dur) var(--ease);
+}
+.st-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.st-btn.active-ok {
+  background: var(--green-bg);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+.st-btn.active-mid {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+.st-btn.active-no {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+  color: var(--red);
+}
+
+/* =====================================================================
+   MOCK EXAM
+   ===================================================================== */
+.mock-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--s-2));
+  z-index: 30;
+  box-shadow: var(--shadow-md);
+}
+.timer-pill {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  height: var(--control-h);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+}
+.timer-pill.warn {
+  color: var(--red);
+  border-color: var(--red-border);
+  background: var(--red-bg);
+}
+.omr-toggle-btn { display: none; }
+.mock-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: 0 var(--s-1);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.flag-btn {
+  margin-left: auto;
+  height: 28px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-xs);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.flag-btn:hover { color: var(--text); border-color: var(--border-strong); }
+.flag-btn.flagged {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+.omr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: var(--s-2);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+}
+.omr-cell {
+  height: 36px;
+  border-radius: var(--r-sm);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  text-align: center;
+  position: relative;
+  transition: all var(--dur) var(--ease);
+}
+.omr-cell:hover { border-color: var(--accent); color: var(--text); }
+.omr-cell.answered { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
+.omr-cell.flagged { box-shadow: inset 0 0 0 2px var(--amber); }
+.omr-cell.correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+.omr-cell.wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+
+.score-board {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.score-board.pass { border-color: var(--green-border); }
+.score-board.fail { border-color: var(--red-border); }
+.score-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-3);
+}
+.sc-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  text-align: center;
+}
+.sc-box .label { font-size: var(--text-xs); font-weight: 600; color: var(--text-muted); }
+.sc-box .val { font-size: 24px; font-weight: 800; margin-top: var(--s-1); font-family: var(--font-mono); }
+.sc-box.fail-sub .val { color: var(--red); }
+.wrong-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* =====================================================================
+   DRAWER, MODALS, TOAST, EMPTY STATE
+   ===================================================================== */
+.sidebar-backdrop, .drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(2px);
+  z-index: 80;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease);
+}
+.sidebar-backdrop { z-index: 82; }
+.sidebar-backdrop.open, .drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
 .drawer {
-  position: fixed; top: 0; right: 0; bottom: 0;
-  width: min(560px, 95vw); background: var(--bg-elev);
-  border-left: 1px solid var(--border); box-shadow: var(--shadow);
-  z-index: 90; transform: translateX(100%); transition: transform 0.22s ease;
-  display: flex; flex-direction: column;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(600px, 96vw);
+  background: var(--bg-elev);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  z-index: 90;
+  transform: translateX(100%);
+  transition: transform 240ms var(--ease);
+  display: flex;
+  flex-direction: column;
 }
 .drawer.open { transform: translateX(0); }
+.drawer-handle { display: none; }
 .drawer-head {
-  padding: 12px 16px; border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; gap: 8px; background: var(--bg-card);
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  background: var(--bg-card);
+  flex-shrink: 0;
 }
-.drawer-title { font-weight: 800; font-size: 14.5px; flex: 1; }
-.drawer-body { padding: 16px; overflow-y: auto; flex: 1; }
+.drawer-title {
+  font-weight: 800;
+  font-size: var(--text-base);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drawer-body {
+  padding: var(--s-5);
+  overflow-y: auto;
+  flex: 1;
+}
 
-/* Lightbox & Help Modal */
 .modal-backdrop {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-  z-index: 120; display: none; align-items: center; justify-content: center; padding: 20px;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-6);
 }
 .modal-backdrop.open { display: flex; }
 .lightbox-img {
-  max-width: 94vw; max-height: 86vh; border-radius: 10px; background: #fff;
-  box-shadow: var(--shadow);
+  max-width: 94vw;
+  max-height: 86vh;
+  border-radius: var(--r-md);
+  background: #fff;
+  box-shadow: var(--shadow-lg);
 }
 .lightbox-close {
-  position: fixed; top: 16px; right: 18px; z-index: 125;
-  padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800;
-  background: rgba(22, 27, 34, 0.9); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+  position: fixed;
+  top: var(--s-4);
+  right: var(--s-4);
+  z-index: 125;
+  height: var(--tap-min);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-pill);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  background: rgba(17, 22, 29, 0.92);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
-.toast {
-  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px);
-  z-index: 130; padding: 8px 16px; border-radius: 999px;
-  background: var(--bg-elev); color: var(--text); border: 1px solid var(--accent);
-  box-shadow: var(--shadow); font-size: 13px; font-weight: 700;
-  opacity: 0; pointer-events: none; transition: opacity 0.16s, transform 0.16s;
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .help-card {
-  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
-  max-width: 480px; width: 100%; padding: 18px 20px; box-shadow: var(--shadow);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  max-width: 480px;
+  width: 100%;
+  padding: var(--s-6);
+  box-shadow: var(--shadow-lg);
 }
-.help-card h3 { margin: 0 0 12px; font-size: 16px; }
-.help-grid { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: 13.5px; }
-
-/* Mock Exam */
-.mock-bar {
-  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 14px 16px; margin-bottom: 14px;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-  position: sticky; top: 62px; z-index: 30;
+.help-card h3 {
+  margin: 0 0 var(--s-4);
+  font-size: var(--text-lg);
 }
-.timer-pill {
-  font-family: ui-monospace, Consolas, monospace; font-size: 16px; font-weight: 800;
-  padding: 6px 12px; border-radius: 8px; background: var(--bg-soft); border: 1px solid var(--border);
-}
-.timer-pill.warn { color: var(--red); border-color: var(--red); background: var(--red-bg); }
-.primary-btn {
-  padding: 8px 15px; border-radius: var(--radius-sm);
-  background: var(--accent); color: #fff; font-weight: 800; font-size: 13.5px;
-}
-.primary-btn:hover { filter: brightness(1.08); }
-.omr-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 4px;
-  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 10px; margin-bottom: 16px;
-}
-.omr-cell {
-  padding: 4px 0; border-radius: 5px; font-size: 12px; font-weight: 700;
-  background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-muted);
-  text-align: center;
-}
-.omr-cell.answered { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
-.omr-cell.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); }
-.omr-cell.wrong { background: var(--red-bg); border-color: var(--red); color: var(--red); }
-
-.score-board {
-  background: var(--bg-card); border: 2px solid var(--border); border-radius: var(--radius);
-  padding: 18px; margin-bottom: 18px;
-}
-.score-board.pass { border-color: var(--green); }
-.score-board.fail { border-color: var(--red); }
-.score-cards {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0;
-}
-.sc-box {
-  background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px;
-  padding: 10px; text-align: center;
-}
-.sc-box .val { font-size: 20px; font-weight: 800; margin-top: 3px; }
-.sc-box.fail-sub .val { color: var(--red); }
-.wrong-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-
-.load-more-wrap { text-align: center; margin: 16px 0; }
-.empty-state {
-  text-align: center; padding: 48px 20px; color: var(--text-muted);
-  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+.help-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-3) var(--s-4);
+  font-size: var(--text-sm);
+  align-items: center;
 }
 
-.sidebar-backdrop {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.52);
-  z-index: 82; opacity: 0; pointer-events: none; transition: opacity 0.2s;
-}
-.sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
-.sidebar-footer {
-  display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
-  gap: 6px; flex-wrap: wrap;
-}
-.mobile-filter-bar { display: none; }
-.mobile-sec-pill {
-  flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
-  padding: 8px 11px; border-radius: var(--radius-sm);
-  background: var(--bg-card); border: 1px solid var(--border);
-  font-size: 13px; font-weight: 700; text-align: left;
-}
-.mobile-sec-pill span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-weight: 600; }
 .scroll-top-btn {
-  position: fixed; right: 18px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 60;
-  width: 44px; height: 44px; border-radius: 50%;
-  background: var(--accent); color: #fff; font-size: 18px; font-weight: 800;
-  box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity 0.18s, transform 0.18s;
+  position: fixed;
+  right: var(--s-6);
+  bottom: var(--s-6);
+  z-index: 60;
+  width: var(--s-12);
+  height: var(--s-12);
+  border-radius: 50%;
+  background: var(--accent-solid);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
 }
-.scroll-top-btn.show { opacity: 0.94; pointer-events: auto; transform: translateY(0); }
-.drawer-handle { display: none; }
-.omr-toggle-btn { display: none; width: 100%; margin-bottom: 10px; padding: 9px 12px; text-align: center; }
+.scroll-top-btn.show {
+  opacity: 0.95;
+  pointer-events: auto;
+  transform: translateY(0);
+}
 
-@media (max-width: 900px) {
-  .topbar { padding: 8px 10px; gap: 6px; }
-  .brand { font-size: 14.5px; margin-right: 0; }
-  .brand-badge, #btnHelp, #btnBackup, #btnRestore, .kbd-hint { display: none !important; }
-  .subject-tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; scrollbar-width: none; }
-  .subject-tabs::-webkit-scrollbar { display: none; }
-  .subj-tab { white-space: nowrap; padding: 7px 12px; font-size: 13px; min-height: 36px; }
-  .topbar-right { gap: 5px; }
-  .switch-wrap { padding: 5px 9px; font-size: 12px; min-height: 34px; }
-  .app-shell { grid-template-columns: 1fr; }
-  .mobile-menu-btn { display: inline-flex; padding: 6px 10px; min-height: 34px; align-items: center; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--s-6);
+  transform: translateX(-50%) translateY(16px);
+  z-index: 130;
+  padding: var(--s-2) var(--s-5);
+  border-radius: var(--r-pill);
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.load-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: var(--s-4) 0;
+}
+.empty-state {
+  text-align: center;
+  padding: var(--s-12) var(--s-6);
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--text-secondary);
+}
+
+/* Mobile Bottom Navigation Bar (Thumb Zone) */
+.bottom-nav {
+  display: none;
+}
+
+/* =====================================================================
+   RESPONSIVE: TABLET & MOBILE (<= 960px)
+   ===================================================================== */
+@media (max-width: 960px) {
+  :root {
+    --topbar-h: 56px;
+    --control-h: 44px;
+  }
+  .desktop-only { display: none !important; }
+  .mobile-only { display: inline-flex !important; }
+
+  .topbar {
+    padding: 0 var(--s-3);
+    gap: var(--s-2);
+  }
+  .brand-mark { width: 28px; height: 28px; font-size: 14px; }
+  .brand-title { font-size: 14px; }
+  .brand-sub { display: none; }
+  .subject-tabs { display: none; }
+
+  .switch-pill {
+    height: 36px;
+    padding: 0 var(--s-2);
+    font-size: var(--text-xs);
+    gap: 6px;
+  }
+  .switch-track { width: 30px; height: 18px; }
+  .switch-thumb { width: 14px; height: 14px; }
+  .switch-pill[aria-pressed="true"] .switch-thumb { transform: translateX(12px); }
+
+  .btn-icon { width: 40px; height: 40px; }
+
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
   .sidebar {
-    position: fixed; left: 0; top: 0; bottom: 0; width: min(300px, 85vw); z-index: 85;
-    height: 100dvh; transform: translateX(-100%); transition: transform 0.22s ease;
-    box-shadow: var(--shadow); padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(312px, 86vw);
+    height: 100dvh;
+    z-index: 85;
+    transform: translateX(-100%);
+    transition: transform 240ms var(--ease);
+    box-shadow: var(--shadow-lg);
+    padding-top: calc(var(--s-4) + env(safe-area-inset-top));
+    padding-bottom: calc(var(--s-6) + env(safe-area-inset-bottom));
   }
   .sidebar.mobile-open { transform: translateX(0); }
-  .sidebar-footer { display: flex; }
-  .main-area { padding: 10px 10px calc(76px + env(safe-area-inset-bottom)); }
-  .mobile-filter-bar { display: flex; align-items: stretch; gap: 6px; margin-bottom: 10px; }
+
+  .main-area {
+    padding: var(--s-3) var(--s-3) calc(var(--bottomnav-h) + var(--s-12) + env(safe-area-inset-bottom));
+    gap: var(--s-3);
+  }
+  #studyView, #mockView { gap: var(--s-3); }
+
+  .mobile-toolbar {
+    display: flex !important;
+    align-items: stretch;
+    gap: var(--s-2);
+  }
+  .mobile-sec-btn {
+    flex: 1;
+    min-width: 0;
+    height: var(--tap-min);
+    padding: 0 var(--s-3);
+    border-radius: var(--r-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    text-align: left;
+  }
+  .mobile-sec-code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .mobile-sec-name {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+  .mobile-filter-btn {
+    height: var(--tap-min);
+    padding: 0 var(--s-3);
+    border-radius: var(--r-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   .filter-panel.mobile-collapsed { display: none; }
-  .cs-body { grid-template-columns: 1fr; }
+  .cs-head { padding: var(--s-3) var(--s-4); }
+  .cs-body {
+    grid-template-columns: 1fr;
+    padding: var(--s-4);
+    gap: var(--s-4);
+  }
   .exp-grid.two-col { grid-template-columns: 1fr; }
-  .score-cards { grid-template-columns: repeat(2, 1fr); }
-  .q-card { padding: 14px 13px; margin-bottom: 12px; }
-  .q-text { font-size: 15px; line-height: 1.62; }
-  .opt-item { padding: 11px 11px; min-height: 46px; }
-  .opt-body { font-size: 14.2px; }
-  .status-btns { width: 100%; justify-content: flex-end; margin-top: 4px; }
-  .st-btn { padding: 6px 11px; min-height: 34px; font-size: 12.5px; }
-  .mock-bar { top: 88px; padding: 10px 11px; gap: 7px; }
-  .omr-toggle-btn { display: block; }
+  .q-card {
+    padding: var(--s-4);
+    border-radius: var(--r-md);
+  }
+  .q-text { font-size: 15.5px; }
+  .opt-item {
+    min-height: 48px;
+    padding: var(--s-3);
+  }
+  .exp-box { padding: var(--s-3) var(--s-4); }
+  .card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-3);
+  }
+  .status-btns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    margin-left: 0;
+  }
+  .st-btn {
+    height: var(--tap-min);
+    font-size: var(--text-sm);
+  }
+
+  .mock-bar {
+    top: calc(var(--topbar-h) + var(--s-1));
+    padding: var(--s-3);
+    gap: var(--s-2);
+  }
+  .mock-bar #mockRoundSelect { flex: 1; min-width: 140px; }
+  .mock-bar .btn-primary { width: 100%; margin-left: 0 !important; height: var(--tap-min); }
+  .omr-toggle-btn {
+    display: flex;
+    width: 100%;
+    height: var(--tap-min);
+  }
   .omr-grid.mobile-omr-collapsed { display: none; }
+  .score-cards { grid-template-columns: repeat(2, 1fr); }
+
+  /* Mobile Bottom-Sheet Drawer */
   .drawer {
-    top: auto; left: 0; right: 0; bottom: 0; width: 100vw; height: 90dvh;
-    border-left: none; border-top: 1px solid var(--border);
-    border-radius: 18px 18px 0 0; transform: translateY(100%);
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 92dvh;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    transform: translateY(100%);
     padding-bottom: env(safe-area-inset-bottom);
   }
   .drawer.open { transform: translateY(0); }
   .drawer-handle {
-    display: block; width: 40px; height: 4px; border-radius: 999px;
-    background: var(--border-strong); margin: 8px auto 2px; flex-shrink: 0;
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: var(--r-pill);
+    background: var(--border-strong);
+    margin: var(--s-2) auto 0;
+    flex-shrink: 0;
   }
-  .scroll-top-btn { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .drawer-body { padding: var(--s-4); }
+
+  /* Mobile Bottom Navigation (4-tab thumb zone) */
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    height: calc(var(--bottomnav-h) + env(safe-area-inset-bottom));
+    padding: var(--s-1) var(--s-2) calc(var(--s-1) + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg-elev) 95%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    gap: var(--s-1);
+  }
+  .bnav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: var(--r-sm);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    min-height: 48px;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .bnav-btn .ico { font-size: 18px; line-height: 1; }
+  .bnav-btn.active {
+    color: var(--accent);
+    background: var(--accent-bg);
+  }
+
+  .scroll-top-btn {
+    right: var(--s-4);
+    bottom: calc(var(--bottomnav-h) + var(--s-4) + env(safe-area-inset-bottom));
+    width: var(--tap-min);
+    height: var(--tap-min);
+  }
+  .toast {
+    bottom: calc(var(--bottomnav-h) + var(--s-4) + env(safe-area-inset-bottom));
+  }
+}
+/* =====================================================================
+   PRINT STYLES (Clean paper / PDF export of weak questions)
+   ===================================================================== */
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .topbar, .sidebar, .bottom-nav, .filter-panel, .mobile-toolbar, .scroll-top-btn, .toast, .drawer, .drawer-backdrop, .sidebar-backdrop, .modal-backdrop, .mode-banner, .status-btns, .opt-strike-btn, .load-more-wrap, .exp-toggle-row, .flag-btn { display: none !important; }
+  .app-shell { display: block !important; }
+  .main-area { max-width: 100% !important; padding: 0 !important; }
+  .q-card, .cheatsheet { background: #fff !important; color: #000 !important; border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; margin-bottom: 12px; }
+  .exp-box { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+  .exp-box.hidden { display: block !important; }
+  .opt-item { background: #fff !important; border-color: #cbd5e1 !important; }
+  .opt-item.is-ans { background: #dcfce7 !important; border-color: #16a34a !important; }
+  .q-text, .opt-body, .exp-text { color: #000 !important; }
 }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <button class="icon-btn mobile-menu-btn" id="btnMobileMenu" title="섹션 목록">☰ 섹션</button>
   <div class="brand">
-    <span>⚡ 컴활 1급 필기</span>
-    <span class="brand-badge" id="metaBadge">1,860문항</span>
+    <button class="btn btn-icon btn-ghost mobile-only" id="btnMobileMenu" aria-label="섹션 목록 열기">☰</button>
+    <span class="brand-mark" aria-hidden="true">컴</span>
+    <div class="brand-text">
+      <span class="brand-title">컴활 1급 필기</span>
+      <span class="brand-sub" id="metaBadge">1,860문항</span>
+    </div>
   </div>
-  <nav class="subject-tabs" id="subjectTabs">
+
+  <nav class="subject-tabs" id="subjectTabs" aria-label="과목 선택">
     <button class="subj-tab active" data-subj="2">2과목 스프레드시트</button>
     <button class="subj-tab" data-subj="3">3과목 DB</button>
     <button class="subj-tab" data-subj="1">1과목 컴일</button>
-    <button class="subj-tab" data-subj="mock">📝 실전 모의고사</button>
+    <button class="subj-tab" data-subj="mock">📝 모의고사</button>
   </nav>
+
   <div class="topbar-right">
-    <div class="switch-wrap" id="quizModeToggle" title="켜면 정답과 해설을 가리고 직접 풀어볼 수 있습니다">
-      <span>풀이 모드(정답 가리기)</span>
-      <span class="switch-dot"></span>
-    </div>
-    <button class="icon-btn" id="btnBackup" title="학습 진도 JSON 백업">💾 백업</button>
-    <button class="icon-btn" id="btnRestore" title="학습 진도 JSON 복원">📂 복원</button>
-    <input type="file" id="restoreFileInput" accept=".json" style="display:none">
-    <button class="icon-btn" id="btnHelp" title="단축키 안내">⌨️ 단축키</button>
-    <button class="icon-btn" id="btnTheme" title="다크/라이트 모드 전환">☀️ 라이트</button>
+    <button class="switch-pill quiz-pill" id="quizModeToggle" aria-pressed="false" title="켜면 정답과 해설을 가리고 직접 풀어볼 수 있습니다">
+      <span>풀이 모드</span>
+      <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+    </button>
+    <button class="btn btn-icon" id="btnFont" title="글자 크기 전환 (보통 / 크게)" aria-label="글자 크기 전환">가+</button>
+    <button class="btn btn-icon desktop-only" id="btnHelp" title="키보드 단축키 안내" aria-label="단축키 안내">⌨️</button>
+    <button class="btn btn-icon" id="btnTheme" title="다크 / 라이트 테마 전환" aria-label="테마 전환">☀️</button>
   </div>
 </header>
 
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
 <div class="app-shell" id="studyShell">
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <span id="sidebarSubjectLabel">2과목 섹션</span>
-      <span id="sidebarOverallPct">0%</span>
+  <aside class="sidebar" id="sidebar" aria-label="단원 섹션 목록">
+    <div class="sidebar-top">
+      <div class="sidebar-label-row">
+        <span class="sidebar-title" id="sidebarSubjectLabel">2과목 섹션</span>
+        <span class="sidebar-pct tnum" id="sidebarOverallPct">0%</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="sidebarOverallBar" style="width:0%"></div></div>
+      <div class="daily-chip" id="dailyChip">🔥 오늘 체크 <strong id="dailyCountNum">0</strong>문항</div>
     </div>
-    <div id="sectionList"></div>
+    <div class="section-list" id="sectionList"></div>
     <div class="sidebar-footer">
-      <button class="icon-btn" id="btnBackupMobile" style="flex:1">💾 백업</button>
-      <button class="icon-btn" id="btnRestoreMobile" style="flex:1">📂 복원</button>
+      <button class="btn" id="btnBackup" title="학습 진도 JSON 파일로 저장">💾 백업</button>
+      <button class="btn" id="btnRestore" title="저장한 학습 진도 JSON 불러오기">📂 복원</button>
+      <input type="file" id="restoreFileInput" accept=".json" style="display:none">
     </div>
   </aside>
 
   <main class="main-area" id="mainArea">
-    <!-- Study Mode Container -->
+    <!-- STUDY VIEW -->
     <div id="studyView">
-      <div class="mobile-filter-bar">
-        <button class="mobile-sec-pill" id="btnMobileSecPill"><strong id="mobileSecCode">S2-01</strong><span id="mobileSecTitle">섹션 선택</span></button>
-        <button class="icon-btn" id="btnFilterToggle" style="white-space:nowrap">🎛️ 필터</button>
+      <!-- Mobile Section & Filter Bar -->
+      <div class="mobile-toolbar mobile-only">
+        <button class="mobile-sec-btn" id="btnMobileSecPill" aria-label="단원 변경">
+          <span class="mobile-sec-code" id="mobileSecCode">S2-01</span>
+          <span class="mobile-sec-name" id="mobileSecTitle">섹션 선택</span>
+          <span aria-hidden="true" style="color:var(--text-muted);font-size:12px">▾</span>
+        </button>
+        <button class="mobile-filter-btn" id="btnFilterToggle" aria-expanded="false">🎛️ 필터</button>
       </div>
+
+      <!-- Quiz Mode Helper Banner -->
+      <div class="mode-banner" id="quizBanner" style="display:none">
+        <span><strong>풀이 모드 켜짐</strong> — 보기 선택 시 즉시 채점됩니다. 우측 <kbd>✕</kbd>·우클릭으로 소거법 사용 가능</span>
+        <button class="btn" id="btnExitQuiz" style="height:32px;font-size:12px">해설 보기 모드</button>
+      </div>
+
+      <!-- Cheatsheet -->
       <section class="cheatsheet" id="cheatsheetBox"></section>
-      <section class="filter-panel mobile-collapsed" id="filterPanel">
+
+      <!-- Filters -->
+      <section class="filter-panel mobile-collapsed" id="filterPanel" aria-label="검색 및 필터">
         <div class="filter-row">
-          <div class="switch-wrap on" id="toggleCompress">
-            <span>🔥 중복 압축</span>
-            <span class="switch-dot"></span>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" class="search-input" id="searchInput" placeholder="문제, 보기, 해설, -7, 기본키 검색... (단축키 /)">
+            <button type="button" class="search-clear" id="btnSearchClear" aria-label="검색어 지우기">✕</button>
           </div>
-          <div class="switch-wrap on" id="toggleHideSkip">
-            <span>⏭️ SKIP 숨기기</span>
-            <span class="switch-dot"></span>
-          </div>
-          <select class="select-box" id="sortSelect" aria-label="정렬">
-            <option value="freq">빈출순 (freq↓)</option>
-            <option value="latest">최신순</option>
-            <option value="round">회차순</option>
+          <button class="switch-pill" id="toggleGlobalSearch" aria-pressed="false" title="켜면 현재 섹션뿐 아니라 전 과목 1,860문항에서 검색합니다">
+            <span>전체 검색</span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          </button>
+          <select class="select-box" id="sortSelect" aria-label="정렬 기준">
+            <option value="freq">빈출순 (많이 나온 순)</option>
+            <option value="latest">최신 기출순</option>
+            <option value="round">과거 회차순</option>
+            <option value="shuffle">🔀 순서 섞기</option>
           </select>
-          <div class="seg-group" id="statusFilterGroup">
-            <button class="seg-btn active" data-st="all">전체</button>
-            <button class="seg-btn" data-st="unchecked">미체크</button>
-            <button class="seg-btn" data-st="weak">헷갈림+모름</button>
-            <button class="seg-btn" data-st="core">🔥 CORE 필수</button>
-          </div>
         </div>
         <div class="filter-row">
-          <input type="search" class="search-input" id="searchInput" placeholder="문제, 보기, 해설, 3초 공식, 문항ID 검색 (예: -7, 기본키)...">
-          <div class="switch-wrap" id="toggleGlobalSearch" title="켜면 현재 섹션뿐 아니라 전 과목 1,860문항에서 검색합니다">
-            <span>🌐 전체 검색</span>
-            <span class="switch-dot"></span>
+          <button class="switch-pill" id="toggleCompress" aria-pressed="true" title="중복 기출을 대표 문제 1개로 묶어서 보여줍니다">
+            <span>중복 압축</span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          </button>
+          <button class="switch-pill" id="toggleHideSkip" aria-pressed="true" title="출제 빈도가 낮은 지엽적 문항(SKIP)을 숨깁니다">
+            <span>SKIP 숨김</span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          </button>
+          <div class="seg-group" id="statusFilterGroup" role="group" aria-label="학습 상태 필터">
+            <button class="seg-btn active" data-st="all">전체</button>
+            <button class="seg-btn" data-st="unchecked">미체크</button>
+            <button class="seg-btn" data-st="weak">헷갈림·모름</button>
+            <button class="seg-btn" data-st="core">🔥 필수</button>
           </div>
-          <button class="icon-btn" id="btnResetFilters" style="display:none">↺ 필터 초기화</button>
+          <button class="btn btn-ghost" id="btnResetFilters" style="display:none;margin-left:auto">↺ 필터 초기화</button>
         </div>
         <div class="kw-bar" id="kwBar"></div>
       </section>
 
+      <!-- Result Bar -->
       <div class="result-bar">
-        <span id="resultCount">0문항</span>
-        <span class="kbd-hint"><kbd>J</kbd>/<kbd>K</kbd> 이동 · <kbd>Q</kbd>완벽 <kbd>W</kbd>헷갈림 <kbd>E</kbd>모름 · <kbd>Space</kbd> 해설</span>
+        <span class="tnum" id="resultCount">0문항</span>
+        <div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="btnToggleAllExp" style="height:30px;font-size:12px">해설 모두 접기</button>
+          <span class="kbd-hint desktop-only">
+            <span><kbd>/</kbd> 검색</span>
+            <span><kbd>J</kbd>/<kbd>K</kbd> 이동</span>
+            <span><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> 체크</span>
+            <span><kbd>Space</kbd> 해설</span>
+          </span>
+        </div>
       </div>
 
-      <div id="questionList"></div>
+      <div class="q-list" id="questionList"></div>
       <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
-        <button class="primary-btn" id="btnLoadMore">더 보기</button>
+        <button class="btn btn-primary" id="btnLoadMore">더 보기</button>
       </div>
     </div>
 
-    <!-- Mock Exam Container -->
+    <!-- MOCK EXAM VIEW -->
     <div id="mockView" style="display:none">
       <div class="mock-bar">
-        <select class="select-box" id="mockRoundSelect"></select>
-        <div class="timer-pill" id="mockTimer">60:00</div>
-        <button class="icon-btn" id="btnTimerToggle">⏸ 일시정지</button>
-        <button class="icon-btn" id="btnMockReset">↺ 다시 풀기</button>
-        <button class="primary-btn" id="btnMockSubmit" style="margin-left:auto">채점 및 제출</button>
+        <select class="select-box" id="mockRoundSelect" aria-label="모의고사 회차 선택"></select>
+        <div class="timer-pill tnum" id="mockTimer" aria-live="off">60:00</div>
+        <button class="btn" id="btnTimerToggle">⏸ 일시정지</button>
+        <button class="btn" id="btnMockReset">↺ 초기화</button>
+        <button class="btn btn-primary" id="btnMockSubmit" style="margin-left:auto">채점 및 제출</button>
+      </div>
+      <div class="mock-meta-strip" id="mockMetaStrip">
+        <span id="mockProgressText">응답 0 / 60 · 미응답 60</span>
+        <span id="mockFlagText">🚩 깃발 0</span>
       </div>
       <div id="mockScoreBoard" style="display:none"></div>
-      <button class="icon-btn omr-toggle-btn" id="btnOmrToggle">📋 OMR 답안표 펼치기 (60문항)</button>
+      <button class="btn omr-toggle-btn" id="btnOmrToggle" aria-expanded="false">📋 OMR 답안표 펼치기 (60문항)</button>
       <div class="omr-grid mobile-omr-collapsed" id="mockOmr"></div>
-      <div id="mockQuestions"></div>
+      <div class="q-list" id="mockQuestions"></div>
     </div>
   </main>
 </div>
 
-<!-- Drawer -->
+<!-- Mobile Bottom Navigation (4 primary tabs in thumb zone) -->
+<nav class="bottom-nav" id="bottomNav" aria-label="모바일 과목 이동">
+  <button class="bnav-btn active" data-subj="2"><span class="ico">📊</span><span>2과목</span></button>
+  <button class="bnav-btn" data-subj="3"><span class="ico">🗄️</span><span>3과목</span></button>
+  <button class="bnav-btn" data-subj="1"><span class="ico">💻</span><span>1과목</span></button>
+  <button class="bnav-btn" data-subj="mock"><span class="ico">📝</span><span>모의고사</span></button>
+</nav>
+
+<!-- Related Question Drawer / Bottom Sheet -->
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer-handle"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="연관 기출 상세">
+  <div class="drawer-handle" aria-hidden="true"></div>
   <div class="drawer-head">
-    <button class="icon-btn" id="btnDrawerBack" style="display:none">← 이전 문제</button>
+    <button class="btn" id="btnDrawerBack" style="display:none;height:36px">← 이전</button>
     <div class="drawer-title" id="drawerTitle">연관 기출 보기</div>
-    <button class="icon-btn" id="btnDrawerClose">✕ 닫기</button>
+    <button class="btn" id="btnDrawerClose" style="height:36px">✕ 닫기</button>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
 
 <!-- Image Lightbox -->
-<div class="modal-backdrop" id="imgModal">
-  <button class="lightbox-close" id="btnImgClose">✕ 닫기 (Esc)</button>
-  <img class="lightbox-img" id="imgModalTarget" src="" alt="확대 이미지">
+<div class="modal-backdrop" id="imgModal" role="dialog" aria-label="이미지 확대 보기">
+  <button class="lightbox-close" id="btnImgClose">✕ 닫기</button>
+  <img class="lightbox-img" id="imgModalTarget" src="" alt="확대된 문제 이미지">
 </div>
-<button class="scroll-top-btn" id="btnScrollTop" title="맨 위로" aria-label="맨 위로">↑</button>
-<div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
 <!-- Shortcut Help Modal -->
-<div class="modal-backdrop" id="helpModal">
+<div class="modal-backdrop" id="helpModal" role="dialog" aria-label="키보드 단축키 안내">
   <div class="help-card">
-    <h3>⌨️ 초고속 1손 단축키</h3>
+    <h3>⌨️ 키보드 학습 단축키</h3>
     <div class="help-grid">
+      <div><kbd>/</kbd></div><div>검색창으로 즉시 포커스 이동</div>
       <div><kbd>J</kbd> / <kbd>↓</kbd></div><div>다음 문제로 포커스 이동</div>
       <div><kbd>K</kbd> / <kbd>↑</kbd></div><div>이전 문제로 포커스 이동</div>
       <div><kbd>Q</kbd></div><div><strong>완벽</strong> 체크 후 자동으로 다음 문제 이동</div>
       <div><kbd>W</kbd></div><div><strong>헷갈림</strong> 체크 후 자동으로 다음 문제 이동</div>
       <div><kbd>E</kbd></div><div><strong>모름</strong> 체크 후 자동으로 다음 문제 이동</div>
-      <div><kbd>Space</kbd></div><div>현재 포커스 문제 해설 접기 / 펴기</div>
+      <div><kbd>Space</kbd></div><div>현재 포커스 문제 해설 펼치기 / 접기</div>
       <div><kbd>1</kbd> ~ <kbd>4</kbd></div><div>풀이 모드에서 보기 선택 및 즉시 채점</div>
-      <div><kbd>Esc</kbd></div><div>우측 슬라이드 드로어 / 확대 이미지 닫기</div>
+      <div><kbd>우클릭 / ✕</kbd></div><div>풀이·모의고사 보기 소거법(취소선) 토글</div>
+      <div><kbd>Esc</kbd></div><div>열린 드로어 / 확대 이미지 / 모달 닫기</div>
     </div>
-    <div style="text-align:right;margin-top:16px">
-      <button class="primary-btn" id="btnHelpClose">확인</button>
+    <div style="display:flex;justify-content:flex-end;margin-top:24px">
+      <button class="btn btn-primary" id="btnHelpClose">확인</button>
     </div>
   </div>
 </div>
+
+<button class="scroll-top-btn" id="btnScrollTop" title="맨 위로 이동" aria-label="맨 위로 이동">↑</button>
+<div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
 <script>
@@ -739,54 +2046,101 @@ kbd {
   "use strict";
   const DATA = window.STUDY_DATA;
   if (!DATA || !DATA.items) {
-    document.body.innerHTML = "<div style='padding:40px;text-align:center'><h2>data.js를 불러오지 못했습니다.</h2><p>python scripts/rebuild_dist.py 를 먼저 실행해 주세요.</p></div>";
+    document.body.innerHTML = "<div style='padding:48px 24px;text-align:center'><h2>data.js를 불러오지 못했습니다.</h2><p style='color:var(--text-muted)'>python scripts/rebuild_dist.py 를 실행한 뒤 다시 열어 주세요.</p></div>";
     return;
   }
 
   const CIRCLED = ["①", "②", "③", "④"];
-  const SUBJ_NAMES = { 1: "1과목 컴일", 2: "2과목 스프레드시트", 3: "3과목 DB" };
+  const SUBJ_NAMES = { 1: "1과목 컴퓨터 일반", 2: "2과목 스프레드시트", 3: "3과목 데이터베이스" };
   const STORAGE_KEY = "comhwal_study_progress_v1";
   const THEME_KEY = "comhwal_study_theme_v1";
+  const FONT_KEY = "comhwal_study_font_v1";
+  const STATE_KEY = "comhwal_study_state_v1";
+  const DAILY_KEY = "comhwal_study_daily_v1";
 
-  // State
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function saveJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function haptic(ms) {
+    try { if (navigator.vibrate) navigator.vibrate(ms || 10); } catch (e) {}
+  }
+
+  const savedMeta = loadJSON(STATE_KEY, {});
+  const savedDaily = loadJSON(DAILY_KEY, { date: todayStr(), count: 0 });
+  const dailyData = savedDaily.date === todayStr() ? savedDaily : { date: todayStr(), count: 0 };
+
   const state = {
-    subject: 2, // 2 | 3 | 1 | "mock"
-    section: "S2-01",
-    quizMode: false, // false = 정답·해설 항상 표시 (기본)
-    compress: true,
-    hideSkip: true,
+    subject: (savedMeta.subject === 1 || savedMeta.subject === 2 || savedMeta.subject === 3) ? savedMeta.subject : 2,
+    section: typeof savedMeta.section === "string" ? savedMeta.section : "S2-01",
+    quizMode: false,
+    compress: typeof savedMeta.compress === "boolean" ? savedMeta.compress : true,
+    hideSkip: typeof savedMeta.hideSkip === "boolean" ? savedMeta.hideSkip : true,
     sort: "freq",
+    shuffleSeed: 1,
+    shuffleMap: {},
     statusFilter: "all",
     kw: "ALL",
     search: "",
     globalSearch: false,
     csOpen: true,
+    allExpCollapsed: false,
     focusIdx: 0,
     visibleLimit: 60,
-    progress: loadProgress(), // { [id]: "ok" | "mid" | "no" }
-    quizAnswers: {}, // { [id]: 1..4 }
-    expOverrides: {}, // { [id]: true | false }
+    progress: loadJSON(STORAGE_KEY, {}),
+    quizAnswers: {},
+    strikeouts: {},
+    expOverrides: {},
     drawerStack: [],
     filteredItems: [],
-    // Mock exam
     mockRound: DATA.meta.files[0] || "",
     mockAnswers: {},
+    mockStrikes: {},
+    mockFlags: {},
     mockSubmitted: false,
     mockSeconds: 3600,
     mockRunning: false,
     mockTimerId: null
   };
 
-  // Helpers
-  function loadProgress() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : {};
-    } catch (e) { return {}; }
+  function saveProgress() { saveJSON(STORAGE_KEY, state.progress); }
+  function saveUiState() {
+    saveJSON(STATE_KEY, {
+      subject: state.subject === "mock" ? 2 : state.subject,
+      section: state.section,
+      compress: state.compress,
+      hideSkip: state.hideSkip
+    });
   }
-  function saveProgress() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); } catch (e) {}
+  function bumpDaily() {
+    const t = todayStr();
+    if (dailyData.date !== t) { dailyData.date = t; dailyData.count = 0; }
+    dailyData.count += 1;
+    saveJSON(DAILY_KEY, dailyData);
+    updateDailyUI();
   }
+  function updateDailyUI() {
+    const el = document.getElementById("dailyCountNum");
+    if (el) el.textContent = String(dailyData.count);
+  }
+  function syncScrollLock() {
+    const locked =
+      document.getElementById("drawer").classList.contains("open") ||
+      document.getElementById("sidebar").classList.contains("mobile-open") ||
+      document.getElementById("imgModal").classList.contains("open") ||
+      document.getElementById("helpModal").classList.contains("open");
+    document.body.classList.toggle("no-scroll", locked);
+  }
+
   function esc(str) {
     if (str == null) return "";
     return String(str)
@@ -795,38 +2149,78 @@ kbd {
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
+  function escRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+  function hlEsc(str) {
+    const escaped = esc(str);
+    const q = state.search.trim();
+    if (!q || q.length < 1) return escaped;
+    try {
+      const re = new RegExp("(" + escRegExp(esc(q)) + ")", "gi");
+      return escaped.replace(re, '<mark class="hl">$1</mark>');
+    } catch (e) {
+      return escaped;
+    }
+  }
   function fmtExp(str) {
     if (!str) return "";
     return String(str).split("\n").map(line => {
-      let s = esc(line);
+      let s = hlEsc(line);
       s = s.replace(/`([^`]+)`/g, '<code class="exp-code">$1</code>');
-      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      return '<div class="exp-line">' + s + '</div>';
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return '<div class="exp-line">' + s + "</div>";
     }).join("");
   }
-  function fmtIdLabel(id) {
-    return "[" + id + "번]";
-  }
+  function fmtIdLabel(id) { return "[" + id + "번]"; }
   function fileOrderIndex(file) {
     const idx = DATA.meta.files.indexOf(file);
     return idx === -1 ? 9999 : idx;
   }
-
-  // Theme init
-  (function initTheme() {
-    const saved = localStorage.getItem(THEME_KEY) || "dark";
-    document.documentElement.setAttribute("data-theme", saved);
-    updateThemeBtn(saved);
-  })();
-  function updateThemeBtn(theme) {
-    document.getElementById("btnTheme").textContent = theme === "dark" ? "☀️ 라이트" : "🌙 다크";
+  function rebuildShuffleMap() {
+    const arr = DATA.items.map(it => it.id);
+    let seed = (state.shuffleSeed = (state.shuffleSeed + 1) | 0);
+    for (let i = arr.length - 1; i > 0; i--) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const j = seed % (i + 1);
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    const map = {};
+    for (let i = 0; i < arr.length; i++) map[arr[i]] = i;
+    state.shuffleMap = map;
   }
 
-  // Meta badge
-  document.getElementById("metaBadge").textContent =
-    DATA.meta.totalItems.toLocaleString() + "문항 · 대표 " + DATA.meta.repItems + "문항";
+  // Validate saved section belongs to saved subject
+  (function validateSavedSection() {
+    const secs = DATA.meta.sections.filter(s => s.s === state.subject);
+    if (!secs.some(s => s.code === state.section)) {
+      state.section = secs[0] ? secs[0].code : "S2-01";
+    }
+  })();
 
-  // Sidebar & Section Rendering
+  // Theme & Font Scale init
+  (function initPrefs() {
+    const theme = localStorage.getItem(THEME_KEY) || "dark";
+    applyTheme(theme);
+    const font = localStorage.getItem(FONT_KEY) || "md";
+    document.documentElement.setAttribute("data-font", font);
+    document.getElementById("btnFont").textContent = font === "lg" ? "가-" : "가+";
+    document.getElementById("toggleCompress").setAttribute("aria-pressed", String(state.compress));
+    document.getElementById("toggleHideSkip").setAttribute("aria-pressed", String(state.hideSkip));
+    document.querySelectorAll(".subj-tab").forEach(b => b.classList.toggle("active", b.dataset.subj === String(state.subject)));
+    document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.subj === String(state.subject)));
+    updateDailyUI();
+  })();
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.getElementById("btnTheme").textContent = theme === "dark" ? "☀️" : "🌙";
+    const meta = document.getElementById("metaThemeColor");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0f14" : "#f3f5f8");
+  }
+
+  document.getElementById("metaBadge").textContent =
+    `${DATA.meta.totalItems.toLocaleString()}문항 · 대표 ${DATA.meta.repItems}문항`;
+
   function getSubjectSections(subj) {
     return DATA.meta.sections.filter(s => s.s === subj);
   }
@@ -834,7 +2228,7 @@ kbd {
   function renderSidebar() {
     const subj = state.subject === "mock" ? 2 : state.subject;
     const secs = getSubjectSections(subj);
-    document.getElementById("sidebarSubjectLabel").textContent = SUBJ_NAMES[subj] + " 섹션";
+    document.getElementById("sidebarSubjectLabel").textContent = SUBJ_NAMES[subj];
 
     let totalBase = 0, totalDone = 0;
     const html = secs.map(sec => {
@@ -847,23 +2241,24 @@ kbd {
         <button class="sec-item ${state.section === sec.code ? "active" : ""}" data-sec="${sec.code}">
           <div class="sec-top">
             <span class="sec-code">${sec.code}</span>
-            <span class="sec-count">${secItems.length}문항</span>
+            <span class="sec-count tnum">${secItems.length}문항</span>
           </div>
           <div class="sec-title" title="${esc(sec.title)}">${esc(sec.title)}</div>
-          <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
-          <div class="prog-meta"><span>완벽 ${done}/${secItems.length}</span><span>${pct}%</span></div>
+          <div class="prog-bar sm"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="sec-meta tnum"><span>완벽 ${done}/${secItems.length}</span><span>${pct}%</span></div>
         </button>`;
     }).join("");
 
     const overallPct = totalBase ? Math.round((totalDone / totalBase) * 100) : 0;
-    document.getElementById("sidebarOverallPct").textContent = `완료 ${overallPct}%`;
+    document.getElementById("sidebarOverallPct").textContent = `${overallPct}% 완료`;
+    document.getElementById("sidebarOverallBar").style.width = `${overallPct}%`;
+
     const curSec = secs.find(s => s.code === state.section) || secs[0];
     if (curSec) {
-      const mc = document.getElementById("mobileSecCode");
-      const mt = document.getElementById("mobileSecTitle");
-      if (mc) mc.textContent = curSec.code;
-      if (mt) mt.textContent = curSec.title;
+      document.getElementById("mobileSecCode").textContent = curSec.code;
+      document.getElementById("mobileSecTitle").textContent = curSec.title;
     }
+
     const listEl = document.getElementById("sectionList");
     listEl.innerHTML = html;
     listEl.querySelectorAll(".sec-item").forEach(btn => {
@@ -872,36 +2267,36 @@ kbd {
         state.kw = "ALL";
         state.focusIdx = 0;
         state.visibleLimit = 60;
-        document.getElementById("sidebar").classList.remove("mobile-open");
+        saveUiState();
+        closeMobileSidebar();
         renderAllStudy();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
   }
 
-  // Cheatsheet Rendering
   function renderCheatsheet() {
     const cs = DATA.cheatsheets[state.section];
     const box = document.getElementById("cheatsheetBox");
-    if (!cs) {
-      box.style.display = "none";
-      return;
-    }
+    if (!cs) { box.style.display = "none"; return; }
     box.style.display = "block";
-    const flowHtml = (cs.flow || []).map(x => `<li>${esc(x)}</li>`).join("");
-    const trapHtml = (cs.top_traps || []).map(x => `<li>${esc(x)}</li>`).join("");
+    const flowHtml = (cs.flow || []).map(x => `<li>${fmtExp(x)}</li>`).join("");
+    const trapHtml = (cs.top_traps || []).map(x => `<li>${fmtExp(x)}</li>`).join("");
     box.innerHTML = `
-      <button class="cs-head" id="csToggleBtn">
-        <span>🧭 [${esc(cs.code)}] 큰 그림 치트시트 — ${esc(cs.title)}</span>
-        <span style="font-size:12px;color:var(--text-muted)">${state.csOpen ? "▲ 접기" : "▼ 펼치기"}</span>
+      <button class="cs-head" id="csToggleBtn" aria-expanded="${state.csOpen}">
+        <div class="cs-head-left">
+          <span class="cs-eyebrow">${esc(cs.code)} 핵심 치트시트</span>
+          <span class="cs-title">${esc(cs.title)}</span>
+        </div>
+        <span class="cs-chevron">${state.csOpen ? "접기 ▲" : "펼치기 ▼"}</span>
       </button>
       <div class="cs-body ${state.csOpen ? "" : "collapsed"}">
         <div class="cs-col">
-          <h4>📌 한눈에 잡는 개념 흐름</h4>
+          <h4 class="cs-col-title">🧭 한눈에 잡는 개념 흐름</h4>
           <ul class="cs-list">${flowHtml}</ul>
         </div>
         <div class="cs-col traps">
-          <h4>⚡ 시험장 3초 컷 단골 함정</h4>
+          <h4 class="cs-col-title">⚡ 시험장 3초 컷 단골 함정</h4>
           <ul class="cs-list">${trapHtml}</ul>
         </div>
       </div>`;
@@ -911,7 +2306,6 @@ kbd {
     });
   }
 
-  // Keyword chips
   function renderKwBar() {
     const baseItems = DATA.items.filter(it =>
       it.c === state.section &&
@@ -923,7 +2317,8 @@ kbd {
     const sortedKws = Object.entries(counts).sort((a, b) => b[1] - a[1]);
 
     const bar = document.getElementById("kwBar");
-    bar.innerHTML = `<button class="kw-chip ${state.kw === "ALL" ? "active" : ""}" data-kw="ALL">전체 (${baseItems.length})</button>` +
+    bar.innerHTML =
+      `<button class="kw-chip ${state.kw === "ALL" ? "active" : ""}" data-kw="ALL">전체 (${baseItems.length})</button>` +
       sortedKws.map(([kw, cnt]) =>
         `<button class="kw-chip ${state.kw === kw ? "active" : ""}" data-kw="${esc(kw)}">${esc(kw)} (${cnt})</button>`
       ).join("");
@@ -939,15 +2334,14 @@ kbd {
     });
   }
 
-  // Filtering & Sorting
   function computeFilteredItems() {
     const q = state.search.trim().toLowerCase();
     const useGlobal = state.globalSearch && q.length > 0;
-    const hasActiveFilter = !!(q || state.statusFilter !== "all" || state.kw !== "ALL" || state.globalSearch);
+    const hasFilter = !!(q || state.statusFilter !== "all" || state.kw !== "ALL" || state.globalSearch);
     const resetBtn = document.getElementById("btnResetFilters");
-    if (resetBtn) resetBtn.style.display = hasActiveFilter ? "inline-flex" : "none";
+    if (resetBtn) resetBtn.style.display = hasFilter ? "inline-flex" : "none";
 
-    let list = DATA.items.filter(it => {
+    const list = DATA.items.filter(it => {
       if (!useGlobal && it.c !== state.section) return false;
       if (state.compress && !it.is_rep) return false;
       if (state.hideSkip && it.priority === "SKIP") return false;
@@ -970,41 +2364,39 @@ kbd {
       list.sort((a, b) => (b.freq - a.freq) || (fileOrderIndex(a.file) - fileOrderIndex(b.file)) || (a.num - b.num));
     } else if (state.sort === "latest") {
       list.sort((a, b) => (fileOrderIndex(a.file) - fileOrderIndex(b.file)) || (a.num - b.num));
+    } else if (state.sort === "shuffle") {
+      list.sort((a, b) => (state.shuffleMap[a.id] ?? 0) - (state.shuffleMap[b.id] ?? 0));
     } else {
       list.sort((a, b) => (fileOrderIndex(b.file) - fileOrderIndex(a.file)) || (a.num - b.num));
     }
     return list;
   }
 
-  // Build Card HTML (shared by main list & drawer)
   function buildCardInnerHTML(item, opts) {
     const isDrawer = !!(opts && opts.isDrawer);
     const showAnswerNow = isDrawer ? true : (!state.quizMode || !!state.quizAnswers[item.id]);
     const userPicked = isDrawer ? null : (state.quizAnswers[item.id] || null);
     const st = state.progress[item.id] || "";
-
     const crossIdxSet = new Set((item.cross_opts || []).map(co => co.opt_idx));
     const isExpOpen = isDrawer
       ? true
-      : (item.id in state.expOverrides ? state.expOverrides[item.id] : showAnswerNow);
+      : (item.id in state.expOverrides ? state.expOverrides[item.id] : (!state.allExpCollapsed && showAnswerNow));
 
-    // Priority badge
     let prioBadge = "";
     if (item.priority === "CORE") {
       prioBadge = `<span class="badge badge-core">🔥 필수</span>`;
     } else if (item.priority === "SKIP") {
-      prioBadge = `<span class="badge badge-skip">⏭️ 제껴도 됨${item.skip_reason ? ": " + esc(item.skip_reason) : ""}</span>`;
+      prioBadge = `<span class="badge badge-skip">⏭️ SKIP${item.skip_reason ? ": " + esc(item.skip_reason) : ""}</span>`;
     }
-
     const freqBadge = item.freq >= 2
-      ? `<span class="badge badge-freq">🔥 ${item.freq}회 출제</span>`
-      : `<span class="badge" style="background:var(--bg-soft);color:var(--text-muted)">1회 출제</span>`;
+      ? `<span class="badge badge-freq">${item.freq}회 출제</span>`
+      : `<span class="badge badge-muted">1회 출제</span>`;
 
-    // Options
     const optHtml = (item.opt || []).map((txt, idx) => {
       const optNum = idx + 1;
       const isAns = optNum === item.ans;
       const isCross = !isAns && crossIdxSet.has(optNum);
+      const isStruck = !showAnswerNow && !isDrawer && !!state.strikeouts[item.id + ":" + optNum];
       let cls = "opt-item";
       let tag = "";
 
@@ -1014,104 +2406,132 @@ kbd {
           tag = `<span class="opt-tag opt-tag-ans">정답</span>`;
         } else if (userPicked === optNum) {
           cls += " is-wrong";
-          tag = `<span class="opt-tag opt-tag-wrong">오답</span>`;
+          tag = `<span class="opt-tag opt-tag-wrong">내 답</span>`;
         } else if (isCross) {
           cls += " is-cross";
           tag = `<span class="opt-tag opt-tag-cross" title="이 문제에서는 오답이지만, 다른 기출에서 핵심 출제되는 지문입니다">📌 타기출 핵심지문</span>`;
         }
       } else {
-        cls += " clickable";
+        cls += " clickable" + (isStruck ? " is-struck" : "");
       }
 
+      const strikeBtn = (!showAnswerNow && !isDrawer)
+        ? `<button type="button" class="opt-strike-btn ${isStruck ? "active" : ""}" data-strike-qid="${item.id}" data-strike-opt="${optNum}" title="소거법 취소선 토글" aria-label="${optNum}번 보기 취소선 토글" aria-pressed="${isStruck}">✕</button>`
+        : "";
+
       return `
-        <button class="${cls}" data-qid="${item.id}" data-opt="${optNum}" ${showAnswerNow ? "disabled" : ""}>
-          <span class="opt-num">${CIRCLED[idx]}</span>
-          <span class="opt-body">${esc(txt)}</span>
-          ${tag}
-        </button>`;
+        <div class="opt-row">
+          <button class="${cls}" data-qid="${item.id}" data-opt="${optNum}" ${showAnswerNow ? "disabled" : ""}>
+            <span class="opt-num">${CIRCLED[idx]}</span>
+            <span class="opt-body">${hlEsc(txt)}</span>
+            ${tag}
+          </button>
+          ${strikeBtn}
+        </div>`;
     }).join("");
 
-    // Explanation 2-column
+    let quizFeedback = "";
+    if (!isDrawer && state.quizMode && userPicked) {
+      const ok = userPicked === item.ans;
+      quizFeedback = ok
+        ? `<span class="quiz-feedback ok">✓ 정답입니다</span>`
+        : `<span class="quiz-feedback no">✕ 오답 (정답 ${CIRCLED[(item.ans || 1) - 1]})</span>`;
+    }
+
     let expContent = "";
     if (!item.has_exp) {
-      expContent = `<div class="exp-text" style="color:var(--text-muted)">이 문항의 해설이 아직 등록되지 않았습니다. (정답: ${CIRCLED[(item.ans || 1) - 1]})</div>`;
+      expContent = `<div class="exp-text" style="color:var(--text-muted)">해설이 아직 등록되지 않았습니다. (정답: ${CIRCLED[(item.ans || 1) - 1]})</div>`;
     } else {
       const hasCross = item.cross_opts && item.cross_opts.length > 0;
       const crossHtml = hasCross ? `
         <div>
-          <div class="exp-sec-title cross">📌 같이 외울 고가치 지문</div>
-          ${item.cross_opts.map(co => `
-            <div class="cross-item">
-              <div class="cross-note"><strong>${CIRCLED[(co.opt_idx || 1) - 1]}</strong> ${fmtExp(co.note)}</div>
-              <div style="display:flex;flex-wrap:wrap;gap:5px">
-                ${(co.links || []).map(lid => `<button class="link-chip" data-open-id="${lid}">${fmtIdLabel(lid)}</button>`).join("")}
-              </div>
-            </div>`).join("")}
+          <div class="exp-sec-title cross">📌 같이 외울 타기출 핵심 지문</div>
+          <div class="cross-list">
+            ${item.cross_opts.map(co => `
+              <div class="cross-item">
+                <div class="cross-note"><strong>${CIRCLED[(co.opt_idx || 1) - 1]}</strong> ${fmtExp(co.note)}</div>
+                <div class="cross-links">
+                  ${(co.links || []).map(lid => `<button class="link-chip" data-open-id="${lid}">${fmtIdLabel(lid)}</button>`).join("")}
+                </div>
+              </div>`).join("")}
+          </div>
         </div>` : "";
 
       expContent = `
         <div class="exp-grid ${hasCross ? "two-col" : ""}">
           <div>
-            <div class="exp-sec-title">💡 정답 핵심 (${CIRCLED[(item.ans || 1) - 1]})</div>
+            <div class="exp-sec-title">💡 정답 핵심 해설 (${CIRCLED[(item.ans || 1) - 1]})</div>
             <div class="exp-text">${fmtExp(item.ans_exp)}</div>
-            ${item.trap ? `<div class="trap-box">⚡ 3초 컷: ${fmtExp(item.trap)}</div>` : ""}
+            ${item.trap ? `<div class="trap-box"><span class="trap-label">⚡ 3초 컷</span>${fmtExp(item.trap)}</div>` : ""}
           </div>
           ${crossHtml}
         </div>`;
     }
 
-    // Related links
     const sameChips = (item.same_links || []).map(lid =>
-      `<button class="link-chip same" data-open-id="${lid}">🔥 ${fmtIdLabel(lid)}</button>`
+      `<button class="link-chip same" data-open-id="${lid}" title="동일 기출 보기">🔥 ${fmtIdLabel(lid)}</button>`
     ).join("");
     const simChips = (item.sim_links || []).map(lid =>
-      `<button class="link-chip" data-open-id="${lid}">🔗 ${fmtIdLabel(lid)}</button>`
+      `<button class="link-chip" data-open-id="${lid}" title="유사 기출 보기">🔗 ${fmtIdLabel(lid)}</button>`
     ).join("");
-    const linksHtml = (sameChips || simChips) ? `
-      <div class="links-row">
-        <span class="links-label">연관 기출</span>
-        ${sameChips}${simChips}
-      </div>` : "";
 
     return `
       <div class="q-meta">
         <span class="badge badge-id">${fmtIdLabel(item.id)}</span>
-        ${state.globalSearch && state.search.trim() ? `<span class="badge" style="background:var(--accent-bg);color:var(--accent)">${esc(item.c)}</span>` : ""}
+        ${state.globalSearch && state.search.trim() ? `<span class="badge badge-sec">${esc(item.c)}</span>` : ""}
         <span class="badge badge-kw">${esc(item.kw)}</span>
         ${freqBadge}
         ${prioBadge}
-        <div class="status-btns">
-          <button class="st-btn ${st === "ok" ? "active-ok" : ""}" data-set-st="ok" data-qid="${item.id}">완벽</button>
-          <button class="st-btn ${st === "mid" ? "active-mid" : ""}" data-set-st="mid" data-qid="${item.id}">헷갈림</button>
-          <button class="st-btn ${st === "no" ? "active-no" : ""}" data-set-st="no" data-qid="${item.id}">모름</button>
-        </div>
       </div>
-      <div class="q-text">${esc(item.q)}</div>
+      <div class="q-text">${hlEsc(item.q)}</div>
       ${item.tbl ? `<pre class="tbl-box">${esc(item.tbl)}</pre>` : ""}
-      ${item.img ? `<div class="q-img-wrap"><img class="q-img" loading="lazy" src="${esc(item.img)}" data-zoom-src="${esc(item.img)}" alt="문제 이미지"></div>` : ""}
+      ${item.img ? `
+        <div class="q-img-wrap">
+          <img class="q-img" loading="lazy" src="${esc(item.img)}" data-zoom-src="${esc(item.img)}" alt="문제 첨부 그림">
+          <span class="q-img-caption">그림을 누르면 크게 확대됩니다</span>
+        </div>` : ""}
       <div class="opt-list">${optHtml}</div>
       ${!isDrawer ? `
         <div class="exp-toggle-row">
           <button class="exp-toggle-btn" data-toggle-exp="${item.id}">${isExpOpen ? "▲ 해설 접기" : "▼ 해설 보기"}</button>
+          ${quizFeedback}
         </div>` : ""}
       <div class="exp-box ${isExpOpen ? "" : "hidden"}">${expContent}</div>
-      ${linksHtml}
-    `;
+      <div class="card-footer">
+        <div class="links-group">
+          ${(sameChips || simChips) ? `<span class="links-label">연관 기출</span>${sameChips}${simChips}` : `<span class="links-label" style="opacity:0.6">연관 기출 없음</span>`}
+        </div>
+        <div class="status-btns" role="group" aria-label="이해 상태 체크">
+          <button class="st-btn ${st === "ok" ? "active-ok" : ""}" data-set-st="ok" data-qid="${item.id}">완벽</button>
+          <button class="st-btn ${st === "mid" ? "active-mid" : ""}" data-set-st="mid" data-qid="${item.id}">헷갈림</button>
+          <button class="st-btn ${st === "no" ? "active-no" : ""}" data-set-st="no" data-qid="${item.id}">모름</button>
+        </div>
+      </div>`;
   }
 
   function renderQuestions() {
     state.filteredItems = computeFilteredItems();
     const total = state.filteredItems.length;
-    document.getElementById("resultCount").textContent = `표시 ${Math.min(state.visibleLimit, total)} / ${total}문항`;
+    const scopeLabel = state.globalSearch && state.search.trim() ? "전 과목 검색" : state.section;
+    document.getElementById("resultCount").textContent =
+      `${scopeLabel} · 표시 ${Math.min(state.visibleLimit, total)} / ${total}문항`;
 
     const container = document.getElementById("questionList");
     if (total === 0) {
-      container.innerHTML = `<div class="empty-state">조건에 맞는 문항이 없습니다. 필터나 검색어를 조정해 보세요.</div>`;
+      container.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:28px">🔍</div>
+          <strong>조건에 맞는 문항이 없습니다.</strong>
+          <span style="font-size:13px;color:var(--text-muted)">검색어를 줄이거나 전체 검색을 켜서 다시 찾아보세요.</span>
+          <button class="btn btn-primary" id="btnEmptyReset" style="margin-top:8px">필터 초기화</button>
+        </div>`;
+      const br = document.getElementById("btnEmptyReset");
+      if (br) br.addEventListener("click", resetAllFilters);
       document.getElementById("loadMoreWrap").style.display = "none";
       return;
     }
-    if (state.focusIdx >= total) state.focusIdx = 0;
 
+    if (state.focusIdx >= total) state.focusIdx = 0;
     const slice = state.filteredItems.slice(0, state.visibleLimit);
     container.innerHTML = slice.map((item, idx) => {
       const cls = ["q-card"];
@@ -1122,7 +2542,7 @@ kbd {
 
     const moreWrap = document.getElementById("loadMoreWrap");
     if (total > state.visibleLimit) {
-      moreWrap.style.display = "block";
+      moreWrap.style.display = "flex";
       document.getElementById("btnLoadMore").textContent = `더 보기 (${total - state.visibleLimit}문항 남음)`;
     } else {
       moreWrap.style.display = "none";
@@ -1132,9 +2552,7 @@ kbd {
   function refreshSingleCard(qid) {
     const card = document.querySelector(`#questionList .q-card[data-qid="${CSS.escape(qid)}"]`);
     const item = DATA.itemsById[qid];
-    if (card && item) {
-      card.innerHTML = buildCardInnerHTML(item, { isDrawer: false });
-    }
+    if (card && item) card.innerHTML = buildCardInnerHTML(item, { isDrawer: false });
   }
 
   function renderAllStudy() {
@@ -1144,7 +2562,6 @@ kbd {
     renderQuestions();
   }
 
-  // Focus & Mark
   function setFocus(newIdx, scroll) {
     if (!state.filteredItems.length) return;
     newIdx = Math.max(0, Math.min(state.filteredItems.length - 1, newIdx));
@@ -1169,7 +2586,7 @@ kbd {
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 950);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1200);
   }
 
   function setStatus(qid, val, autoNext) {
@@ -1180,7 +2597,9 @@ kbd {
       cleared = true;
     } else {
       state.progress[qid] = val;
+      bumpDaily();
     }
+    haptic(8);
     saveProgress();
     renderSidebar();
     refreshSingleCard(qid);
@@ -1188,7 +2607,7 @@ kbd {
       renderDrawerCurrent();
     }
     if (autoNext) {
-      showToast(cleared ? "체크 해제 → 다음 문제" : `${labels[val]} 체크 → 다음 문제`);
+      showToast(cleared ? "체크 해제 → 다음 문제" : `${labels[val]} · 다음 문제`);
       setFocus(state.focusIdx + 1, true);
     }
   }
@@ -1197,17 +2616,15 @@ kbd {
   function openDrawer(qid, pushHistory) {
     const item = DATA.itemsById[qid];
     if (!item) return;
-    if (pushHistory !== false) {
-      if (state.drawerStack[state.drawerStack.length - 1] !== qid) {
-        state.drawerStack.push(qid);
-      }
+    if (pushHistory !== false && state.drawerStack[state.drawerStack.length - 1] !== qid) {
+      state.drawerStack.push(qid);
     }
     renderDrawerCurrent();
     document.getElementById("drawer").classList.add("open");
     document.getElementById("drawerBackdrop").classList.add("open");
     document.getElementById("drawer").setAttribute("aria-hidden", "false");
+    syncScrollLock();
   }
-
   function renderDrawerCurrent() {
     const qid = state.drawerStack[state.drawerStack.length - 1];
     const item = DATA.itemsById[qid];
@@ -1218,38 +2635,40 @@ kbd {
     body.innerHTML = buildCardInnerHTML(item, { isDrawer: true });
     body.scrollTop = 0;
   }
-
   function closeDrawer() {
     state.drawerStack = [];
     document.getElementById("drawer").classList.remove("open");
     document.getElementById("drawerBackdrop").classList.remove("open");
     document.getElementById("drawer").setAttribute("aria-hidden", "true");
+    syncScrollLock();
   }
 
-  // Event delegation for Study List & Drawer
+  // Card event delegation
   function handleCardInteraction(e, isDrawer) {
-    const openLink = e.target.closest("[data-open-id]");
-    if (openLink) {
-      openDrawer(openLink.dataset.openId, true);
+    const strikeBtn = e.target.closest("[data-strike-qid]");
+    if (strikeBtn && !isDrawer) {
+      const key = strikeBtn.dataset.strikeQid + ":" + strikeBtn.dataset.strikeOpt;
+      state.strikeouts[key] = !state.strikeouts[key];
+      haptic(6);
+      refreshSingleCard(strikeBtn.dataset.strikeQid);
       return;
     }
+    const openLink = e.target.closest("[data-open-id]");
+    if (openLink) { openDrawer(openLink.dataset.openId, true); return; }
     const imgEl = e.target.closest("[data-zoom-src]");
     if (imgEl) {
       document.getElementById("imgModalTarget").src = imgEl.dataset.zoomSrc;
       document.getElementById("imgModal").classList.add("open");
+      syncScrollLock();
       return;
     }
     const stBtn = e.target.closest("[data-set-st]");
-    if (stBtn) {
-      setStatus(stBtn.dataset.qid, stBtn.dataset.setSt, false);
-      return;
-    }
+    if (stBtn) { setStatus(stBtn.dataset.qid, stBtn.dataset.setSt, false); return; }
     const expBtn = e.target.closest("[data-toggle-exp]");
     if (expBtn) {
       const qid = expBtn.dataset.toggleExp;
-      const item = DATA.itemsById[qid];
       const defaultOpen = !state.quizMode || !!state.quizAnswers[qid];
-      const cur = qid in state.expOverrides ? state.expOverrides[qid] : defaultOpen;
+      const cur = qid in state.expOverrides ? state.expOverrides[qid] : (!state.allExpCollapsed && defaultOpen);
       state.expOverrides[qid] = !cur;
       refreshSingleCard(qid);
       return;
@@ -1257,9 +2676,11 @@ kbd {
     const optBtn = e.target.closest(".opt-item.clickable");
     if (optBtn && !isDrawer) {
       const qid = optBtn.dataset.qid;
-      const optNum = parseInt(optBtn.dataset.opt, 10);
-      state.quizAnswers[qid] = optNum;
+      const picked = parseInt(optBtn.dataset.opt, 10);
+      state.quizAnswers[qid] = picked;
       state.expOverrides[qid] = true;
+      const item = DATA.itemsById[qid];
+      haptic(item && picked === item.ans ? 10 : [15, 25, 15]);
       refreshSingleCard(qid);
       return;
     }
@@ -1268,10 +2689,17 @@ kbd {
       if (card) setFocus(parseInt(card.dataset.idx, 10), false);
     }
   }
-
-  document.getElementById("questionList").addEventListener("click", e => handleCardInteraction(e, false));
+  const qListEl = document.getElementById("questionList");
+  qListEl.addEventListener("click", e => handleCardInteraction(e, false));
+  qListEl.addEventListener("contextmenu", e => {
+    const optBtn = e.target.closest(".opt-item.clickable");
+    if (!optBtn) return;
+    e.preventDefault();
+    const key = optBtn.dataset.qid + ":" + optBtn.dataset.opt;
+    state.strikeouts[key] = !state.strikeouts[key];
+    refreshSingleCard(optBtn.dataset.qid);
+  });
   document.getElementById("drawerBody").addEventListener("click", e => handleCardInteraction(e, true));
-
   document.getElementById("btnDrawerClose").addEventListener("click", closeDrawer);
   document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
   document.getElementById("btnDrawerBack").addEventListener("click", () => {
@@ -1281,19 +2709,16 @@ kbd {
     }
   });
 
-  // Topbar & Filter Controls
-  document.getElementById("subjectTabs").addEventListener("click", e => {
-    const btn = e.target.closest(".subj-tab");
-    if (!btn) return;
-    document.querySelectorAll(".subj-tab").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const val = btn.dataset.subj;
+  // Shared subject switching (syncs desktop top tabs + mobile bottom nav)
+  function switchSubject(val) {
+    document.querySelectorAll(".subj-tab").forEach(b => b.classList.toggle("active", b.dataset.subj === String(val)));
+    document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.subj === String(val)));
+    const shell = document.getElementById("studyShell");
     if (val === "mock") {
       state.subject = "mock";
       document.getElementById("studyView").style.display = "none";
-      document.getElementById("mockView").style.display = "block";
-      document.getElementById("sidebar").style.display = "none";
-      document.getElementById("studyShell").style.gridTemplateColumns = "1fr";
+      document.getElementById("mockView").style.display = "flex";
+      shell.classList.add("no-sidebar");
       initMockView();
     } else {
       stopMockTimer();
@@ -1303,133 +2728,165 @@ kbd {
       state.kw = "ALL";
       state.focusIdx = 0;
       state.visibleLimit = 60;
-      document.getElementById("studyView").style.display = "block";
+      saveUiState();
+      document.getElementById("studyView").style.display = "flex";
       document.getElementById("mockView").style.display = "none";
-      document.getElementById("sidebar").style.display = "";
-      document.getElementById("studyShell").style.gridTemplateColumns = "";
+      shell.classList.remove("no-sidebar");
       renderAllStudy();
     }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.getElementById("subjectTabs").addEventListener("click", e => {
+    const btn = e.target.closest(".subj-tab");
+    if (btn) switchSubject(btn.dataset.subj);
+  });
+  document.getElementById("bottomNav").addEventListener("click", e => {
+    const btn = e.target.closest(".bnav-btn");
+    if (btn) switchSubject(btn.dataset.subj);
   });
 
-  document.getElementById("quizModeToggle").addEventListener("click", () => {
-    state.quizMode = !state.quizMode;
+  function setQuizMode(on) {
+    state.quizMode = on;
     state.quizAnswers = {};
+    state.strikeouts = {};
     state.expOverrides = {};
-    const el = document.getElementById("quizModeToggle");
-    el.classList.toggle("quiz-on", state.quizMode);
+    document.getElementById("quizModeToggle").setAttribute("aria-pressed", String(on));
+    document.getElementById("quizBanner").style.display = on ? "flex" : "none";
+    renderQuestions();
+    showToast(on ? "풀이 모드 켜짐 (정답 숨김)" : "해설 보기 모드");
+  }
+  document.getElementById("quizModeToggle").addEventListener("click", () => setQuizMode(!state.quizMode));
+  document.getElementById("btnExitQuiz").addEventListener("click", () => setQuizMode(false));
+
+  document.getElementById("btnToggleAllExp").addEventListener("click", () => {
+    state.allExpCollapsed = !state.allExpCollapsed;
+    state.expOverrides = {};
+    document.getElementById("btnToggleAllExp").textContent = state.allExpCollapsed ? "해설 모두 펼치기" : "해설 모두 접기";
     renderQuestions();
   });
 
+  function setPressed(id, on) {
+    document.getElementById(id).setAttribute("aria-pressed", String(on));
+  }
   document.getElementById("toggleCompress").addEventListener("click", () => {
     state.compress = !state.compress;
-    document.getElementById("toggleCompress").classList.toggle("on", state.compress);
-    state.focusIdx = 0;
-    state.visibleLimit = 60;
+    setPressed("toggleCompress", state.compress);
+    state.focusIdx = 0; state.visibleLimit = 60;
+    saveUiState();
     renderAllStudy();
   });
-
   document.getElementById("toggleHideSkip").addEventListener("click", () => {
     state.hideSkip = !state.hideSkip;
-    document.getElementById("toggleHideSkip").classList.toggle("on", state.hideSkip);
-    state.focusIdx = 0;
-    state.visibleLimit = 60;
-    renderKwBar();
+    setPressed("toggleHideSkip", state.hideSkip);
+    state.focusIdx = 0; state.visibleLimit = 60;
+    saveUiState();
+    renderKwBar(); renderQuestions();
+  });
+  document.getElementById("toggleGlobalSearch").addEventListener("click", () => {
+    state.globalSearch = !state.globalSearch;
+    setPressed("toggleGlobalSearch", state.globalSearch);
+    state.focusIdx = 0; state.visibleLimit = 60;
     renderQuestions();
+    showToast(state.globalSearch ? "전 과목 1,860문항에서 검색합니다" : "현재 섹션에서만 검색합니다");
   });
 
   document.getElementById("sortSelect").addEventListener("change", e => {
     state.sort = e.target.value;
+    if (state.sort === "shuffle") rebuildShuffleMap();
     state.focusIdx = 0;
     renderQuestions();
   });
-
   document.getElementById("statusFilterGroup").addEventListener("click", e => {
     const btn = e.target.closest(".seg-btn");
     if (!btn) return;
     document.querySelectorAll("#statusFilterGroup .seg-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     state.statusFilter = btn.dataset.st;
-    state.focusIdx = 0;
-    state.visibleLimit = 60;
+    state.focusIdx = 0; state.visibleLimit = 60;
     renderQuestions();
   });
 
   let searchTimer = null;
-  document.getElementById("searchInput").addEventListener("input", e => {
+  const searchInputEl = document.getElementById("searchInput");
+  const searchClearBtn = document.getElementById("btnSearchClear");
+  function syncSearchClear() {
+    searchClearBtn.classList.toggle("show", searchInputEl.value.length > 0);
+  }
+  searchInputEl.addEventListener("input", e => {
+    syncSearchClear();
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
       state.search = e.target.value;
-      state.focusIdx = 0;
-      state.visibleLimit = 60;
+      state.focusIdx = 0; state.visibleLimit = 60;
       renderQuestions();
     }, 140);
   });
-
-  document.getElementById("btnLoadMore").addEventListener("click", () => {
-    state.visibleLimit += 60;
+  searchClearBtn.addEventListener("click", () => {
+    searchInputEl.value = "";
+    state.search = "";
+    syncSearchClear();
+    state.focusIdx = 0; state.visibleLimit = 60;
     renderQuestions();
+    searchInputEl.focus();
   });
 
-  // Theme toggle
-  document.getElementById("btnTheme").addEventListener("click", () => {
-    const cur = document.documentElement.getAttribute("data-theme") || "dark";
-    const next = cur === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem(THEME_KEY, next);
-    updateThemeBtn(next);
-  });
-
-  // Mobile sidebar & filter toggle
-  function closeMobileSidebar() {
-    document.getElementById("sidebar").classList.remove("mobile-open");
-    document.getElementById("sidebarBackdrop").classList.remove("open");
-  }
-  function openMobileSidebar() {
-    document.getElementById("sidebar").classList.add("mobile-open");
-    document.getElementById("sidebarBackdrop").classList.add("open");
-  }
-  document.getElementById("btnMobileMenu").addEventListener("click", () => {
-    const open = document.getElementById("sidebar").classList.toggle("mobile-open");
-    document.getElementById("sidebarBackdrop").classList.toggle("open", open);
-  });
-  document.getElementById("btnMobileSecPill").addEventListener("click", openMobileSidebar);
-  document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
-  document.getElementById("sectionList").addEventListener("click", e => {
-    if (e.target.closest(".sec-item")) closeMobileSidebar();
-  });
-  document.getElementById("btnFilterToggle").addEventListener("click", () => {
-    const fp = document.getElementById("filterPanel");
-    const collapsed = fp.classList.toggle("mobile-collapsed");
-    document.getElementById("btnFilterToggle").textContent = collapsed ? "🎛️ 필터" : "▲ 접기";
-  });
-  document.getElementById("toggleGlobalSearch").addEventListener("click", () => {
-    state.globalSearch = !state.globalSearch;
-    document.getElementById("toggleGlobalSearch").classList.toggle("on", state.globalSearch);
-    state.focusIdx = 0;
-    state.visibleLimit = 60;
-    renderQuestions();
-    showToast(state.globalSearch ? "🌐 전체 1,860문항 검색 켜짐" : "현재 섹션 내 검색");
-  });
-  document.getElementById("btnResetFilters").addEventListener("click", () => {
+  function resetAllFilters() {
     state.search = "";
     state.statusFilter = "all";
     state.kw = "ALL";
     state.globalSearch = false;
-    document.getElementById("searchInput").value = "";
-    document.getElementById("toggleGlobalSearch").classList.remove("on");
+    searchInputEl.value = "";
+    syncSearchClear();
+    setPressed("toggleGlobalSearch", false);
     document.querySelectorAll("#statusFilterGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.st === "all"));
-    state.focusIdx = 0;
-    state.visibleLimit = 60;
-    renderKwBar();
-    renderQuestions();
+    state.focusIdx = 0; state.visibleLimit = 60;
+    renderKwBar(); renderQuestions();
+  }
+  document.getElementById("btnResetFilters").addEventListener("click", resetAllFilters);
+  document.getElementById("btnLoadMore").addEventListener("click", () => {
+    state.visibleLimit += 60; renderQuestions();
   });
-  document.getElementById("btnOmrToggle").addEventListener("click", () => {
-    const omr = document.getElementById("mockOmr");
-    const collapsed = omr.classList.toggle("mobile-omr-collapsed");
-    document.getElementById("btnOmrToggle").textContent = collapsed ? "📋 OMR 답안표 펼치기 (60문항)" : "▲ OMR 답안표 접기";
+
+  // Theme & Font size toggles
+  document.getElementById("btnTheme").addEventListener("click", () => {
+    const next = (document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
   });
-  document.getElementById("btnBackupMobile").addEventListener("click", () => document.getElementById("btnBackup").click());
-  document.getElementById("btnRestoreMobile").addEventListener("click", () => document.getElementById("btnRestore").click());
+  document.getElementById("btnFont").addEventListener("click", () => {
+    const next = (document.documentElement.getAttribute("data-font") || "md") === "md" ? "lg" : "md";
+    document.documentElement.setAttribute("data-font", next);
+    localStorage.setItem(FONT_KEY, next);
+    document.getElementById("btnFont").textContent = next === "lg" ? "가-" : "가+";
+    showToast(next === "lg" ? "큰 글씨 모드" : "기본 글씨 모드");
+  });
+
+  // Mobile sidebar & filter toggles
+  function openMobileSidebar() {
+    document.getElementById("sidebar").classList.add("mobile-open");
+    document.getElementById("sidebarBackdrop").classList.add("open");
+    syncScrollLock();
+  }
+  function closeMobileSidebar() {
+    document.getElementById("sidebar").classList.remove("mobile-open");
+    document.getElementById("sidebarBackdrop").classList.remove("open");
+    syncScrollLock();
+  }
+  document.getElementById("btnMobileMenu").addEventListener("click", () => {
+    if (document.getElementById("sidebar").classList.contains("mobile-open")) closeMobileSidebar();
+    else openMobileSidebar();
+  });
+  document.getElementById("btnMobileSecPill").addEventListener("click", openMobileSidebar);
+  document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+  document.getElementById("btnFilterToggle").addEventListener("click", () => {
+    const fp = document.getElementById("filterPanel");
+    const collapsed = fp.classList.toggle("mobile-collapsed");
+    const btn = document.getElementById("btnFilterToggle");
+    btn.setAttribute("aria-expanded", String(!collapsed));
+    btn.textContent = collapsed ? "🎛️ 필터" : "▲ 닫기";
+  });
+
+  // Scroll to top
   const scrollBtn = document.getElementById("btnScrollTop");
   window.addEventListener("scroll", () => {
     scrollBtn.classList.toggle("show", window.scrollY > 360);
@@ -1439,15 +2896,21 @@ kbd {
   // Modals
   document.getElementById("imgModal").addEventListener("click", () => {
     document.getElementById("imgModal").classList.remove("open");
+    syncScrollLock();
   });
   document.getElementById("btnHelp").addEventListener("click", () => {
     document.getElementById("helpModal").classList.add("open");
+    syncScrollLock();
   });
   document.getElementById("btnHelpClose").addEventListener("click", () => {
     document.getElementById("helpModal").classList.remove("open");
+    syncScrollLock();
   });
   document.getElementById("helpModal").addEventListener("click", e => {
-    if (e.target.id === "helpModal") e.target.classList.remove("open");
+    if (e.target.id === "helpModal") {
+      e.target.classList.remove("open");
+      syncScrollLock();
+    }
   });
 
   // Backup / Restore JSON
@@ -1458,10 +2921,9 @@ kbd {
     a.download = "comhwal_progress_backup.json";
     a.click();
     URL.revokeObjectURL(a.href);
+    showToast("진도 백업 파일을 저장했습니다");
   });
-  document.getElementById("btnRestore").addEventListener("click", () => {
-    document.getElementById("restoreFileInput").click();
-  });
+  document.getElementById("btnRestore").addEventListener("click", () => document.getElementById("restoreFileInput").click());
   document.getElementById("restoreFileInput").addEventListener("change", e => {
     const file = e.target.files[0];
     if (!file) return;
@@ -1474,7 +2936,7 @@ kbd {
           state.progress = prog;
           saveProgress();
           renderAllStudy();
-          alert("진도 복원이 완료되었습니다 (" + Object.keys(prog).length + "문항).");
+          showToast(`진도 복원 완료 (${Object.keys(prog).length}문항)`);
         }
       } catch (err) {
         alert("올바른 JSON 백업 파일이 아닙니다.");
@@ -1484,24 +2946,34 @@ kbd {
     e.target.value = "";
   });
 
-  // Keyboard Shortcuts
+  // Keyboard shortcuts (IME-safe)
   document.addEventListener("keydown", e => {
+    if (e.isComposing) return;
     const tag = (e.target && e.target.tagName || "").toUpperCase();
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-
     if (e.key === "Escape") {
       if (document.getElementById("imgModal").classList.contains("open")) {
-        document.getElementById("imgModal").classList.remove("open");
-        return;
+        document.getElementById("imgModal").classList.remove("open"); syncScrollLock(); return;
       }
       if (document.getElementById("helpModal").classList.contains("open")) {
-        document.getElementById("helpModal").classList.remove("open");
-        return;
+        document.getElementById("helpModal").classList.remove("open"); syncScrollLock(); return;
       }
       if (document.getElementById("drawer").classList.contains("open")) {
-        closeDrawer();
-        return;
+        closeDrawer(); return;
       }
+      if (document.getElementById("sidebar").classList.contains("mobile-open")) {
+        closeMobileSidebar(); return;
+      }
+      if (tag === "INPUT") { e.target.blur(); return; }
+      return;
+    }
+
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "/" && state.subject !== "mock") {
+      e.preventDefault();
+      const fp = document.getElementById("filterPanel");
+      if (fp.classList.contains("mobile-collapsed")) fp.classList.remove("mobile-collapsed");
+      searchInputEl.focus();
+      searchInputEl.select();
       return;
     }
 
@@ -1513,64 +2985,62 @@ kbd {
     const curItem = state.filteredItems[state.focusIdx];
 
     if (k === "j" || e.key === "ArrowDown") {
-      e.preventDefault();
-      setFocus(state.focusIdx + 1, true);
+      e.preventDefault(); setFocus(state.focusIdx + 1, true);
     } else if (k === "k" || e.key === "ArrowUp") {
-      e.preventDefault();
-      setFocus(state.focusIdx - 1, true);
+      e.preventDefault(); setFocus(state.focusIdx - 1, true);
     } else if (k === "q" && curItem) {
-      e.preventDefault();
-      setStatus(curItem.id, "ok", true);
+      e.preventDefault(); setStatus(curItem.id, "ok", true);
     } else if (k === "w" && curItem) {
-      e.preventDefault();
-      setStatus(curItem.id, "mid", true);
+      e.preventDefault(); setStatus(curItem.id, "mid", true);
     } else if (k === "e" && curItem) {
-      e.preventDefault();
-      setStatus(curItem.id, "no", true);
+      e.preventDefault(); setStatus(curItem.id, "no", true);
     } else if (e.code === "Space" && curItem) {
       e.preventDefault();
       const defaultOpen = !state.quizMode || !!state.quizAnswers[curItem.id];
-      const cur = curItem.id in state.expOverrides ? state.expOverrides[curItem.id] : defaultOpen;
+      const cur = curItem.id in state.expOverrides ? state.expOverrides[curItem.id] : (!state.allExpCollapsed && defaultOpen);
       state.expOverrides[curItem.id] = !cur;
       refreshSingleCard(curItem.id);
     } else if (state.quizMode && ["1", "2", "3", "4"].includes(e.key) && curItem && !state.quizAnswers[curItem.id]) {
       e.preventDefault();
-      state.quizAnswers[curItem.id] = parseInt(e.key, 10);
+      const picked = parseInt(e.key, 10);
+      state.quizAnswers[curItem.id] = picked;
       state.expOverrides[curItem.id] = true;
+      haptic(picked === curItem.ans ? 10 : [15, 25, 15]);
       refreshSingleCard(curItem.id);
     }
   });
 
-  // ==================== MOCK EXAM ====================
+  // ==================== MOCK EXAM (Incremental Updates + Flags + Strikeout) ====================
   function initMockView() {
     const sel = document.getElementById("mockRoundSelect");
     if (!sel.options.length) {
       DATA.meta.files.forEach(f => {
         const opt = document.createElement("option");
-        opt.value = f; opt.textContent = f + " 회차 (60문항)";
+        opt.value = f; opt.textContent = `${f} 회차 (60문항)`;
         sel.appendChild(opt);
       });
       sel.value = state.mockRound;
-      sel.addEventListener("change", () => {
-        state.mockRound = sel.value;
-        resetMockExam();
-      });
+      sel.addEventListener("change", () => { state.mockRound = sel.value; resetMockExam(); });
       document.getElementById("btnTimerToggle").addEventListener("click", () => {
         if (state.mockSubmitted) return;
-        if (state.mockRunning) stopMockTimer();
-        else startMockTimer();
+        if (state.mockRunning) stopMockTimer(); else startMockTimer();
       });
       document.getElementById("btnMockReset").addEventListener("click", resetMockExam);
-      document.getElementById("btnMockSubmit").addEventListener("click", submitMockExam);
+      document.getElementById("btnMockSubmit").addEventListener("click", () => submitMockExam(false));
+      document.getElementById("btnOmrToggle").addEventListener("click", () => {
+        const omr = document.getElementById("mockOmr");
+        const collapsed = omr.classList.toggle("mobile-omr-collapsed");
+        const btn = document.getElementById("btnOmrToggle");
+        btn.setAttribute("aria-expanded", String(!collapsed));
+        btn.textContent = collapsed ? "📋 OMR 답안표 펼치기 (60문항)" : "▲ OMR 답안표 접기";
+      });
     }
     renderMockExam();
     if (!state.mockSubmitted && !state.mockRunning) startMockTimer();
   }
-
   function getMockItems() {
     return DATA.items.filter(it => it.file === state.mockRound).sort((a, b) => a.num - b.num);
   }
-
   function updateTimerDisplay() {
     const m = Math.floor(state.mockSeconds / 60);
     const s = state.mockSeconds % 60;
@@ -1578,35 +3048,26 @@ kbd {
     el.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
     el.classList.toggle("warn", state.mockSeconds <= 300);
   }
-
   function startMockTimer() {
     stopMockTimer();
     state.mockRunning = true;
     document.getElementById("btnTimerToggle").textContent = "⏸ 일시정지";
     state.mockTimerId = setInterval(() => {
-      if (state.mockSeconds > 0) {
-        state.mockSeconds--;
-        updateTimerDisplay();
-      } else {
-        stopMockTimer();
-        if (!state.mockSubmitted) submitMockExam();
-      }
+      if (state.mockSeconds > 0) { state.mockSeconds--; updateTimerDisplay(); }
+      else { stopMockTimer(); if (!state.mockSubmitted) submitMockExam(true); }
     }, 1000);
   }
-
   function stopMockTimer() {
     state.mockRunning = false;
-    if (state.mockTimerId) {
-      clearInterval(state.mockTimerId);
-      state.mockTimerId = null;
-    }
+    if (state.mockTimerId) { clearInterval(state.mockTimerId); state.mockTimerId = null; }
     const btn = document.getElementById("btnTimerToggle");
     if (btn) btn.textContent = "▶ 재개";
   }
-
   function resetMockExam() {
     stopMockTimer();
     state.mockAnswers = {};
+    state.mockStrikes = {};
+    state.mockFlags = {};
     state.mockSubmitted = false;
     state.mockSeconds = 3600;
     updateTimerDisplay();
@@ -1615,21 +3076,82 @@ kbd {
     renderMockExam();
     startMockTimer();
   }
+  function updateMockMetaStrip(items) {
+    const total = items.length;
+    const answered = items.filter(it => !!state.mockAnswers[it.id]).length;
+    const flagged = items.filter(it => !!state.mockFlags[it.id]).length;
+    document.getElementById("mockProgressText").textContent = `응답 ${answered} / ${total} · 미응답 ${total - answered}`;
+    document.getElementById("mockFlagText").textContent = `🚩 깃발 ${flagged}`;
+  }
+  function buildMockCardInner(it) {
+    const pick = state.mockAnswers[it.id] || 0;
+    const isFlagged = !!state.mockFlags[it.id];
+    const optHtml = it.opt.map((txt, idx) => {
+      const num = idx + 1;
+      const isStruck = !state.mockSubmitted && !!state.mockStrikes[it.id + ":" + num];
+      let cls = "opt-item";
+      let tag = "";
+      if (state.mockSubmitted) {
+        if (num === it.ans) { cls += " is-ans"; tag = `<span class="opt-tag opt-tag-ans">정답</span>`; }
+        else if (pick === num) { cls += " is-wrong"; tag = `<span class="opt-tag opt-tag-wrong">내 답</span>`; }
+      } else {
+        cls += " clickable" + (isStruck ? " is-struck" : "");
+        if (pick === num) { cls += " is-cross"; tag = `<span class="opt-tag opt-tag-cross">선택</span>`; }
+      }
+      const strikeBtn = !state.mockSubmitted
+        ? `<button type="button" class="opt-strike-btn ${isStruck ? "active" : ""}" data-mstrike-qid="${it.id}" data-mstrike-opt="${num}" title="소거법 취소선 토글" aria-label="${num}번 보기 취소선 토글">✕</button>`
+        : "";
+      return `
+        <div class="opt-row">
+          <button class="${cls}" data-mock-qid="${it.id}" data-mock-opt="${num}" ${state.mockSubmitted ? "disabled" : ""}>
+            <span class="opt-num">${CIRCLED[idx]}</span>
+            <span class="opt-body">${esc(txt)}</span>
+            ${tag}
+          </button>
+          ${strikeBtn}
+        </div>`;
+    }).join("");
 
+    const expBtn = state.mockSubmitted
+      ? `<div class="card-footer"><div class="links-group"><button class="link-chip" data-open-id="${it.id}">📖 해설 및 연관 기출 보기</button></div></div>`
+      : "";
+
+    return `
+      <div class="q-meta">
+        <span class="badge badge-id">${it.num}번</span>
+        <span class="badge badge-kw">${esc(SUBJ_NAMES[it.s])}</span>
+        <span class="badge badge-muted">${esc(it.c)}</span>
+        ${!state.mockSubmitted ? `<button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-mock-flag="${it.id}" aria-pressed="${isFlagged}">🚩 ${isFlagged ? "다시 보기" : "깃발"}</button>` : ""}
+      </div>
+      <div class="q-text">${esc(it.q)}</div>
+      ${it.tbl ? `<pre class="tbl-box">${esc(it.tbl)}</pre>` : ""}
+      ${it.img ? `<div class="q-img-wrap"><img class="q-img" loading="lazy" src="${esc(it.img)}" data-zoom-src="${esc(it.img)}" alt="문제 첨부 그림"><span class="q-img-caption">그림을 누르면 크게 확대됩니다</span></div>` : ""}
+      <div class="opt-list">${optHtml}</div>
+      ${expBtn}`;
+  }
+  function updateMockSingleQuestion(qid) {
+    const it = DATA.itemsById[qid];
+    if (!it) return;
+    const card = document.getElementById("mock-q-" + it.num);
+    if (card) card.innerHTML = buildMockCardInner(it);
+    const cell = document.querySelector(`#mockOmr .omr-cell[data-jump="${it.num}"]`);
+    if (cell) {
+      cell.classList.toggle("answered", !!state.mockAnswers[qid] && !state.mockSubmitted);
+      cell.classList.toggle("flagged", !!state.mockFlags[qid]);
+    }
+    updateMockMetaStrip(getMockItems());
+  }
   function renderMockExam() {
     const items = getMockItems();
     const omrEl = document.getElementById("mockOmr");
     omrEl.innerHTML = items.map(it => {
       const pick = state.mockAnswers[it.id];
       let cls = "omr-cell";
-      if (state.mockSubmitted) {
-        cls += pick === it.ans ? " correct" : " wrong";
-      } else if (pick) {
-        cls += " answered";
-      }
+      if (state.mockSubmitted) cls += pick === it.ans ? " correct" : " wrong";
+      else if (pick) cls += " answered";
+      if (state.mockFlags[it.id]) cls += " flagged";
       return `<button class="${cls}" data-jump="${it.num}">${it.num}</button>`;
     }).join("");
-
     omrEl.querySelectorAll(".omr-cell").forEach(btn => {
       btn.addEventListener("click", () => {
         const target = document.getElementById("mock-q-" + btn.dataset.jump);
@@ -1638,85 +3160,68 @@ kbd {
     });
 
     const qEl = document.getElementById("mockQuestions");
-    qEl.innerHTML = items.map(it => {
-      const pick = state.mockAnswers[it.id] || 0;
-      const optHtml = it.opt.map((txt, idx) => {
-        const num = idx + 1;
-        let cls = "opt-item";
-        let tag = "";
-        if (state.mockSubmitted) {
-          if (num === it.ans) {
-            cls += " is-ans";
-            tag = `<span class="opt-tag opt-tag-ans">정답</span>`;
-          } else if (pick === num) {
-            cls += " is-wrong";
-            tag = `<span class="opt-tag opt-tag-wrong">내 답</span>`;
-          }
-        } else {
-          cls += " clickable";
-          if (pick === num) {
-            cls += " is-cross";
-            tag = `<span class="opt-tag opt-tag-cross">선택</span>`;
-          }
-        }
-        return `
-          <button class="${cls}" data-mock-qid="${it.id}" data-mock-opt="${num}" ${state.mockSubmitted ? "disabled" : ""}>
-            <span class="opt-num">${CIRCLED[idx]}</span>
-            <span class="opt-body">${esc(txt)}</span>
-            ${tag}
-          </button>`;
-      }).join("");
-
-      const expBtn = state.mockSubmitted
-        ? `<div style="margin-top:8px"><button class="link-chip" data-open-id="${it.id}">📖 해설·연관 기출 보기</button></div>`
-        : "";
-
-      return `
-        <article class="q-card" id="mock-q-${it.num}">
-          <div class="q-meta">
-            <span class="badge badge-id">${it.num}번</span>
-            <span class="badge badge-kw">${SUBJ_NAMES[it.s]}</span>
-            <span class="badge" style="background:var(--bg-soft);color:var(--text-muted)">${it.c}</span>
-          </div>
-          <div class="q-text">${esc(it.q)}</div>
-          ${it.tbl ? `<pre class="tbl-box">${esc(it.tbl)}</pre>` : ""}
-          ${it.img ? `<div class="q-img-wrap"><img class="q-img" loading="lazy" src="${esc(it.img)}" data-zoom-src="${esc(it.img)}" alt="문제 이미지"></div>` : ""}
-          <div class="opt-list">${optHtml}</div>
-          ${expBtn}
-        </article>`;
-    }).join("");
+    qEl.innerHTML = items.map(it => `<article class="q-card" id="mock-q-${it.num}">${buildMockCardInner(it)}</article>`).join("");
+    updateMockMetaStrip(items);
   }
-
-  document.getElementById("mockQuestions").addEventListener("click", e => {
+  const mockQEl = document.getElementById("mockQuestions");
+  mockQEl.addEventListener("click", e => {
+    const flagBtn = e.target.closest("[data-mock-flag]");
+    if (flagBtn && !state.mockSubmitted) {
+      const qid = flagBtn.dataset.mockFlag;
+      state.mockFlags[qid] = !state.mockFlags[qid];
+      haptic(6);
+      updateMockSingleQuestion(qid);
+      return;
+    }
+    const strikeBtn = e.target.closest("[data-mstrike-qid]");
+    if (strikeBtn && !state.mockSubmitted) {
+      const key = strikeBtn.dataset.mstrikeQid + ":" + strikeBtn.dataset.mstrikeOpt;
+      state.mockStrikes[key] = !state.mockStrikes[key];
+      haptic(6);
+      updateMockSingleQuestion(strikeBtn.dataset.mstrikeQid);
+      return;
+    }
     const openLink = e.target.closest("[data-open-id]");
     if (openLink) { openDrawer(openLink.dataset.openId, true); return; }
     const imgEl = e.target.closest("[data-zoom-src]");
     if (imgEl) {
       document.getElementById("imgModalTarget").src = imgEl.dataset.zoomSrc;
       document.getElementById("imgModal").classList.add("open");
+      syncScrollLock();
       return;
     }
     const optBtn = e.target.closest("[data-mock-qid]");
     if (optBtn && !state.mockSubmitted) {
-      state.mockAnswers[optBtn.dataset.mockQid] = parseInt(optBtn.dataset.mockOpt, 10);
-      renderMockExam();
+      const qid = optBtn.dataset.mockQid;
+      state.mockAnswers[qid] = parseInt(optBtn.dataset.mockOpt, 10);
+      haptic(8);
+      updateMockSingleQuestion(qid);
     }
   });
+  mockQEl.addEventListener("contextmenu", e => {
+    const optBtn = e.target.closest("[data-mock-qid]");
+    if (!optBtn || state.mockSubmitted) return;
+    e.preventDefault();
+    const key = optBtn.dataset.mockQid + ":" + optBtn.dataset.mockOpt;
+    state.mockStrikes[key] = !state.mockStrikes[key];
+    updateMockSingleQuestion(optBtn.dataset.mockQid);
+  });
 
-  function submitMockExam() {
+  function submitMockExam(force) {
+    const items = getMockItems();
+    const unanswered = items.filter(it => !state.mockAnswers[it.id]).length;
+    if (!force && unanswered > 0) {
+      if (!confirm(`미응답 문항이 ${unanswered}개 있습니다. 그대로 채점할까요?`)) return;
+    }
     stopMockTimer();
     state.mockSubmitted = true;
     document.getElementById("btnMockSubmit").disabled = true;
 
-    const items = getMockItems();
     const scores = { 1: 0, 2: 0, 3: 0 };
     const wrongs = [];
     items.forEach(it => {
-      if (state.mockAnswers[it.id] === it.ans) {
-        scores[it.s] += 5;
-      } else {
-        wrongs.push(it);
-      }
+      if (state.mockAnswers[it.id] === it.ans) scores[it.s] += 5;
+      else wrongs.push(it);
     });
     const avg = Math.round(((scores[1] + scores[2] + scores[3]) / 3) * 10) / 10;
     const failSubj = [1, 2, 3].some(s => scores[s] < 40);
@@ -1727,31 +3232,45 @@ kbd {
     sb.innerHTML = `
       <div class="score-board ${passed ? "pass" : "fail"}">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-          <h3 style="margin:0;font-size:18px">${passed ? "🎉 합격!" : "❌ 불합격"} (${esc(state.mockRound)} 회차)</h3>
-          <span style="font-size:13px;color:var(--text-muted)">${failSubj ? "과목 과락(40점 미만) 발생" : (avg >= 60 ? "전 과목 40점 이상 · 평균 60점 이상 충족" : "평균 60점 미만")}</span>
+          <h3 style="margin:0;font-size:20px">${passed ? "🎉 합격!" : "❌ 불합격"} (${esc(state.mockRound)} 회차)</h3>
+          <span style="font-size:13px;color:var(--text-secondary)">${failSubj ? "과목 과락(40점 미만) 발생" : (avg >= 60 ? "전 과목 40점 이상 · 평균 60점 이상 충족" : "평균 60점 미만")}</span>
         </div>
         <div class="score-cards">
-          <div class="sc-box ${scores[1] < 40 ? "fail-sub" : ""}"><div>1과목 컴일</div><div class="val">${scores[1]}점</div></div>
-          <div class="sc-box ${scores[2] < 40 ? "fail-sub" : ""}"><div>2과목 스프레드시트</div><div class="val">${scores[2]}점</div></div>
-          <div class="sc-box ${scores[3] < 40 ? "fail-sub" : ""}"><div>3과목 DB</div><div class="val">${scores[3]}점</div></div>
-          <div class="sc-box"><div>평균</div><div class="val" style="color:${passed ? "var(--green)" : "var(--red)"}">${avg}점</div></div>
+          <div class="sc-box ${scores[1] < 40 ? "fail-sub" : ""}"><div class="label">1과목 컴일</div><div class="val tnum">${scores[1]}점</div></div>
+          <div class="sc-box ${scores[2] < 40 ? "fail-sub" : ""}"><div class="label">2과목 스프레드시트</div><div class="val tnum">${scores[2]}점</div></div>
+          <div class="sc-box ${scores[3] < 40 ? "fail-sub" : ""}"><div class="label">3과목 DB</div><div class="val tnum">${scores[3]}점</div></div>
+          <div class="sc-box"><div class="label">평균</div><div class="val tnum" style="color:${passed ? "var(--green)" : "var(--red)"}">${avg}점</div></div>
         </div>
-        <div style="font-size:13px;font-weight:700;margin-top:8px">오답 모아보기 (${wrongs.length}문항 — 클릭하면 우측 드로어에서 즉시 해설 확인)</div>
-        <div class="wrong-list">
-          ${wrongs.length
-            ? wrongs.map(w => `<button class="link-chip same" data-open-id="${w.id}">${w.num}번 (${w.c})</button>`).join("")
-            : `<span style="color:var(--green);font-size:13px">전 문항 정답입니다!</span>`}
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <span style="font-size:13px;font-weight:700">오답 모아보기 (${wrongs.length}문항 — 누르면 즉시 해설 열림)</span>
+            ${wrongs.length ? `<button class="btn" id="btnRegisterWrongs" style="height:32px;font-size:12px">🔴 오답 전체 '모름'으로 등록</button>` : ""}
+          </div>
+          <div class="wrong-list">
+            ${wrongs.length
+              ? wrongs.map(w => `<button class="link-chip same" data-open-id="${w.id}">${w.num}번 (${w.c})</button>`).join("")
+              : `<span style="color:var(--green);font-size:13px;font-weight:700">전 문항 정답입니다!</span>`}
+          </div>
         </div>
       </div>`;
     sb.querySelectorAll("[data-open-id]").forEach(btn => {
       btn.addEventListener("click", () => openDrawer(btn.dataset.openId, true));
     });
-
+    const regBtn = document.getElementById("btnRegisterWrongs");
+    if (regBtn) {
+      regBtn.addEventListener("click", () => {
+        wrongs.forEach(w => { state.progress[w.id] = "no"; });
+        saveProgress();
+        regBtn.disabled = true;
+        regBtn.textContent = `✓ ${wrongs.length}문항 등록 완료`;
+        showToast(`오답 ${wrongs.length}문항을 '모름' 목록에 저장했습니다`);
+      });
+    }
     renderMockExam();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Initial Render
+  // Initial render
   renderAllStudy();
 })();
 </script>
