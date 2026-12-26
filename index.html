@@ -2006,6 +2006,8 @@ kbd {
   .opt-item.is-ans { background: #dcfce7 !important; border-color: #16a34a !important; }
   .q-text, .opt-body, .exp-text { color: #000 !important; }
 }
+.badge-child-app { background: rgba(217, 119, 6, .16); color: #f0a53a; border: 1px solid rgba(217, 119, 6, .5); }
+[data-theme="light"] .badge-child-app { color: #92400e; }
 /* 긴 수식이 휴대폰에서 카드 밖으로 잘리지 않게 */
 .opt-body, .exp-text, .q-text { overflow-wrap: anywhere; min-width: 0; }
 .exp-box, .exp-box * { overflow-wrap: anywhere; min-width: 0; }
@@ -2218,7 +2220,7 @@ kbd {
 <button class="scroll-top-btn" id="btnScrollTop" title="맨 위로 이동" aria-label="맨 위로 이동">↑</button>
 <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=20261227b"></script>
+<script src="data.js?v=20261227c"></script>
 <script>
 (function() {
   "use strict";
@@ -2606,13 +2608,11 @@ kbd {
             reps.forEach(id => { w += (DATA.itemsById[id] && DATA.itemsById[id].freq) || 1; });
             return { key, arr, w };
           })
-          .sort((a, b) => b.w - a.w)
+          .sort((a, b) => ((a.arr[0].bl || 0) - (b.arr[0].bl || 0)) || (b.w - a.w))
           .forEach(({ key, arr }) => {
-            const order = [key];
-            arr.forEach(x => { if (!order.includes(repOf(x))) order.push(repOf(x)); });
-            const rank = new Map(order.map((id, n) => [id, n]));
+            // o: 기본 문제 → 거의 같은 문제 → 비슷한 문제 → 응용 문제로 정해 둔 순서
             const list2 = arr.slice().sort((a, b) =>
-              (rank.get(repOf(a)) - rank.get(repOf(b))) || ((a.is_rep ? 0 : 1) - (b.is_rep ? 0 : 1)));
+              ((a.o || 0) - (b.o || 0)) || ((a.is_rep ? 0 : 1) - (b.is_rep ? 0 : 1)));
             const seed = list2[0];
             const kids = list2.slice(1);
             ordered.push(...list2);
@@ -2622,7 +2622,7 @@ kbd {
             state.clusterMeta.set(seed.id, { role: "lead", bundleNum: bundleSeq, childCount: kids.length, bundleKey });
             kids.forEach((k, idx) => state.clusterMeta.set(k.id, {
               role: "child", bundleNum: bundleSeq, childIdx: idx + 1, childTotal: kids.length,
-              rel: list2.slice(0, idx + 1).some(p => repOf(p) === repOf(k)) ? "same" : "sim",
+              rel: list2.slice(0, idx + 1).some(p => repOf(p) === repOf(k)) ? "same" : "sim", stage: k.p || 0,
               leadId: seed.id, bundleKey, isLastChild: idx === kids.length - 1
             }));
           });
@@ -2711,11 +2711,11 @@ kbd {
     let clusterToggle = "";
     if (cMeta && cMeta.role === "lead") {
       const isCol = !!state.collapsedBundles[cMeta.bundleKey];
-      clusterBadge = `<span class="badge badge-lead tnum">묶음 ${cMeta.bundleNum} · 비슷한 문제 ${cMeta.childCount}개</span>`;
+      clusterBadge = `<span class="badge badge-lead tnum">묶음 ${cMeta.bundleNum} · ${item.o ? "첫 문제" : "대표"} · 뒤에 ${cMeta.childCount}개</span>`;
       clusterToggle = `<button type="button" class="cluster-toggle-btn" data-toggle-bundle="${esc(cMeta.bundleKey)}">${isCol ? `비슷한 문제 펼치기 ▼` : "비슷한 문제 접기 ▲"}</button>`;
     } else if (cMeta && cMeta.role === "child") {
-      const relCls = cMeta.rel === "same" ? "badge-child-same" : "badge-child-sim";
-      const relLbl = cMeta.rel === "same" ? "같은 문제" : "비슷한 문제";
+      const relCls = cMeta.rel === "same" ? "badge-child-same" : (cMeta.stage === 3 ? "badge-child-app" : "badge-child-sim");
+      const relLbl = cMeta.rel === "same" ? "같은 문제" : (["비슷한 문제", "거의 같은 문제", "비슷한 문제", "응용 문제"][cMeta.stage] || "비슷한 문제");
       clusterBadge = `<span class="badge ${relCls} tnum">↳ 묶음 ${cMeta.bundleNum} · ${relLbl} ${cMeta.childIdx}/${cMeta.childTotal}</span>`;
     }
     return `
