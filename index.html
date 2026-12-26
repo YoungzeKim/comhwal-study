@@ -1154,6 +1154,7 @@ kbd {
   border-style: dashed;
 }
 .opt-item.is-struck .opt-body {
+  white-space: pre-wrap;
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
 }
@@ -1187,7 +1188,7 @@ kbd {
   background: var(--green-bg);
   animation: popIn 180ms var(--ease);
 }
-.opt-item.is-cross {
+.opt-item.is-picked {
   border-color: var(--amber-border);
   background: var(--amber-bg);
 }
@@ -1204,9 +1205,10 @@ kbd {
   color: var(--text-muted);
 }
 .opt-item.is-ans .opt-num { color: var(--green); }
-.opt-item.is-cross .opt-num { color: var(--amber); }
+.opt-item.is-picked .opt-num { color: var(--amber); }
 .opt-item.is-wrong .opt-num { color: var(--red); }
 .opt-body {
+  white-space: pre-wrap;
   flex: 1;
   font-size: var(--text-base);
   line-height: 1.55;
@@ -1226,7 +1228,7 @@ kbd {
   white-space: nowrap;
 }
 .opt-tag-ans { background: var(--green-solid); color: #fff; }
-.opt-tag-cross { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.opt-tag-picked { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
 .opt-tag-wrong { background: var(--red-solid); color: #fff; }
 .quiz-feedback {
   display: inline-flex;
@@ -2021,7 +2023,7 @@ kbd {
   <nav class="subject-tabs" id="subjectTabs" aria-label="과목 선택">
     <button class="subj-tab active" data-subj="2">2과목 스프레드시트</button>
     <button class="subj-tab" data-subj="3">3과목 DB</button>
-    <button class="subj-tab" data-subj="1">1과목 컴일</button>
+    <button class="subj-tab" data-subj="1">1과목 컴퓨터 일반</button>
     <button class="subj-tab" data-subj="mock">📝 모의고사</button>
   </nav>
 
@@ -2091,8 +2093,8 @@ kbd {
             <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
           </button>
           <select class="select-box" id="sortSelect" aria-label="정렬 기준">
-            <option value="cluster" selected>유사 문제 묶음 (대표+유사)</option>
-            <option value="freq">빈출순 (많이 나온 순)</option>
+            <option value="cluster" selected>비슷한 문제끼리 묶기</option>
+            <option value="freq">여러 번 나온 순</option>
             <option value="latest">최신 기출순</option>
             <option value="round">과거 회차순</option>
             <option value="shuffle">🔀 순서 섞기</option>
@@ -2103,15 +2105,10 @@ kbd {
             <span>중복 압축</span>
             <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
           </button>
-          <button class="switch-pill" id="toggleHideSkip" aria-pressed="true" title="출제 빈도가 낮은 지엽적 문항(SKIP)을 숨깁니다">
-            <span>SKIP 숨김</span>
-            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-          </button>
           <div class="seg-group" id="statusFilterGroup" role="group" aria-label="학습 상태 필터">
             <button class="seg-btn active" data-st="all">전체</button>
             <button class="seg-btn" data-st="unchecked">미체크</button>
             <button class="seg-btn" data-st="weak">헷갈림·모름</button>
-            <button class="seg-btn" data-st="core">🔥 필수</button>
           </div>
           <button class="btn btn-ghost" id="btnResetFilters" style="display:none;margin-left:auto">↺ 필터 초기화</button>
         </div>
@@ -2172,11 +2169,11 @@ kbd {
 
 <!-- Related Question Drawer / Bottom Sheet -->
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="연관 기출 상세">
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="문제와 해설">
   <div class="drawer-handle" aria-hidden="true"></div>
   <div class="drawer-head">
     <button class="btn" id="btnDrawerBack" style="display:none;height:36px">← 이전</button>
-    <div class="drawer-title" id="drawerTitle">연관 기출 보기</div>
+    <div class="drawer-title" id="drawerTitle">문제와 해설</div>
     <button class="btn" id="btnDrawerClose" style="height:36px">✕ 닫기</button>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
@@ -2213,7 +2210,7 @@ kbd {
 <button class="scroll-top-btn" id="btnScrollTop" title="맨 위로 이동" aria-label="맨 위로 이동">↑</button>
 <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
-<script src="data.js"></script>
+<script src="data.js?v=20261227"></script>
 <script>
 (function() {
   "use strict";
@@ -2258,7 +2255,6 @@ kbd {
     section: typeof savedMeta.section === "string" ? savedMeta.section : "S2-01",
     quizMode: false,
     compress: typeof savedMeta.compress === "boolean" ? savedMeta.compress : true,
-    hideSkip: typeof savedMeta.hideSkip === "boolean" ? savedMeta.hideSkip : true,
     sort: "cluster",
     collapsedKws: {},
     collapsedBundles: {},
@@ -2296,8 +2292,7 @@ kbd {
     saveJSON(STATE_KEY, {
       subject: state.subject === "mock" ? 2 : state.subject,
       section: state.section,
-      compress: state.compress,
-      hideSkip: state.hideSkip
+      compress: state.compress
     });
   }
   function markLastSeen(qid) {
@@ -2412,7 +2407,6 @@ kbd {
     document.documentElement.setAttribute("data-font", font);
     document.getElementById("btnFont").textContent = font === "lg" ? "가-" : "가+";
     document.getElementById("toggleCompress").setAttribute("aria-pressed", String(state.compress));
-    document.getElementById("toggleHideSkip").setAttribute("aria-pressed", String(state.hideSkip));
     document.querySelectorAll(".subj-tab").forEach(b => b.classList.toggle("active", b.dataset.subj === String(state.subject)));
     document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.subj === String(state.subject)));
     updateDailyUI();
@@ -2502,7 +2496,7 @@ kbd {
           <ul class="cs-list">${flowHtml}</ul>
         </div>
         <div class="cs-col traps">
-          <h4 class="cs-col-title">⚡ 시험장 3초 컷 단골 함정</h4>
+          <h4 class="cs-col-title">헷갈리기 쉬운 점</h4>
           <ul class="cs-list">${trapHtml}</ul>
         </div>
       </div>`;
@@ -2515,8 +2509,7 @@ kbd {
   function renderKwBar() {
     const baseItems = DATA.items.filter(it =>
       it.c === state.section &&
-      (!state.compress || it.is_rep) &&
-      (!state.hideSkip || it.priority !== "SKIP")
+      (!state.compress || it.is_rep)
     );
     const counts = {};
     baseItems.forEach(it => { counts[it.kw] = (counts[it.kw] || 0) + 1; });
@@ -2550,13 +2543,11 @@ kbd {
     const list = DATA.items.filter(it => {
       if (!useGlobal && it.c !== state.section) return false;
       if (state.compress && !it.is_rep) return false;
-      if (state.hideSkip && it.priority === "SKIP") return false;
       if (!useGlobal && state.kw !== "ALL" && it.kw !== state.kw) return false;
 
       const st = state.progress[it.id] || "";
       if (state.statusFilter === "unchecked" && st !== "") return false;
       if (state.statusFilter === "weak" && st !== "mid" && st !== "no") return false;
-      if (state.statusFilter === "core" && it.priority !== "CORE") return false;
 
       if (q) {
         const hay = [it.id, it.c, it.kw, it.q, it.tbl || "", it.ans_exp || "", it.trap || "", ...(it.opt || [])]
@@ -2677,25 +2668,13 @@ kbd {
     const showAnswerNow = isDrawer ? true : (!state.quizMode || !!state.quizAnswers[item.id]);
     const userPicked = isDrawer ? null : (state.quizAnswers[item.id] || null);
     const st = state.progress[item.id] || "";
-    const crossIdxSet = new Set((item.cross_opts || []).map(co => co.opt_idx));
     const isExpOpen = isDrawer
       ? true
       : (item.id in state.expOverrides ? state.expOverrides[item.id] : (!state.allExpCollapsed && showAnswerNow));
 
-    let prioBadge = "";
-    if (item.priority === "CORE") {
-      prioBadge = `<span class="badge badge-core">🔥 필수</span>`;
-    } else if (item.priority === "SKIP") {
-      prioBadge = `<span class="badge badge-skip">⏭️ SKIP${item.skip_reason ? ": " + esc(item.skip_reason) : ""}</span>`;
-    }
-    const freqBadge = item.freq >= 2
-      ? `<span class="badge badge-freq">${item.freq}회 출제</span>`
-      : `<span class="badge badge-muted">1회 출제</span>`;
-
     const optHtml = (item.opt || []).map((txt, idx) => {
       const optNum = idx + 1;
       const isAns = optNum === item.ans;
-      const isCross = !isAns && crossIdxSet.has(optNum);
       const isStruck = !showAnswerNow && !isDrawer && !!state.strikeouts[item.id + ":" + optNum];
       let cls = "opt-item";
       let tag = "";
@@ -2707,9 +2686,6 @@ kbd {
         } else if (userPicked === optNum) {
           cls += " is-wrong";
           tag = `<span class="opt-tag opt-tag-wrong">내 답</span>`;
-        } else if (isCross) {
-          cls += " is-cross";
-          tag = `<span class="opt-tag opt-tag-cross" title="이 문제에서는 오답이지만, 다른 기출에서 핵심 출제되는 지문입니다">📌 타기출 핵심지문</span>`;
         }
       } else {
         cls += " clickable" + (isStruck ? " is-struck" : "");
@@ -2742,38 +2718,15 @@ kbd {
     if (!item.has_exp) {
       expContent = `<div class="exp-text" style="color:var(--text-muted)">해설이 아직 등록되지 않았습니다. (정답: ${CIRCLED[(item.ans || 1) - 1]})</div>`;
     } else {
-      const hasCross = item.cross_opts && item.cross_opts.length > 0;
-      const crossHtml = hasCross ? `
-        <div>
-          <div class="exp-sec-title cross">📌 같이 외울 타기출 핵심 지문</div>
-          <div class="cross-list">
-            ${item.cross_opts.map(co => `
-              <div class="cross-item">
-                <div class="cross-note"><strong>${CIRCLED[(co.opt_idx || 1) - 1]}</strong> ${fmtExp(co.note)}</div>
-                <div class="cross-links">
-                  ${(co.links || []).map(lid => `<button class="link-chip" data-open-id="${lid}">${fmtIdLabel(lid)}</button>`).join("")}
-                </div>
-              </div>`).join("")}
-          </div>
-        </div>` : "";
-
       expContent = `
-        <div class="exp-grid ${hasCross ? "two-col" : ""}">
+        <div class="exp-grid">
           <div>
-            <div class="exp-sec-title">💡 정답 핵심 해설 (${CIRCLED[(item.ans || 1) - 1]})</div>
+            <div class="exp-sec-title">해설 · 정답 (${CIRCLED[(item.ans || 1) - 1]})</div>
             <div class="exp-text">${fmtExp(item.ans_exp)}</div>
-            ${item.trap ? `<div class="trap-box"><span class="trap-label">⚡ 3초 컷</span>${fmtExp(item.trap)}</div>` : ""}
+            ${item.trap ? `<div class="trap-box"><span class="trap-label">정리</span>${fmtExp(item.trap)}</div>` : ""}
           </div>
-          ${crossHtml}
         </div>`;
     }
-
-    const sameChips = (item.same_links || []).map(lid =>
-      `<button class="link-chip same" data-open-id="${lid}" title="동일 기출 보기">🔥 ${fmtIdLabel(lid)}</button>`
-    ).join("");
-    const simChips = (item.sim_links || []).map(lid =>
-      `<button class="link-chip" data-open-id="${lid}" title="유사 기출 보기">🔗 ${fmtIdLabel(lid)}</button>`
-    ).join("");
 
     const isLastSeen = !isDrawer && state.lastSeen[item.c] === item.id;
     const cMeta = (!isDrawer && isClusterMode()) ? state.clusterMeta.get(item.id) : null;
@@ -2781,12 +2734,12 @@ kbd {
     let clusterToggle = "";
     if (cMeta && cMeta.role === "lead") {
       const isCol = !!state.collapsedBundles[cMeta.bundleKey];
-      clusterBadge = `<span class="badge badge-lead tnum">★ 대표 #${cMeta.bundleNum} · 유사 ${cMeta.childCount}문항</span>`;
-      clusterToggle = `<button type="button" class="cluster-toggle-btn" data-toggle-bundle="${esc(cMeta.bundleKey)}">${isCol ? `유사 ${cMeta.childCount}문항 펼치기 ▼` : "유사 접기 ▲"}</button>`;
+      clusterBadge = `<span class="badge badge-lead tnum">묶음 ${cMeta.bundleNum} · 비슷한 문제 ${cMeta.childCount}개</span>`;
+      clusterToggle = `<button type="button" class="cluster-toggle-btn" data-toggle-bundle="${esc(cMeta.bundleKey)}">${isCol ? `비슷한 문제 펼치기 ▼` : "비슷한 문제 접기 ▲"}</button>`;
     } else if (cMeta && cMeta.role === "child") {
       const relCls = cMeta.rel === "same" ? "badge-child-same" : "badge-child-sim";
       const relLbl = cMeta.rel === "same" ? "동일" : "유사";
-      clusterBadge = `<span class="badge ${relCls} tnum">↳ #${cMeta.bundleNum} ${relLbl} ${cMeta.childIdx}/${cMeta.childTotal}</span>`;
+      clusterBadge = `<span class="badge ${relCls} tnum">↳ 묶음 ${cMeta.bundleNum} · ${relLbl} ${cMeta.childIdx}/${cMeta.childTotal}</span>`;
     }
     return `
       <div class="q-meta">
@@ -2794,8 +2747,6 @@ kbd {
         <span class="badge badge-id">${fmtIdLabel(item.id)}</span>
         ${state.globalSearch && state.search.trim() ? `<span class="badge badge-sec">${esc(item.c)}</span>` : ""}
         <span class="badge badge-kw">${esc(item.kw)}</span>
-        ${freqBadge}
-        ${prioBadge}
         ${isLastSeen ? `<span class="badge badge-last">📍 최근 본 문제</span>` : ""}
         ${clusterToggle}
       </div>
@@ -2814,9 +2765,7 @@ kbd {
         </div>` : ""}
       <div class="exp-box ${isExpOpen ? "" : "hidden"}">${expContent}</div>
       <div class="card-footer">
-        <div class="links-group">
-          ${(sameChips || simChips) ? `<span class="links-label">연관 기출</span>${sameChips}${simChips}` : `<span class="links-label" style="opacity:0.6">연관 기출 없음</span>`}
-        </div>
+        <div class="links-group"></div>
         <div class="status-btns" role="group" aria-label="이해 상태 체크">
           <button class="st-btn ${st === "ok" ? "active-ok" : ""}" data-set-st="ok" data-qid="${item.id}">완벽</button>
           <button class="st-btn ${st === "mid" ? "active-mid" : ""}" data-set-st="mid" data-qid="${item.id}">헷갈림</button>
@@ -2928,7 +2877,6 @@ kbd {
       if (cMeta && cMeta.role === "child" && state.collapsedBundles[cMeta.bundleKey]) return;
       const cls = ["q-card"];
       if (idx === state.focusIdx) cls.push("focused");
-      if (item.priority === "SKIP") cls.push("skip-card");
       if (cMeta && cMeta.role === "lead") cls.push("cluster-lead");
       else if (cMeta && cMeta.role === "child") {
         cls.push("cluster-child", cMeta.rel === "same" ? "rel-same" : "rel-sim");
@@ -3241,13 +3189,6 @@ kbd {
     state.focusIdx = 0; state.visibleLimit = 60;
     saveUiState();
     renderAllStudy();
-  });
-  document.getElementById("toggleHideSkip").addEventListener("click", () => {
-    state.hideSkip = !state.hideSkip;
-    setPressed("toggleHideSkip", state.hideSkip);
-    state.focusIdx = 0; state.visibleLimit = 60;
-    saveUiState();
-    renderKwBar(); renderQuestions();
   });
   document.getElementById("toggleGlobalSearch").addEventListener("click", () => {
     state.globalSearch = !state.globalSearch;
@@ -3586,7 +3527,7 @@ kbd {
         else if (pick === num) { cls += " is-wrong"; tag = `<span class="opt-tag opt-tag-wrong">내 답</span>`; }
       } else {
         cls += " clickable" + (isStruck ? " is-struck" : "");
-        if (pick === num) { cls += " is-cross"; tag = `<span class="opt-tag opt-tag-cross">선택</span>`; }
+        if (pick === num) { cls += " is-picked"; tag = `<span class="opt-tag opt-tag-picked">선택</span>`; }
       }
       const strikeBtn = !state.mockSubmitted
         ? `<button type="button" class="opt-strike-btn ${isStruck ? "active" : ""}" data-mstrike-qid="${it.id}" data-mstrike-opt="${num}" title="소거법 취소선 토글" aria-label="${num}번 보기 취소선 토글">✕</button>`
@@ -3603,7 +3544,7 @@ kbd {
     }).join("");
 
     const expBtn = state.mockSubmitted
-      ? `<div class="card-footer"><div class="links-group"><button class="link-chip" data-open-id="${it.id}">📖 해설 및 연관 기출 보기</button></div></div>`
+      ? `<div class="card-footer"><div class="links-group"><button class="link-chip" data-open-id="${it.id}">해설 보기</button></div></div>`
       : "";
 
     return `
@@ -3726,7 +3667,7 @@ kbd {
           <span style="font-size:13px;color:var(--text-secondary)">${failSubj ? "과목 과락(40점 미만) 발생" : (avg >= 60 ? "전 과목 40점 이상 · 평균 60점 이상 충족" : "평균 60점 미만")}</span>
         </div>
         <div class="score-cards">
-          <div class="sc-box ${scores[1] < 40 ? "fail-sub" : ""}"><div class="label">1과목 컴일</div><div class="val tnum">${scores[1]}점</div></div>
+          <div class="sc-box ${scores[1] < 40 ? "fail-sub" : ""}"><div class="label">1과목 컴퓨터 일반</div><div class="val tnum">${scores[1]}점</div></div>
           <div class="sc-box ${scores[2] < 40 ? "fail-sub" : ""}"><div class="label">2과목 스프레드시트</div><div class="val tnum">${scores[2]}점</div></div>
           <div class="sc-box ${scores[3] < 40 ? "fail-sub" : ""}"><div class="label">3과목 DB</div><div class="val tnum">${scores[3]}점</div></div>
           <div class="sc-box"><div class="label">평균</div><div class="val tnum" style="color:${passed ? "var(--green)" : "var(--red)"}">${avg}점</div></div>
