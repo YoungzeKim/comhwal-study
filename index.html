@@ -2006,6 +2006,13 @@ kbd {
   .opt-item.is-ans { background: #dcfce7 !important; border-color: #16a34a !important; }
   .q-text, .opt-body, .exp-text { color: #000 !important; }
 }
+/* 긴 수식이 휴대폰에서 카드 밖으로 잘리지 않게 */
+.opt-body, .exp-text, .q-text { overflow-wrap: anywhere; min-width: 0; }
+.exp-box, .exp-box * { overflow-wrap: anywhere; min-width: 0; }
+#btnNextSec { max-width: 100%; height: auto; min-height: 44px; padding: 10px 16px; white-space: normal; }
+@media (max-width: 400px) { .topbar .brand-mark { display: none; } }
+@media (max-width: 335px) { .topbar .brand-text { display: none; } }
+.exp-text code, .exp-box code { white-space: normal; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -2135,6 +2142,7 @@ kbd {
       <div class="q-list" id="questionList"></div>
       <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
         <button class="btn btn-primary" id="btnLoadMore">더 보기</button>
+        <button class="btn btn-primary" id="btnNextSec" style="display:none">다음 단원</button>
       </div>
     </div>
 
@@ -2210,7 +2218,7 @@ kbd {
 <button class="scroll-top-btn" id="btnScrollTop" title="맨 위로 이동" aria-label="맨 위로 이동">↑</button>
 <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=20261227"></script>
+<script src="data.js?v=20261227b"></script>
 <script>
 (function() {
   "use strict";
@@ -2286,6 +2294,12 @@ kbd {
     mockRunning: false,
     mockTimerId: null
   };
+
+  // 대표 문제로 합쳐진 문항의 예전 체크를 대표에 옮긴다
+  Object.keys(state.progress).forEach(id => {
+    const rep = DATA.itemsById[id] && DATA.itemsById[id].inherited_from;
+    if (rep && state.progress[id] && !state.progress[rep]) state.progress[rep] = state.progress[id];
+  });
 
   function saveProgress() { saveJSON(STORAGE_KEY, state.progress); }
   function saveUiState() {
@@ -2577,78 +2591,41 @@ kbd {
       let bundleSeq = 0;
       groups.forEach(g => {
         const sorted = g.arr.slice().sort(byFreqLatest);
-        const idMap = new Map(sorted.map(x => [x.id, x]));
-        const sameAdj = new Map(sorted.map(x => [x.id, new Set()]));
-        const simAdj = new Map(sorted.map(x => [x.id, new Set()]));
-        const resolveTarget = lid => {
-          if (idMap.has(lid)) return lid;
-          if (state.compress) {
-            const target = DATA.itemsById[lid];
-            if (target && target.dup_of && idMap.has(target.dup_of)) return target.dup_of;
-          }
-          return null;
-        };
+        // 같은 개념(b)끼리 모으고, 같은 문제는 대표 바로 뒤에 붙인다
+        const bundles = new Map();
         sorted.forEach(x => {
-          (x.same_links || []).forEach(lid => {
-            const t = resolveTarget(lid);
-            if (t && t !== x.id) {
-              sameAdj.get(x.id).add(t);
-              sameAdj.get(t).add(x.id);
-            }
-          });
-          (x.sim_links || []).forEach(lid => {
-            const t = resolveTarget(lid);
-            if (t && t !== x.id) {
-              simAdj.get(x.id).add(t);
-              simAdj.get(t).add(x.id);
-            }
-          });
+          const key = x.b || x.id;
+          if (!bundles.has(key)) bundles.set(key, []);
+          bundles.get(key).push(x);
         });
-        const visited = new Set();
-        sorted.forEach(seed => {
-          if (visited.has(seed.id)) return;
-          visited.add(seed.id);
-          const sameKids = Array.from(sameAdj.get(seed.id) || [])
-            .filter(nid => !visited.has(nid))
-            .map(nid => idMap.get(nid))
-            .sort(byFreqLatest);
-          sameKids.forEach(k => visited.add(k.id));
-          const simKids = Array.from(simAdj.get(seed.id) || [])
-            .filter(nid => !visited.has(nid))
-            .map(nid => idMap.get(nid))
-            .sort(byFreqLatest);
-          simKids.forEach(k => visited.add(k.id));
-          const kids = [
-            ...sameKids.map(item => ({ item, rel: "same" })),
-            ...simKids.map(item => ({ item, rel: "sim" }))
-          ];
-          ordered.push(seed);
-          if (kids.length > 0) {
+        const repOf = x => x.inherited_from || x.id;
+        Array.from(bundles.entries())
+          .map(([key, arr]) => {
+            const reps = new Set(arr.map(repOf));
+            let w = 0;
+            reps.forEach(id => { w += (DATA.itemsById[id] && DATA.itemsById[id].freq) || 1; });
+            return { key, arr, w };
+          })
+          .sort((a, b) => b.w - a.w)
+          .forEach(({ key, arr }) => {
+            const order = [key];
+            arr.forEach(x => { if (!order.includes(repOf(x))) order.push(repOf(x)); });
+            const rank = new Map(order.map((id, n) => [id, n]));
+            const list2 = arr.slice().sort((a, b) =>
+              (rank.get(repOf(a)) - rank.get(repOf(b))) || ((a.is_rep ? 0 : 1) - (b.is_rep ? 0 : 1)));
+            const seed = list2[0];
+            const kids = list2.slice(1);
+            ordered.push(...list2);
+            if (!kids.length) { state.clusterMeta.set(seed.id, { role: "solo" }); return; }
             bundleSeq += 1;
-            const bundleKey = state.section + "::" + seed.id;
-            state.clusterMeta.set(seed.id, {
-              role: "lead",
-              bundleNum: bundleSeq,
-              childCount: kids.length,
-              bundleKey
-            });
-            kids.forEach((k, idx) => {
-              ordered.push(k.item);
-              state.clusterMeta.set(k.item.id, {
-                role: "child",
-                bundleNum: bundleSeq,
-                childIdx: idx + 1,
-                childTotal: kids.length,
-                rel: k.rel,
-                leadId: seed.id,
-                bundleKey,
-                isLastChild: idx === kids.length - 1
-              });
-            });
-          } else {
-            state.clusterMeta.set(seed.id, { role: "solo" });
-          }
-        });
+            const bundleKey = state.section + "::" + key;
+            state.clusterMeta.set(seed.id, { role: "lead", bundleNum: bundleSeq, childCount: kids.length, bundleKey });
+            kids.forEach((k, idx) => state.clusterMeta.set(k.id, {
+              role: "child", bundleNum: bundleSeq, childIdx: idx + 1, childTotal: kids.length,
+              rel: list2.slice(0, idx + 1).some(p => repOf(p) === repOf(k)) ? "same" : "sim",
+              leadId: seed.id, bundleKey, isLastChild: idx === kids.length - 1
+            }));
+          });
       });
       return ordered;
     } else if (state.sort === "freq") {
@@ -2738,7 +2715,7 @@ kbd {
       clusterToggle = `<button type="button" class="cluster-toggle-btn" data-toggle-bundle="${esc(cMeta.bundleKey)}">${isCol ? `비슷한 문제 펼치기 ▼` : "비슷한 문제 접기 ▲"}</button>`;
     } else if (cMeta && cMeta.role === "child") {
       const relCls = cMeta.rel === "same" ? "badge-child-same" : "badge-child-sim";
-      const relLbl = cMeta.rel === "same" ? "동일" : "유사";
+      const relLbl = cMeta.rel === "same" ? "같은 문제" : "비슷한 문제";
       clusterBadge = `<span class="badge ${relCls} tnum">↳ 묶음 ${cMeta.bundleNum} · ${relLbl} ${cMeta.childIdx}/${cMeta.childTotal}</span>`;
     }
     return `
@@ -2799,6 +2776,11 @@ kbd {
     btn.style.display = "inline-flex";
   }
 
+  function nextSection() {
+    if (state.globalSearch && state.search.trim()) return null;
+    const secs = DATA.meta.sections.filter(x => x.s === state.subject);
+    return secs[secs.findIndex(x => x.code === state.section) + 1] || null;
+  }
   function renderQuestions() {
     state.filteredItems = computeFilteredItems();
     const total = state.filteredItems.length;
@@ -2889,9 +2871,16 @@ kbd {
     const moreWrap = document.getElementById("loadMoreWrap");
     if (total > sliceEnd) {
       moreWrap.style.display = "flex";
+      document.getElementById("btnLoadMore").style.display = "";
+      document.getElementById("btnNextSec").style.display = "none";
       document.getElementById("btnLoadMore").textContent = `더 보기 (${total - sliceEnd}문항 남음)`;
     } else {
-      moreWrap.style.display = "none";
+      const nx = nextSection();
+      moreWrap.style.display = nx ? "flex" : "none";
+      document.getElementById("btnLoadMore").style.display = "none";
+      const nb = document.getElementById("btnNextSec");
+      nb.style.display = nx ? "" : "none";
+      if (nx) nb.textContent = `다음 단원: ${nx.title} →`;
     }
   }
 
@@ -3254,6 +3243,12 @@ kbd {
   document.getElementById("btnLoadMore").addEventListener("click", () => {
     state.visibleLimit = Math.max(state.visibleLimit, state.lastSliceEnd || state.visibleLimit) + 60;
     renderQuestions();
+  });
+
+  document.getElementById("btnNextSec").addEventListener("click", () => {
+    const nx = nextSection();
+    const btn = nx && document.querySelector(`.sec-item[data-sec="${nx.code}"]`);
+    if (btn) { btn.click(); window.scrollTo(0, 0); }
   });
 
   // Theme & Font size toggles
@@ -3692,7 +3687,7 @@ kbd {
       regBtn.addEventListener("click", () => {
         wrongs.forEach(w => {
           state.progress[w.id] = "no";
-          if (w.dup_of) state.progress[w.dup_of] = "no";
+          if (w.inherited_from) state.progress[w.inherited_from] = "no";
         });
         saveProgress();
         regBtn.disabled = true;
