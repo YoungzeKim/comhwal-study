@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark" data-font="md">
+<html lang="ko" data-theme="dark" data-fs="2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -136,12 +136,25 @@
   --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.16);
 }
 
-/* Optional comfortable reading scale */
-[data-font="lg"] {
-  --text-sm: 14px;
-  --text-base: 16px;
-  --text-md: 17.5px;
-  --text-lg: 20px;
+/* 글씨 크기 7단계. --read는 읽는 글(문제·보기·해설·요약)의 크기이고 나머지는 여기서 따라간다.
+   7단계는 처음 크기(15px)의 200% (WCAG 1.4.4, 기법 G178) */
+[data-fs="1"] { --read: 14px; }
+[data-fs="2"] { --read: 16px; }
+[data-fs="3"] { --read: 18px; }
+[data-fs="4"] { --read: 20px; }
+[data-fs="5"] { --read: 23px; }
+[data-fs="6"] { --read: 26px; }
+[data-fs="7"] { --read: 30px; }
+[data-fs] {
+  --text-base: var(--read);
+  --text-md: calc(var(--read) * 1.06);
+  --text-lg: calc(var(--read) * 1.15);
+  --text-sm: clamp(13px, calc(var(--read) * 0.86), 20px);
+  --text-xs: clamp(12px, calc(var(--read) * 0.76), 16px);
+}
+/* 이동·조작 막대는 자리가 정해져 있어 크기를 바꾸지 않는다 */
+.topbar, .bottom-nav, .q-bar, .mock-bar, .mobile-toolbar, .font-panel, .toast {
+  --text-xs: 12px; --text-sm: 13px; --text-base: 15px; --text-md: 16px; --text-lg: 18px;
 }
 
 /* =====================================================================
@@ -1076,7 +1089,7 @@ kbd {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: calc(var(--read) * 0.86);
   line-height: 1.55;
   white-space: pre-wrap;
   word-break: break-word;
@@ -1184,7 +1197,7 @@ kbd {
   animation: popIn 180ms var(--ease);
 }
 .opt-num {
-  font-size: 16px;
+  font-size: calc(var(--read) * 1.06);
   font-weight: 800;
   line-height: 1.4;
   flex-shrink: 0;
@@ -1868,7 +1881,6 @@ kbd {
   .q-card.cluster-child::before { left: -11px; }
   .q-card.cluster-child::after { left: -11px; width: 9px; }
   .cluster-toggle-btn { height: 32px; padding: 0 12px; font-size: 12px; }
-  .q-text { font-size: 15.5px; }
   .opt-item {
     min-height: 48px;
     padding: var(--s-3);
@@ -2006,6 +2018,34 @@ kbd {
 .badge-st.mid { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
 .badge-st.no { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
 .q-bar { display: none; }
+.kw-div-title { font-size: min(var(--text-md), 24px); overflow-wrap: anywhere; min-width: 0; }
+.fs-ico { display: inline-flex; align-items: baseline; font-weight: 800; color: var(--text); }
+.fs-ico span:first-child { font-size: 12px; }
+.fs-ico span:last-child { font-size: 19px; }
+.font-panel {
+  position: fixed;
+  top: calc(var(--topbar-h) + var(--s-2));
+  right: var(--s-6);
+  z-index: 70;
+  width: 380px;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+.font-panel[hidden] { display: none; }
+.fp-head { display: flex; align-items: center; gap: var(--s-2); font-size: 16px; }
+.fp-now { color: var(--text-secondary); font-size: 15px; font-variant-numeric: tabular-nums; }
+.fp-head .btn { margin-left: auto; min-height: 44px; padding: 0 var(--s-5); font-size: 15px; }
+.fp-row { display: grid; grid-template-columns: 60px minmax(0, 1fr) 60px; align-items: center; gap: var(--s-3); margin-top: var(--s-3); }
+.fp-step { height: 56px; border-radius: var(--r-md); background: var(--bg-subtle); border: 1px solid var(--border-strong); color: var(--text); font-size: 18px; font-weight: 800; white-space: nowrap; touch-action: manipulation; }
+.fp-step:disabled, .fp-reset:disabled { opacity: 0.35; }
+.fp-slide { position: relative; }
+.fp-slide input { display: block; width: 100%; height: 44px; margin: 0; background: transparent; accent-color: var(--accent-solid); cursor: pointer; }
+.fp-ticks { display: flex; justify-content: space-between; padding: 0 7px; margin-top: -8px; pointer-events: none; }
+.fp-ticks i { width: 2px; height: 8px; border-radius: 1px; background: var(--text-muted); }
+.fp-reset { display: block; min-height: 44px; margin: var(--s-1) auto 0; padding: 0 var(--s-4); font-size: 14px; font-weight: 600; color: var(--accent); }
 .exp-code, code, pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 .weak-chip { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-border); }
 button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -2034,6 +2074,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   .side-subj button { min-height: 44px; border-radius: var(--r-sm); font-size: var(--text-sm); font-weight: 700; color: var(--text-secondary); background: var(--bg-subtle); }
   .side-subj button.active { background: var(--accent-solid); color: #fff; }
 
+  .font-panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; border-radius: var(--r-lg) var(--r-lg) 0 0; border-width: 1px 0 0; padding-bottom: calc(var(--s-3) + env(safe-area-inset-bottom)); }
   body.qbar-on .bottom-nav { display: none; }
   body.qbar-on .q-bar {
     display: block;
@@ -2090,7 +2131,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       <span>풀이 모드</span>
       <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
     </button>
-    <button class="btn btn-icon" id="btnFont" title="글자 크기 전환 (보통 / 크게)" aria-label="글자 크기 전환">가+</button>
+    <button class="btn btn-icon" id="btnFont" title="글씨 크기" aria-label="글씨 크기 조절" aria-expanded="false" aria-controls="fontPanel"><span class="fs-ico" aria-hidden="true"><span>가</span><span>가</span></span></button>
     <button class="btn btn-icon desktop-only" id="btnHelp" title="키보드 단축키 안내" aria-label="단축키 안내">⌨️</button>
     <button class="btn btn-icon" id="btnTheme" title="다크 / 라이트 테마 전환" aria-label="테마 전환">☀️</button>
   </div>
@@ -2232,6 +2273,24 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   <button class="bnav-btn" data-subj="1"><span class="ico">💻</span><span>1과목</span></button>
   <button class="bnav-btn" data-subj="mock"><span class="ico">📝</span><span>모의고사</span></button>
 </nav>
+
+<!-- 글씨 크기: 뒤의 본문이 바로 바뀌는 것을 보면서 고른다 -->
+<div class="font-panel" id="fontPanel" role="dialog" aria-label="글씨 크기 조절" hidden>
+  <div class="fp-head">
+    <strong>글씨 크기</strong>
+    <span class="fp-now" id="fpNow" aria-live="polite"></span>
+    <button type="button" class="btn btn-primary" id="fpClose">완료</button>
+  </div>
+  <div class="fp-row">
+    <button type="button" class="fp-step" id="fpDown" aria-label="글씨 작게"><span style="font-size:15px">가</span>−</button>
+    <div class="fp-slide">
+      <input type="range" id="fpRange" min="1" max="7" step="1" aria-label="문제와 요약의 글씨 크기">
+      <div class="fp-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <button type="button" class="fp-step" id="fpUp" aria-label="글씨 크게"><span style="font-size:22px">가</span>+</button>
+  </div>
+  <button type="button" class="fp-reset" id="fpReset">보통 크기로 되돌리기</button>
+</div>
 
 <!-- 휴대폰: 지금 문제를 표시하는 큰 버튼. 문제를 푸는 동안 과목 이동 막대 자리에 나온다 -->
 <div class="q-bar" id="qBar" role="group" aria-label="지금 보는 문제를 얼마나 이해했는지 표시">
@@ -2496,14 +2555,29 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   (function initPrefs() {
     const theme = localStorage.getItem(THEME_KEY) || "dark";
     applyTheme(theme);
-    const font = localStorage.getItem(FONT_KEY) || "md";
-    document.documentElement.setAttribute("data-font", font);
-    document.getElementById("btnFont").textContent = font === "lg" ? "가-" : "가+";
+    applyFontStep(readFontStep());
     document.getElementById("toggleCompress").setAttribute("aria-pressed", String(state.compress));
     document.querySelectorAll(".subj-tab").forEach(b => b.classList.toggle("active", b.dataset.subj === String(state.subject)));
     document.querySelectorAll(".bnav-btn, #sideSubj button").forEach(b => b.classList.toggle("active", b.dataset.subj === String(state.subject)));
     updateDailyUI();
   })();
+  function readFontStep() {
+    const v = localStorage.getItem(FONT_KEY);
+    if (v === "lg") return 3; // 예전 '크게'
+    const n = parseInt(v, 10);
+    return n >= 1 && n <= 7 ? n : 2;
+  }
+  function applyFontStep(n) {
+    const names = ["작게", "보통", "조금 크게", "크게", "더 크게", "아주 크게", "가장 크게"];
+    document.documentElement.setAttribute("data-fs", String(n));
+    const range = document.getElementById("fpRange");
+    range.value = String(n);
+    range.setAttribute("aria-valuetext", `${names[n - 1]}, 7단계 중 ${n}단계`);
+    document.getElementById("fpNow").textContent = `${names[n - 1]} (${n}/7)`;
+    document.getElementById("fpDown").disabled = n === 1;
+    document.getElementById("fpUp").disabled = n === 7;
+    document.getElementById("fpReset").disabled = n === 2;
+  }
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     document.getElementById("btnTheme").textContent = theme === "dark" ? "☀️" : "🌙";
@@ -3451,12 +3525,38 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     localStorage.setItem(THEME_KEY, next);
     applyTheme(next);
   });
-  document.getElementById("btnFont").addEventListener("click", () => {
-    const next = (document.documentElement.getAttribute("data-font") || "md") === "md" ? "lg" : "md";
-    document.documentElement.setAttribute("data-font", next);
-    localStorage.setItem(FONT_KEY, next);
-    document.getElementById("btnFont").textContent = next === "lg" ? "가-" : "가+";
-    showToast(next === "lg" ? "큰 글씨 모드" : "기본 글씨 모드");
+  // 글씨 크기: 읽던 줄이 제자리에 있게 하면서 바꾼다
+  const fontPanel = document.getElementById("fontPanel");
+  const fontBtn = document.getElementById("btnFont");
+  function toggleFontPanel(open) {
+    fontPanel.hidden = !open;
+    fontBtn.setAttribute("aria-expanded", String(open));
+    if (open) document.getElementById("fpRange").focus({ preventScroll: true });
+    else fontBtn.focus({ preventScroll: true });
+  }
+  function setFontStep(n) {
+    n = Math.max(1, Math.min(7, n));
+    if (n === readFontStep() && document.documentElement.getAttribute("data-fs") === String(n)) return;
+    const y = Math.min(window.innerHeight * 0.3, 240);
+    const hit = document.elementFromPoint(document.getElementById("mainArea").getBoundingClientRect().left + 80, y);
+    const anchor = hit && hit.closest(".q-text, .opt-row, .exp-line, .trap-box, .cs-point, .cs-qa, .cs-lead, .kw-divider, .q-card");
+    const before = anchor && window.scrollY > 0 ? anchor.getBoundingClientRect().top : null;
+    localStorage.setItem(FONT_KEY, String(n));
+    applyFontStep(n);
+    if (before !== null) {
+      lockSpy();
+      window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: "instant" });
+    }
+    updateQBar();
+  }
+  fontBtn.addEventListener("click", () => toggleFontPanel(fontPanel.hidden));
+  document.getElementById("fpClose").addEventListener("click", () => toggleFontPanel(false));
+  document.getElementById("fpDown").addEventListener("click", () => setFontStep(readFontStep() - 1));
+  document.getElementById("fpUp").addEventListener("click", () => setFontStep(readFontStep() + 1));
+  document.getElementById("fpReset").addEventListener("click", () => setFontStep(2));
+  document.getElementById("fpRange").addEventListener("input", e => setFontStep(Number(e.target.value)));
+  document.addEventListener("click", e => {
+    if (!fontPanel.hidden && !e.target.closest("#fontPanel, #btnFont")) toggleFontPanel(false);
   });
 
   // Mobile sidebar & filter toggles
@@ -3574,6 +3674,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     if (e.isComposing) return;
     const tag = (e.target && e.target.tagName || "").toUpperCase();
     if (e.key === "Escape") {
+      if (!fontPanel.hidden) { toggleFontPanel(false); return; }
       if (document.getElementById("imgModal").classList.contains("open")) {
         document.getElementById("imgModal").classList.remove("open"); syncScrollLock(); return;
       }
