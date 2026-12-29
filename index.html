@@ -742,6 +742,16 @@ mark.hl {
   gap: var(--s-2);
 }
 
+.app-info {
+  grid-column: 1 / -1;
+  margin-top: var(--s-1);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+.app-info .ver { font-family: var(--font-mono); }
+
 /* Main Content Area (generous 24px-32px rhythm) */
 .main-area {
   width: 100%;
@@ -2210,6 +2220,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       <button class="btn" id="btnBackup" title="학습 진도 JSON 파일로 저장">💾 백업</button>
       <button class="btn" id="btnRestore" title="저장한 학습 진도 JSON 불러오기">📂 복원</button>
       <input type="file" id="restoreFileInput" accept=".json" style="display:none">
+      <div class="app-info tnum" id="appInfo"></div>
     </div>
   </aside>
 
@@ -2309,7 +2320,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         <span id="mockFlagText">🚩 깃발 0</span>
       </div>
       <div id="mockScoreBoard" style="display:none"></div>
-      <button class="btn omr-toggle-btn" id="btnOmrToggle" aria-expanded="false">📋 OMR 답안표 펼치기 (60문항)</button>
+      <button class="btn omr-toggle-btn" id="btnOmrToggle" aria-expanded="false">📋 OMR 답안표 펼치기</button>
       <div class="omr-grid mobile-omr-collapsed" id="mockOmr"></div>
       <div class="q-list" id="mockQuestions"></div>
     </div>
@@ -2397,8 +2408,8 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 <button class="scroll-top-btn" id="btnScrollTop" title="맨 위로 이동" aria-label="맨 위로 이동">↑</button>
 <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=20261230"></script>
-<script src="summary.js?v=20261230"></script>
+<script src="data.js?v=20261230c"></script>
+<script src="summary.js?v=20261230c"></script>
 <script>
 (function() {
   "use strict";
@@ -2651,6 +2662,19 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   document.getElementById("metaBadge").textContent = DATA.meta.newItems
     ? `기출 ${DATA.meta.pastItems.toLocaleString()} + 2027 예상 ${DATA.meta.newItems}문항`
     : `${DATA.meta.totalItems.toLocaleString()}문항 · 대표 ${DATA.meta.repItems}문항`;
+
+  // 옆 메뉴 맨 아래: 기출 범위, 문항 수, 버전, 최근 고친 날짜
+  (function renderAppInfo() {
+    const el = document.getElementById("appInfo");
+    if (!el) return;
+    const files = DATA.meta.files || [];
+    const years = files.map(f => 2000 + parseInt(f.slice(0, 2), 10)).filter(y => !isNaN(y));
+    const nPub = files.filter(f => f.indexOf("-정") !== -1).length;
+    el.innerHTML =
+      `기출 ${Math.min.apply(null, years)}~${Math.max.apply(null, years)}년 ${files.length}회 · ${DATA.meta.totalItems.toLocaleString()}문항` +
+      `<br>공개 기출 ${nPub}회 · 복원 ${files.length - nPub}회` +
+      `<br><span class="ver">v${esc(DATA.meta.version || "1.0.0")} · ${esc(DATA.meta.builtAt || "")}</span> · ${esc(DATA.meta.std || "")} 출제기준`;
+  })();
 
   function getSubjectSections(subj) {
     return DATA.meta.sections.filter(s => s.s === subj);
@@ -2932,8 +2956,14 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 
     const sameFiles = SAME_FILES[item.inherited_from || item.id] || [];
     const nSame = sameFiles.length;
+    // 회차 이름의 '정'은 문제지가 공개된 정기시험(2018~2020), '상'은 CBT 상시시험을 수험생 기억으로 복원한 것(2021~)
+    const pubFiles = sameFiles.filter(f => f.indexOf("-정") !== -1);
+    const resFiles = sameFiles.filter(f => f.indexOf("-정") === -1);
     const freqBadge = nSame >= 2
-      ? `<span class="badge badge-freq tnum${nSame >= 4 ? " hot" : ""}" title="나온 회차: ${esc(sameFiles.join(", "))}">${nSame >= 4 ? "자주 나옴 · " : ""}같은 문제 ${nSame}번</span>`
+      ? `<span class="badge badge-freq tnum" title="나온 회차: ${esc(sameFiles.join(", "))}">${[
+          pubFiles.length ? "공개 기출 " + pubFiles.length + "번" : "",
+          resFiles.length ? "복원 " + resFiles.length + "번" : ""
+        ].filter(Boolean).join(" · ")}</span>`
       : "";
     // 주제별 묶음 보기에서는 주제 구분선에 '2027 축소'가 이미 있으므로 문항마다 되풀이하지 않는다
     const yk0 = item.y && item.y.k;
@@ -2943,7 +2973,10 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       ? `<div class="y27-box new"><span class="y27-label">2027 신설 범위</span>출제기준에 맞춰 직접 만든 예상문제입니다. 기출이 아닙니다.</div>`
       : (yk ? `<div class="y27-box ${yk}"><span class="y27-label">${yk === "cut" ? "2027 출제기준" : "2027 기준 (Windows 11)"}</span>${fmtExp(item.y.m)}</div>` : "");
     const occLine = nSame >= 2
-      ? `<div class="exp-occ">같은 문제가 나온 회차(${DATA.meta.files.length}회 중 ${nSame}번): ${esc(sameFiles.join(" · "))}</div>`
+      ? `<div class="exp-occ">${[
+          pubFiles.length ? "공개 기출 " + pubFiles.length + "번: " + esc(pubFiles.join(" · ")) : "",
+          resFiles.length ? "복원 " + resFiles.length + "번: " + esc(resFiles.join(" · ")) : ""
+        ].filter(Boolean).join("<br>")}</div>`
       : "";
 
     let expContent = "";
@@ -3837,7 +3870,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     if (!sel.options.length) {
       DATA.meta.files.forEach(f => {
         const opt = document.createElement("option");
-        opt.value = f; opt.textContent = `${f} 회차 (60문항)`;
+        opt.value = f; opt.textContent = `${f} 회차 (${DATA.items.filter(it => it.file === f).length}문항)`;
         sel.appendChild(opt);
       });
       sel.value = state.mockRound;
@@ -3853,7 +3886,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         const collapsed = omr.classList.toggle("mobile-omr-collapsed");
         const btn = document.getElementById("btnOmrToggle");
         btn.setAttribute("aria-expanded", String(!collapsed));
-        btn.textContent = collapsed ? "📋 OMR 답안표 펼치기 (60문항)" : "▲ OMR 답안표 접기";
+        btn.textContent = collapsed ? "📋 OMR 답안표 펼치기" : "▲ OMR 답안표 접기";
       });
     }
     renderMockExam();
@@ -4038,12 +4071,16 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     state.mockSubmitted = true;
     document.getElementById("btnMockSubmit").disabled = true;
 
-    const scores = { 1: 0, 2: 0, 3: 0 };
+    // 과목마다 실제 문항 수로 100점 만점 환산(빠진 문항이 있는 회차는 20문항이 아닐 수 있다)
+    const right = { 1: 0, 2: 0, 3: 0 }, totals = { 1: 0, 2: 0, 3: 0 };
     const wrongs = [];
     items.forEach(it => {
-      if (state.mockAnswers[it.id] === it.ans) scores[it.s] += 5;
+      totals[it.s] += 1;
+      if (state.mockAnswers[it.id] === it.ans) right[it.s] += 1;
       else wrongs.push(it);
     });
+    const scores = {};
+    [1, 2, 3].forEach(s => { scores[s] = totals[s] ? Math.round((right[s] / totals[s]) * 1000) / 10 : 0; });
     const avg = Math.round(((scores[1] + scores[2] + scores[3]) / 3) * 10) / 10;
     const failSubj = [1, 2, 3].some(s => scores[s] < 40);
     const passed = !failSubj && avg >= 60;
