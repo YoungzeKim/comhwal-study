@@ -2017,6 +2017,56 @@ kbd {
 .badge-st.ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
 .badge-st.mid { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
 .badge-st.no { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+/* 2027 출제기준 표시, 같은 문제 횟수 */
+.badge-y { border: 1px solid transparent; }
+.badge-y.w2 { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+.badge-y.w1 { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+.badge-y.cut { background: var(--bg-subtle); color: var(--text-muted); border-color: var(--border-strong); }
+.badge-y.new { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+.badge-freq.hot { border: 1px solid var(--amber-border); }
+.y27-box {
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text-muted);
+  background: var(--bg-card);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--text);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.y27-box.w2 { border-left-color: var(--red-solid); }
+.y27-box.w1 { border-left-color: var(--accent-solid); }
+.y27-box.new { border-left-color: var(--green-solid); }
+.y27-label { display: block; margin-bottom: 2px; font-size: var(--text-xs); font-weight: 800; color: var(--text-secondary); }
+.exp-occ { margin-top: var(--s-3); font-size: var(--text-xs); line-height: 1.6; color: var(--text-muted); word-break: keep-all; }
+.cs-note27 {
+  margin: 0 0 var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--accent-border);
+  border-left: 3px solid var(--accent-solid);
+  background: var(--accent-bg);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--text);
+}
+.cs-note27-label { display: block; font-size: var(--text-sm); font-weight: 800; color: var(--accent); }
+.cs-tag {
+  display: inline-block;
+  margin-left: var(--s-2);
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--border-strong);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.kw-chip.kw-cut { border-style: dashed; color: var(--text-muted); }
 .q-bar { display: none; }
 .kw-div-title { font-size: min(var(--text-md), 24px); overflow-wrap: anywhere; min-width: 0; }
 .fs-ico { display: inline-flex; align-items: baseline; font-weight: 800; color: var(--text); }
@@ -2193,7 +2243,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
             <input type="search" class="search-input" id="searchInput" placeholder="문제, 보기, 해설, -7, 기본키 검색... (단축키 /)">
             <button type="button" class="search-clear" id="btnSearchClear" aria-label="검색어 지우기">✕</button>
           </div>
-          <button class="switch-pill" id="toggleGlobalSearch" aria-pressed="false" title="켜면 현재 섹션뿐 아니라 전 과목 1,860문항에서 검색합니다">
+          <button class="switch-pill" id="toggleGlobalSearch" aria-pressed="false" title="켜면 현재 섹션뿐 아니라 전 과목 전체 문항에서 검색합니다">
             <span>전체 검색</span>
             <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
           </button>
@@ -2347,13 +2397,24 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 <button class="scroll-top-btn" id="btnScrollTop" title="맨 위로 이동" aria-label="맨 위로 이동">↑</button>
 <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=20261228"></script>
-<script src="summary.js?v=20261228"></script>
+<script src="data.js?v=20261230"></script>
+<script src="summary.js?v=20261230"></script>
 <script>
 (function() {
   "use strict";
   const DATA = window.STUDY_DATA;
   const SUMMARY = window.STUDY_SUMMARY || {};
+  const NEW_FILE = "27-예상";   // 2027 신설 범위에 직접 만든 예상문제
+  // 같은 문제가 나온 회차(대표 문항 id → 회차 목록, 최신순)
+  const SAME_FILES = Object.create(null);
+  DATA.items.forEach(it => {
+    if (it.file === NEW_FILE) return;
+    const k = it.inherited_from || it.id;
+    (SAME_FILES[k] = SAME_FILES[k] || []).push(it.file);
+  });
+  Object.keys(SAME_FILES).forEach(k =>
+    SAME_FILES[k].sort((a, b) => DATA.meta.files.indexOf(a) - DATA.meta.files.indexOf(b)));
+  const Y27_LABEL = { w2: "Win11에서 달라짐", w1: "Win11 참고", cut: "2027 축소", "new": "2027 예상문제" };
   if (!DATA || !DATA.items) {
     document.body.innerHTML = "<div style='padding:48px 24px;text-align:center'><h2>data.js를 불러오지 못했습니다.</h2><p style='color:var(--text-muted)'>python scripts/rebuild_dist.py 를 실행한 뒤 다시 열어 주세요.</p></div>";
     return;
@@ -2525,7 +2586,9 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/\n/g, "<br>");
   }
-  function fmtIdLabel(id) { return "[" + id + "번]"; }
+  function fmtIdLabel(id) {
+    return id.indexOf(NEW_FILE + "-") === 0 ? "[2027 예상 " + id.slice(NEW_FILE.length + 1) + "]" : "[" + id + "번]";
+  }
   function fileOrderIndex(file) {
     const idx = DATA.meta.files.indexOf(file);
     return idx === -1 ? 9999 : idx;
@@ -2585,8 +2648,9 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0f14" : "#f3f5f8");
   }
 
-  document.getElementById("metaBadge").textContent =
-    `${DATA.meta.totalItems.toLocaleString()}문항 · 대표 ${DATA.meta.repItems}문항`;
+  document.getElementById("metaBadge").textContent = DATA.meta.newItems
+    ? `기출 ${DATA.meta.pastItems.toLocaleString()} + 2027 예상 ${DATA.meta.newItems}문항`
+    : `${DATA.meta.totalItems.toLocaleString()}문항 · 대표 ${DATA.meta.repItems}문항`;
 
   function getSubjectSections(subj) {
     return DATA.meta.sections.filter(s => s.s === subj);
@@ -2654,12 +2718,12 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     box.style.display = "block";
     const points = cs.items.map((x, n) => `
           <li class="cs-point">
-            <h4 class="cs-point-h"><span class="cs-num">${n + 1}</span><span>${fmtPlain(x.h)}</span></h4>
+            <h4 class="cs-point-h"><span class="cs-num">${n + 1}</span><span>${fmtPlain(x.h)}${x.tag ? `<span class="cs-tag">${esc(x.tag)}</span>` : ""}</span></h4>
             <div class="cs-text">${fmtPlain(x.p)}</div>
             ${x.t ? `<div class="cs-exam"><span class="cs-exam-label">시험에서는</span>${fmtPlain(x.t)}</div>` : ""}
           </li>`).join("");
     const qas = cs.qa.map(x => `
-          <div class="cs-qa"><dt>${fmtPlain(x.q)}</dt><dd class="cs-text">${fmtPlain(x.a)}</dd></div>`).join("");
+          <div class="cs-qa"><dt>${fmtPlain(x.q)}${x.tag ? `<span class="cs-tag">${esc(x.tag)}</span>` : ""}</dt><dd class="cs-text">${fmtPlain(x.a)}</dd></div>`).join("");
     box.innerHTML = `
       <button class="cs-head" id="csToggleBtn" aria-expanded="${state.csOpen}" aria-controls="csBody">
         <div class="cs-head-left">
@@ -2669,6 +2733,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         <span class="cs-chevron">${state.csOpen ? "접기 ▲" : "펼치기 ▼"}</span>
       </button>
       <div class="cs-body ${state.csOpen ? "" : "collapsed"}" id="csBody">
+        ${cs.note27 ? `<div class="cs-note27"><span class="cs-note27-label">2027 개정</span>${fmtPlain(cs.note27)}</div>` : ""}
         <p class="cs-lead">${fmtPlain(cs.lead)}</p>
         <button type="button" class="btn cs-jump" data-cs-jump>바로 문제 풀기 ↓</button>
         <h3 class="cs-h">이것만 알면 됩니다</h3>
@@ -2693,14 +2758,20 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       (!state.compress || it.is_rep)
     );
     const counts = {};
-    baseItems.forEach(it => { counts[it.kw] = (counts[it.kw] || 0) + 1; });
-    const sortedKws = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const cutKw = {};
+    baseItems.forEach(it => {
+      counts[it.kw] = (counts[it.kw] || 0) + 1;
+      const isCut = !!(it.y && it.y.k === "cut");
+      cutKw[it.kw] = (it.kw in cutKw) ? (cutKw[it.kw] && isCut) : isCut;
+    });
+    const sortedKws = Object.entries(counts).sort((a, b) =>
+      ((cutKw[a[0]] ? 1 : 0) - (cutKw[b[0]] ? 1 : 0)) || (b[1] - a[1]));
 
     const bar = document.getElementById("kwBar");
     bar.innerHTML =
       `<button class="kw-chip ${state.kw === "ALL" ? "active" : ""}" data-kw="ALL">전체 (${baseItems.length})</button>` +
       sortedKws.map(([kw, cnt]) =>
-        `<button class="kw-chip ${state.kw === kw ? "active" : ""}" data-kw="${esc(kw)}">${esc(kw)} (${cnt})</button>`
+        `<button class="kw-chip ${state.kw === kw ? "active" : ""} ${cutKw[kw] ? "kw-cut" : ""}" data-kw="${esc(kw)}">${esc(kw)} (${cnt})${cutKw[kw] ? " · 축소" : ""}</button>`
       ).join("");
 
     bar.querySelectorAll(".kw-chip").forEach(btn => {
@@ -2751,9 +2822,12 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       const groups = Array.from(byKw.entries()).map(([kw, arr]) => ({
         kw,
         arr,
-        sumFreq: arr.reduce((acc, x) => acc + (x.freq || 1), 0)
+        sumFreq: arr.reduce((acc, x) => acc + (x.freq || 1), 0),
+        cut: arr.every(x => x.y && x.y.k === "cut") ? 1 : 0,
+        // 직접 만든 예상문제 단원은 출제기준 항목 순서(문항 번호 순)대로 둔다
+        ord: arr[0].file === NEW_FILE ? Math.min.apply(null, arr.map(x => x.num)) : 0
       }));
-      groups.sort((a, b) => (b.sumFreq - a.sumFreq) || (b.arr.length - a.arr.length) || a.kw.localeCompare(b.kw, "ko"));
+      groups.sort((a, b) => (a.cut - b.cut) || (a.ord - b.ord) || (b.sumFreq - a.sumFreq) || (b.arr.length - a.arr.length) || a.kw.localeCompare(b.kw, "ko"));
       const ordered = [];
       let bundleSeq = 0;
       groups.forEach(g => {
@@ -2856,6 +2930,22 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         : `<span class="quiz-feedback no">✕ 오답 (정답 ${CIRCLED[(item.ans || 1) - 1]})</span>`;
     }
 
+    const sameFiles = SAME_FILES[item.inherited_from || item.id] || [];
+    const nSame = sameFiles.length;
+    const freqBadge = nSame >= 2
+      ? `<span class="badge badge-freq tnum${nSame >= 4 ? " hot" : ""}" title="나온 회차: ${esc(sameFiles.join(", "))}">${nSame >= 4 ? "자주 나옴 · " : ""}같은 문제 ${nSame}번</span>`
+      : "";
+    // 주제별 묶음 보기에서는 주제 구분선에 '2027 축소'가 이미 있으므로 문항마다 되풀이하지 않는다
+    const yk0 = item.y && item.y.k;
+    const yk = (yk0 === "cut" && !isDrawer && isClusterMode()) ? "" : yk0;
+    const yBadge = yk ? `<span class="badge badge-y ${yk}">${Y27_LABEL[yk] || "2027"}</span>` : "";
+    const yNote = yk === "new"
+      ? `<div class="y27-box new"><span class="y27-label">2027 신설 범위</span>출제기준에 맞춰 직접 만든 예상문제입니다. 기출이 아닙니다.</div>`
+      : (yk ? `<div class="y27-box ${yk}"><span class="y27-label">${yk === "cut" ? "2027 출제기준" : "2027 기준 (Windows 11)"}</span>${fmtExp(item.y.m)}</div>` : "");
+    const occLine = nSame >= 2
+      ? `<div class="exp-occ">같은 문제가 나온 회차(${DATA.meta.files.length}회 중 ${nSame}번): ${esc(sameFiles.join(" · "))}</div>`
+      : "";
+
     let expContent = "";
     if (!item.has_exp) {
       expContent = `<div class="exp-text" style="color:var(--text-muted)">해설이 아직 등록되지 않았습니다. (정답: ${CIRCLED[(item.ans || 1) - 1]})</div>`;
@@ -2866,6 +2956,8 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
             <div class="exp-sec-title">해설 · 정답 (${CIRCLED[(item.ans || 1) - 1]})</div>
             <div class="exp-text">${fmtExp(item.ans_exp)}</div>
             ${item.trap ? `<div class="trap-box"><span class="trap-label">정리</span>${fmtExp(item.trap)}</div>` : ""}
+            ${yNote}
+            ${occLine}
           </div>
         </div>`;
     }
@@ -2889,6 +2981,8 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         <span class="badge badge-id">${fmtIdLabel(item.id)}</span>
         ${state.globalSearch && state.search.trim() ? `<span class="badge badge-sec">${esc(item.c)}</span>` : ""}
         <span class="badge badge-kw">${esc(item.kw)}</span>
+        ${freqBadge}
+        ${yBadge}
         ${isLastSeen ? `<span class="badge badge-last">📍 최근 본 문제</span>` : ""}
         ${!isDrawer && st ? `<span class="badge badge-st ${st}">${{ ok: "✓ 완벽", mid: "△ 헷갈림", no: "? 모름" }[st]}</span>` : ""}
         ${clusterToggle}
@@ -2975,7 +3069,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         <div class="empty-state">
           <div style="font-size:28px">🔍</div>
           <strong>조건에 맞는 문항이 없습니다.</strong>
-          <span style="font-size:13px;color:var(--text-muted)">${canTryGlobal ? "현재 섹션에 결과가 없습니다. 전 과목 1,860문항에서 바로 찾아볼까요?" : "검색어나 필터 조건을 줄여서 다시 찾아보세요."}</span>
+          <span style="font-size:13px;color:var(--text-muted)">${canTryGlobal ? "현재 섹션에 결과가 없습니다. 전 과목 전체 문항에서 바로 찾아볼까요?" : "검색어나 필터 조건을 줄여서 다시 찾아보세요."}</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px">
             ${canTryGlobal ? `<button class="btn btn-primary" id="btnEmptyGlobal">전 과목에서 검색</button>` : ""}
             <button class="btn ${canTryGlobal ? "" : "btn-primary"}" id="btnEmptyReset">필터 초기화</button>
@@ -3022,6 +3116,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
             <div class="kw-div-left">
               <span class="kw-div-num tnum">${String(g ? g.order : 0).padStart(2, "0")}</span>
               <span class="kw-div-title">${esc(kw)}</span>
+              ${item.y && item.y.k === "cut" ? `<span class="badge badge-y cut">2027 축소</span>` : ""}
               <span class="kw-div-meta tnum">총 ${g ? g.count : 0}문항 · 완벽 ${g ? g.done : 0}/${g ? g.count : 0}</span>
             </div>
             <div class="kw-div-actions">
@@ -3447,7 +3542,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     setPressed("toggleGlobalSearch", state.globalSearch);
     state.focusIdx = 0; state.visibleLimit = 60;
     renderQuestions();
-    showToast(state.globalSearch ? "전 과목 1,860문항에서 검색합니다" : "현재 섹션에서만 검색합니다");
+    showToast(state.globalSearch ? "전 과목 전체 문항에서 검색합니다" : "현재 섹션에서만 검색합니다");
   });
 
   document.getElementById("sortSelect").addEventListener("change", e => {
