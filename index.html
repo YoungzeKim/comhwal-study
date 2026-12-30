@@ -2165,6 +2165,143 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 }
 @media (max-width: 400px) { .topbar .brand-text { display: none; } }
 @media print { .q-bar { display: none !important; } }
+[hidden]{display:none!important}
+.ux-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ux-tools button,#scoreLog summary{min-height:44px;min-width:44px;padding:0 14px;font-size:14px;font-weight:700;color:var(--text-secondary);border-radius:10px;background:var(--bg-subtle);cursor:pointer}
+.ux-tools button:hover,.ux-tools button[aria-pressed=true]{background:var(--accent);color:var(--bg-card)}
+.ux-tools button:focus-visible,summary:focus-visible,.q-img:focus-visible,.tbl-box:focus-visible{outline:3px solid var(--accent)}
+#progressLine,#saveNote{color:var(--text-secondary);font-size:13px;margin-left:auto}
+#scoreLog summary{line-height:44px}
+#scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px;max-height:250px;overflow:auto}
+#scores div{background:var(--bg-card);padding:12px;font-size:14px}
+#studyTools{padding-bottom:10px;border-bottom:1px solid var(--border)}
+#quizBanner,.practice #cheatsheetBox,#oneNav,#questionList .badge-last,#questionList .badge-lead,#questionList .badge-kw{display:none!important}
+#questionList .q-meta{flex-wrap:nowrap;overflow:auto;gap:5px;scrollbar-width:thin;min-width:0;max-width:100%;margin-bottom:8px}
+#questionList .q-meta>*{flex:none;white-space:nowrap;font-size:12px}
+#questionList .q-meta .cluster-toggle-btn{margin-left:auto;min-height:44px}
+#questionList .q-card{overflow-anchor:none}
+#questionList .q-text{margin-top:0}
+#questionList .q-card>div{min-width:0}
+#questionList .kw-divider{padding:10px 14px}
+#questionList .tbl-box,#mockQuestions .tbl-box{cursor:zoom-in}
+#zoomStudy{background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-radius:16px;width:96vw;max-width:1300px;margin:auto;padding:12px}
+#zoomStudy::backdrop{background:#000b}
+#zoomBody{max-height:75dvh;overflow:auto;margin-top:12px}
+#zoomBody img{max-width:none;max-height:none;display:block;cursor:auto}
+#zoomBody pre{width:max-content;max-width:none;white-space:pre;overflow:visible}
+#zoomClose{margin-left:auto}
+body:has(#zoomStudy[open]){overflow:hidden}
+@media screen{
+.solo #questionList .q-card:not(.focused),.solo #questionList .kw-divider,.solo .cluster-toggle-btn,.solo #btnLoadMore{display:none!important}
+.solo #oneNav{display:flex!important;justify-content:center;gap:12px}
+.solo #questionList .q-card{margin:0;width:100%;border-radius:14px}
+.solo #questionList .q-card:before,.solo #questionList .q-card:after{display:none}
+}
+@media(min-width:1200px){
+.split .main-area{max-width:1500px}
+.split #questionList .q-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:20px;align-items:start}
+.split #questionList .exp-box{grid-column:2;grid-row:1;margin:0;position:sticky;top:84px}
+.split #questionList .exp-box.hidden{display:none}
+.split #questionList .exp-grid{grid-template-columns:1fr}
+.split #questionList .card-footer{grid-column:1/-1}
+.split #questionList .q-card:has(.exp-box.hidden):after{content:"답을 선택하거나 해설 보기를 누르세요";position:static;align-self:center;color:var(--text-muted);font-size:14px;grid-column:2;grid-row:1;width:auto;height:auto;background:none;text-align:center}
+}
+@media(max-width:1199px){#split{display:none}}
+@media(max-width:960px){
+#studyTools{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#studyTools button,#examTools button{padding:0 5px;font-size:13px}
+#progressLine{grid-column:1/-1;margin:5px auto 0;font-size:12px}
+#studyView .q-card{padding:12px}
+#questionList .q-meta>*{padding:3px 5px;font-size:11px}
+#questionList .q-meta .badge-child-sim,#questionList .q-meta .badge-child-same{display:none}
+#questionList .q-meta{margin-bottom:4px}
+#questionList .q-text{line-height:1.55;margin-bottom:12px}
+#questionList .opt-item{padding:10px 9px;min-height:48px}
+#questionList .opt-body{line-height:1.55}
+#questionList .opt-row{gap:5px}
+#questionList .kw-divider{padding:7px 10px}
+#questionList .q-card.cluster-child{margin-left:0}
+#btnToggleAllExp,.exp-toggle-btn,.kw-div-actions button,.link-chip{min-height:44px}
+#oneNav{font-size:13px}
+#examTools{gap:5px}
+#saveNote{font-size:12px}
+#mockView .score-board{padding:12px;overflow-wrap:anywhere}
+#mockView .score-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{.ux-tools,#scoreLog{display:none!important}}
+
+.answer-slot{width:36px;display:grid;place-items:center}
+.answer-slot .opt-tag{padding:0 5px;justify-content:center}
+#questionList .opt-item:active{transform:none}
+#questionList .opt-item{transform:none!important}
+#questionList .q-card:has(.answer-slot) .opt-item{opacity:1}
+#questionList .q-meta .badge-st{order:5}
+#questionList .q-meta .badge-y{order:-1}
+#questionList .q-meta .cluster-toggle-btn{font-size:12px;padding-inline:7px}
+#questionList .tbl-box:focus-visible{outline-offset:-3px}
+#questionList .q-card.cluster-child:before,#questionList .q-card.cluster-child:after{pointer-events:none}
+@media(max-width:960px){.answer-slot{width:44px}}
+@media(max-width:360px){#studyTools button{font-size:12px}}
+
+#handPanel{margin:auto auto 0;width:min(100%,560px);padding:18px 12px calc(18px + env(safe-area-inset-bottom));background:var(--bg-elev);color:var(--text);border:0;border-radius:18px 18px 0 0}
+#handPanel::backdrop{background:#0009}
+#handPanel .ux-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#handPanel button{padding:0 4px;min-height:52px}
+#handSide{grid-column:span 2}
+body:has(#handPanel[open]){overflow:hidden}
+@media(max-width:960px){
+.hand-row{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0 auto 4px;max-width:560px}
+.hand-row button{height:44px;min-width:64px;padding:0 10px;border:1px solid var(--border);color:var(--accent);font-weight:700;border-radius:10px;font-size:13px}
+#qbInfo{margin:0 auto 0 4px;text-align:left;white-space:normal;line-height:1.35;font-size:12px}
+#qBar{padding-top:4px}
+#qBar .qb-row button{height:54px}
+body.qbar-on .main-area{padding-bottom:calc(155px + env(safe-area-inset-bottom))}
+body.qbar-on .toast{bottom:calc(128px + env(safe-area-inset-bottom))}
+body.qbar-on .scroll-top-btn{display:none}
+body.right-hand .opt-strike-btn,body.right-hand .answer-slot{order:-1}
+body.right-hand .opt-row{gap:8px!important}
+body.right-hand .opt-strike-btn{align-self:center;height:46px;min-height:44px}
+.mobile-sec-name{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.4;text-align:left}
+.mobile-sec-btn{height:auto;min-height:44px;padding:7px 9px}
+.mobile-filter-btn{height:auto;min-height:44px}
+#questionList .q-meta,#mockQuestions .q-meta{flex-wrap:wrap;overflow:visible}
+#questionList .q-meta .badge-st{display:none}
+#questionList .cluster-child:before,#questionList .cluster-child:after{display:none}
+#questionList .q-meta .badge-y{white-space:normal}
+#questionList .q-card,#mockQuestions .q-card{min-width:0}
+#questionList .q-card{scroll-margin-top:calc(var(--topbar-h) + 8px)}
+#mockQuestions .q-card{scroll-margin-top:calc(var(--topbar-h) + 126px)}
+#mockQuestions .opt-item{padding:10px;gap:6px}
+#mockQuestions .opt-row .opt-tag{white-space:nowrap;padding:0 4px}
+#mockQuestions .opt-row{min-width:0}
+#mockView .omr-grid:not(.mobile-omr-collapsed){grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+#mockView .omr-cell{min-height:44px;width:100%}
+#studyView .q-card,#mockView .q-card{overflow-wrap:anywhere}
+#studyView .exp-box{overflow-wrap:anywhere}
+#studyView .exp-box .exp-grid{grid-template-columns:minmax(0,1fr)}
+#btnRegisterWrongs{white-space:normal;min-height:44px;height:auto!important}
+}
+@media(max-height:500px) and (max-width:960px){.hand-row{display:none}#qBar .qb-row button{height:44px}.qb-ico{display:none}}
+
+.cs-title,.cs-head-left,.sec-title,.kw-div-title{overflow-wrap:anywhere;min-width:0}
+#mockQuestions article{scroll-margin-top:calc(var(--topbar-h) + 130px)}
+#questionList .exp-box,#mockQuestions .opt-body,.q-text,.opt-body{overflow-wrap:anywhere}
+#questionList .q-meta{flex-wrap:wrap}
+#questionList .q-meta .badge-kw{display:inline-flex!important;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:960px){#questionList .q-meta .badge-kw{display:none!important}}
+#mockView .opt-tag{align-self:center}
+#studyView .tbl-box{white-space:pre;overflow:auto}
+#handPanel[open]{position:fixed;inset:auto 0 0}
+#handPanel .ux-tools button:focus-visible{outline-offset:1px}
+@media(hover:none){.ux-tools button:hover:not([aria-pressed=true]){background:var(--bg-subtle);color:var(--text-secondary)}}
+#studyView .q-card .exp-toggle-btn{min-height:44px}
+#mockView .mock-meta-strip{flex-wrap:wrap}
+
+#examEmpty{scroll-margin-top:210px}
+#mockEnd{justify-content:flex-end}
+@media(max-width:480px){#mockEnd button{padding:0 7px;font-size:13px}}
+@media(max-height:500px) and (max-width:960px){.mock-bar{position:static}#mockQuestions article.q-card{scroll-margin-top:68px}}
+
 </style>
 </head>
 <body>
@@ -2237,6 +2374,11 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         <button class="mobile-filter-btn" id="btnFilterToggle" aria-expanded="false">🎛️ 필터</button>
       </div>
 
+      <nav id="studyTools" class="ux-tools" aria-label="학습 방식">
+        <button id="readTab">개념 요약</button><button id="playTab">문제 풀이</button><button id="reviewTab">복습</button>
+        <button id="solo" title="한 문제씩 보기 · 좌우로 밀어 이동">한 문제씩</button><button id="split">해설 나란히</button>
+        <span id="progressLine"></span>
+      </nav>
       <!-- Quiz Mode Helper Banner -->
       <div class="mode-banner" id="quizBanner" style="display:none">
         <span><strong>풀이 모드 켜짐</strong> — 보기를 누르면 바로 채점합니다. 답이 아닌 보기는 오른쪽 <kbd>✕</kbd>로 지워 둘 수 있습니다</span>
@@ -2292,7 +2434,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
           <button class="btn btn-ghost" id="btnToggleAllExp" style="height:30px;font-size:12px">해설 모두 접기</button>
           <span class="kbd-hint desktop-only">
             <span><kbd>/</kbd> 검색</span>
-            <span><kbd>J</kbd>/<kbd>K</kbd> 이동</span>
+            <span><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>1–4</kbd> 답</span>
             <span><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> 체크</span>
             <span><kbd>Space</kbd> 해설</span>
           </span>
@@ -2300,6 +2442,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       </div>
 
       <div class="q-list" id="questionList"></div>
+      <div id="oneNav" class="ux-tools"><button id="onePrev">← 이전</button><span id="oneCount"></span><button id="oneNext">다음 →</button></div>
       <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
         <button class="btn btn-primary" id="btnLoadMore">더 보기</button>
         <button class="btn btn-primary" id="btnNextSec" style="display:none">다음 단원</button>
@@ -2319,15 +2462,37 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         <span id="mockProgressText">응답 0 / 60 · 미응답 60</span>
         <span id="mockFlagText">🚩 깃발 0</span>
       </div>
+      <div class="ux-tools" id="examTools">
+        <button data-exam="all">전체</button><button data-exam="empty">미응답</button><button data-exam="flag">깃발</button>
+        <button id="examResume" hidden>이어 풀기</button><button id="examBack" hidden></button>
+        <small id="saveNote"></small>
+      </div>
+      <details id="scoreLog" hidden><summary>최근 성적 비교</summary><div id="scores"></div></details>
+      <div id="examEmpty" hidden>해당 문제가 없습니다. 전체를 눌러 돌아가세요.</div>
       <div id="mockScoreBoard" style="display:none"></div>
       <button class="btn omr-toggle-btn" id="btnOmrToggle" aria-expanded="false">📋 OMR 답안표 펼치기</button>
       <div class="omr-grid mobile-omr-collapsed" id="mockOmr"></div>
       <div class="q-list" id="mockQuestions"></div>
+      <div id="mockEnd" class="ux-tools">
+        <button id="endAll">전체 보기</button><button id="endEmpty">미응답</button>
+        <button id="endFlag">깃발</button><button id="endTop">시험 상단 ↑</button>
+      </div>
     </div>
   </main>
 </div>
 
 <!-- Mobile Bottom Navigation (4 primary tabs in thumb zone) -->
+<dialog id="handPanel" aria-label="빠른 메뉴">
+  <div class="ux-tools">
+    <button id="handRead">개념 요약</button><button id="handPlay">문제 풀이</button><button id="handReview">복습</button>
+    <button id="handSolo">한 문제씩</button><button id="handSections">단원 이동</button><button id="handMock">모의고사</button>
+    <button id="handSide">취소선 왼쪽</button><button id="handClose">닫기</button>
+  </div>
+</dialog>
+<dialog id="zoomStudy" aria-label="그림과 표 확대">
+  <div class="ux-tools"><button id="zoomOut" aria-label="축소">−</button><span id="zoomLevel"></span><button id="zoomIn" aria-label="확대">＋</button><button id="zoomClose">닫기</button></div>
+  <div id="zoomBody"></div>
+</dialog>
 <nav class="bottom-nav" id="bottomNav" aria-label="모바일 과목 이동">
   <button class="bnav-btn active" data-subj="2"><span class="ico">📊</span><span>2과목</span></button>
   <button class="bnav-btn" data-subj="3"><span class="ico">🗄️</span><span>3과목</span></button>
@@ -2355,7 +2520,9 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 
 <!-- 휴대폰: 지금 문제를 표시하는 큰 버튼. 문제를 푸는 동안 과목 이동 막대 자리에 나온다 -->
 <div class="q-bar" id="qBar" role="group" aria-label="지금 보는 문제를 얼마나 이해했는지 표시">
-  <div class="qb-info" id="qbInfo" aria-live="off"></div>
+  <div class="hand-row"><div class="qb-info" id="qbInfo" aria-live="off"></div>
+    <button id="handExplain">해설 ↓</button><button id="handMenu" aria-haspopup="dialog">빠른 메뉴</button>
+  </div>
   <div class="qb-row">
     <button type="button" class="qb-nav" id="qbPrev" aria-label="이전 문제">‹</button>
     <button type="button" class="qb-st ok" data-qb="ok" aria-pressed="false"><span class="qb-ico" aria-hidden="true">✓</span>완벽</button>
@@ -2673,7 +2840,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     el.innerHTML =
       `기출 ${Math.min.apply(null, years)}~${Math.max.apply(null, years)}년 ${files.length}회 · ${DATA.meta.totalItems.toLocaleString()}문항` +
       `<br>공개 기출 ${nPub}회 · 복원 ${files.length - nPub}회` +
-      `<br><span class="ver">v${esc(DATA.meta.version || "1.0.0")} · ${esc(DATA.meta.builtAt || "")}</span> · ${esc(DATA.meta.std || "")} 출제기준`;
+      `<br><span class="ver">v${esc("2.1.0")} · ${esc(DATA.meta.builtAt || "")}</span> · ${esc(DATA.meta.std || "")} 출제기준`;
   })();
 
   function getSubjectSections(subj) {
@@ -2688,6 +2855,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     let totalBase = 0, totalDone = 0;
     const html = secs.map(sec => {
       const secItems = DATA.items.filter(it => it.c === sec.code && (state.compress ? it.is_rep : true));
+      const weakCount=secItems.filter(it=>["mid","no"].includes(state.progress[it.id])).length;
       const done = secItems.filter(it => state.progress[it.id] === "ok").length;
       const pct = secItems.length ? Math.round((done / secItems.length) * 100) : 0;
       totalBase += secItems.length;
@@ -2700,7 +2868,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
           </div>
           <div class="sec-title" title="${esc(sec.title)}">${esc(sec.title)}</div>
           <div class="prog-bar sm"><div class="prog-fill" style="width:${pct}%"></div></div>
-          <div class="sec-meta tnum"><span>완벽 ${done}/${secItems.length}</span><span>${pct}%</span></div>
+          <div class="sec-meta tnum"><span>완벽 ${done}/${secItems.length}</span><span>복습 ${weakCount} · ${pct}%</span></div>
         </button>`;
     }).join("");
 
@@ -2731,8 +2899,9 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   }
 
   function jumpToQuestions() {
-    const el = document.querySelector("#questionList .kw-divider, #questionList .q-card") || document.getElementById("questionList");
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    lockSpy();
+    const el = document.querySelector("#questionList .q-card.focused") || document.getElementById("questionList");
+    el.scrollIntoView({ behavior: "instant", block: "start" });
   }
   function renderCheatsheet() {
     const cs = SUMMARY[state.section];
@@ -2773,7 +2942,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       saveUiState();
       renderCheatsheet();
     });
-    box.querySelectorAll("[data-cs-jump]").forEach(b => b.addEventListener("click", jumpToQuestions));
+    box.querySelectorAll("[data-cs-jump]").forEach(b => b.addEventListener("click", ()=>stageChange("playTab")));
   }
 
   function renderKwBar() {
@@ -2940,9 +3109,9 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
           <button class="${cls}" data-qid="${item.id}" data-opt="${optNum}" ${showAnswerNow ? "disabled" : ""}>
             <span class="opt-num">${CIRCLED[idx]}</span>
             <span class="opt-body">${hlEsc(txt)}</span>
-            ${tag}
+            ${state.quizMode && !isDrawer ? "" : tag}
           </button>
-          ${strikeBtn}
+          ${state.quizMode && showAnswerNow && !isDrawer ? '<span class="answer-slot">'+tag+'</span>' : strikeBtn}
         </div>`;
     }).join("");
 
@@ -3002,14 +3171,14 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     if (cMeta && cMeta.role === "lead") {
       const isCol = !!state.collapsedBundles[cMeta.bundleKey];
       clusterBadge = `<span class="badge badge-lead tnum">묶음 ${cMeta.bundleNum} · ${item.o ? "첫 문제" : "대표"} · 뒤에 ${cMeta.childCount}개</span>`;
-      clusterToggle = `<button type="button" class="cluster-toggle-btn" data-toggle-bundle="${esc(cMeta.bundleKey)}">${isCol ? `비슷한 문제 펼치기 ▼` : "비슷한 문제 접기 ▲"}</button>`;
+      clusterToggle = `<button type="button" class="cluster-toggle-btn" data-toggle-bundle="${esc(cMeta.bundleKey)}">${isCol ? `유사 ${cMeta.childCount}개 ▼` : `유사 ${cMeta.childCount}개 ▲`}</button>`;
     } else if (cMeta && cMeta.role === "child") {
       const relCls = cMeta.rel === "same" ? "badge-child-same" : (cMeta.stage === 3 ? "badge-child-app" : "badge-child-sim");
       const relLbl = cMeta.rel === "same" ? "같은 문제" : (["비슷한 문제", "거의 같은 문제", "비슷한 문제", "응용 문제"][cMeta.stage] || "비슷한 문제");
       clusterBadge = `<span class="badge ${relCls} tnum">↳ 묶음 ${cMeta.bundleNum} · ${relLbl} ${cMeta.childIdx}/${cMeta.childTotal}</span>`;
     }
     return `
-      <div class="q-meta">
+      <div class="question-side"><div class="q-meta">
         ${clusterBadge}
         <span class="badge badge-id">${fmtIdLabel(item.id)}</span>
         ${state.globalSearch && state.search.trim() ? `<span class="badge badge-sec">${esc(item.c)}</span>` : ""}
@@ -3021,10 +3190,10 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         ${clusterToggle}
       </div>
       <div class="q-text">${hlEsc(item.q)}</div>
-      ${item.tbl ? `<pre class="tbl-box">${esc(item.tbl)}</pre>` : ""}
+      ${item.tbl ? `<pre class="tbl-box" tabindex="0" role="button" title="표 확대">${esc(item.tbl)}</pre>` : ""}
       ${item.img ? `
         <div class="q-img-wrap">
-          <img class="q-img" loading="lazy" src="${esc(item.img)}" data-zoom-src="${esc(item.img)}" alt="문제 첨부 그림">
+          <img class="q-img" role="button" tabindex="0" loading="lazy" src="${esc(item.img)}" data-zoom-src="${esc(item.img)}" alt="문제 첨부 그림">
           <span class="q-img-caption">그림을 누르면 크게 확대됩니다</span>
         </div>` : ""}
       <div class="opt-list">${optHtml}</div>
@@ -3033,7 +3202,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
           <button class="exp-toggle-btn" data-toggle-exp="${item.id}">${isExpOpen ? "▲ 해설 접기" : "▼ 해설 보기"}</button>
           ${quizFeedback}
         </div>` : ""}
-      <div class="exp-box ${isExpOpen ? "" : "hidden"}">${expContent}</div>
+      </div><div class="exp-box ${isExpOpen ? "" : "hidden"}">${expContent}</div>
       <div class="card-footer">
         <div class="links-group"></div>
         <div class="status-btns" role="group" aria-label="이해 상태 체크">
@@ -3070,6 +3239,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   }
 
   function updateWeakChip() {
+    updateStudyTools();
     const btn = document.getElementById("btnWeakOnly");
     const on = state.statusFilter === "weak";
     const n = DATA.items.filter(it => it.c === state.section && (!state.compress || it.is_rep) &&
@@ -3101,8 +3271,8 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       container.innerHTML = `
         <div class="empty-state">
           <div style="font-size:28px">🔍</div>
-          <strong>조건에 맞는 문항이 없습니다.</strong>
-          <span style="font-size:13px;color:var(--text-muted)">${canTryGlobal ? "현재 섹션에 결과가 없습니다. 전 과목 전체 문항에서 바로 찾아볼까요?" : "검색어나 필터 조건을 줄여서 다시 찾아보세요."}</span>
+          <strong>${state.statusFilter==="weak"?"이 단원에 복습할 문제가 없습니다.":"조건에 맞는 문항이 없습니다."}</strong>
+          <span style="font-size:13px;color:var(--text-muted)">${canTryGlobal ? "현재 섹션에 결과가 없습니다. 전 과목 전체 문항에서 바로 찾아볼까요?" : state.statusFilter==="weak"?"풀이 중 헷갈림이나 모름으로 표시하면 이곳에 모입니다.":"검색어나 필터 조건을 줄여서 다시 찾아보세요."}</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px">
             ${canTryGlobal ? `<button class="btn btn-primary" id="btnEmptyGlobal">전 과목에서 검색</button>` : ""}
             <button class="btn ${canTryGlobal ? "" : "btn-primary"}" id="btnEmptyReset">필터 초기화</button>
@@ -3116,11 +3286,15 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       });
       const br = document.getElementById("btnEmptyReset");
       if (br) br.addEventListener("click", resetAllFilters);
-      document.getElementById("loadMoreWrap").style.display = "none";
+      updateQBar(); document.getElementById("loadMoreWrap").style.display = "none";
       return;
     }
 
     if (state.focusIdx >= total) state.focusIdx = 0;
+    if(isItemHiddenByCollapse(state.filteredItems[state.focusIdx])){
+      const visible=state.filteredItems.findIndex(it=>!isItemHiddenByCollapse(it));
+      state.focusIdx=Math.max(0,visible);
+    }
     let sliceEnd = Math.min(state.visibleLimit, total);
     if (clusterOn && sliceEnd < total) {
       while (sliceEnd < total) {
@@ -3221,6 +3395,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   }
 
   function renderAllStudy() {
+    if(document.body.classList.contains("solo")){state.collapsedKws={};state.collapsedBundles={};}
     renderSidebar();
     renderCheatsheet();
     renderKwBar();
@@ -3256,7 +3431,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       if (scroll) {
         lockSpy();
         const tall = next.offsetHeight > window.innerHeight - 200;
-        next.scrollIntoView({ behavior: "smooth", block: tall || isPhone() ? "start" : "center" });
+        next.scrollIntoView({behavior:"instant",block:"start"});
       }
     }
     updateQBar();
@@ -3269,15 +3444,20 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   function lockSpy() { spyLock = Date.now() + ("onscrollend" in window ? 6000 : 1500); }
   function isPhone() { return phoneMq.matches; }
   function updateQBar() {
+    byId("oneCount").textContent=state.filteredItems.length?(state.focusIdx+1)+" / "+state.filteredItems.length:"0 / 0";
+    byId("onePrev").disabled=!state.focusIdx;
+    byId("oneNext").disabled=state.focusIdx>=state.filteredItems.length-1;
     const item = state.subject !== "mock" ? state.filteredItems[state.focusIdx] : null;
     const listEl = document.getElementById("questionList");
     const line = spyLine();
-    const on = !!item && isPhone() && listEl.getBoundingClientRect().top < line;
+    const on = !!item && isPhone() && !isItemHiddenByCollapse(item) && listEl.getBoundingClientRect().top < line;
     document.body.classList.toggle("qbar-on", on);
     if (!on) return;
     const st = state.progress[item.id] || "";
     document.getElementById("qbInfo").textContent =
-      `${state.filteredItems.length}문제 중 ${state.focusIdx + 1}번째 · ${st ? "다시 누르면 표시 지움" : "누르면 다음 문제로"}`;
+      `${state.focusIdx+1} / ${state.filteredItems.length} · ${st?"재선택 해제":"체크 후 이동"}`;
+    const active=listEl.querySelector(".focused .exp-box:not(.hidden)");
+    byId("handExplain").textContent=active&&active.getBoundingClientRect().top<130?"문제 ↑":"해설 ↓";
     document.querySelectorAll("#qBar [data-qb]").forEach(b => {
       b.setAttribute("aria-pressed", String(b.dataset.qb === st));
     });
@@ -3286,9 +3466,10 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
   function spyLine() { return Math.min(window.innerHeight * 0.4, 280); }
   function spyCurrent() {
     spyQueued = false;
-    if (state.subject === "mock" || !isPhone()) return;
-    if (Date.now() > spyLock) {
-      const el = document.elementFromPoint(window.innerWidth / 2, spyLine());
+    if (state.subject === "mock" || hand.open || zoom.open) return;
+    if (Date.now() > spyLock && !document.body.classList.contains("solo")) {
+      const rect=qListEl.getBoundingClientRect();
+      const el = document.elementFromPoint(rect.left+rect.width/2, spyLine());
       const card = el && el.closest("#questionList .q-card");
       if (card && Number(card.dataset.idx) !== state.focusIdx) { setFocus(Number(card.dataset.idx), false); return; }
     }
@@ -3353,6 +3534,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     if (state.drawerStack.length && state.drawerStack[state.drawerStack.length - 1] === qid) {
       renderDrawerCurrent();
     }
+    updateQBar();
     if (autoNext) {
       showToast(cleared ? "체크 해제 → 다음 문제" : `${labels[val]} · 다음 문제`);
       setFocus(state.focusIdx + 1, true);
@@ -3442,6 +3624,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     }
     const optBtn = e.target.closest(".opt-item.clickable");
     if (optBtn && !isDrawer) {
+      const y=optBtn.parentElement.getBoundingClientRect().top;
       const qid = optBtn.dataset.qid;
       const picked = parseInt(optBtn.dataset.opt, 10);
       state.quizAnswers[qid] = picked;
@@ -3450,6 +3633,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       const item = DATA.itemsById[qid];
       haptic(item && picked === item.ans ? 10 : [15, 25, 15]);
       refreshSingleCard(qid);
+      anchorChoice(qid,picked,y);
       return;
     }
     if (!isDrawer) {
@@ -3482,6 +3666,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 
   // Shared subject switching (syncs desktop top tabs + mobile bottom nav)
   function switchSubject(val) {
+    persistExam();
     document.body.classList.remove("qbar-on");
     document.querySelectorAll(".subj-tab").forEach(b => b.classList.toggle("active", b.dataset.subj === String(val)));
     document.querySelectorAll(".bnav-btn, #sideSubj button").forEach(b => b.classList.toggle("active", b.dataset.subj === String(val)));
@@ -3534,7 +3719,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     renderQuestions();
     if (inView && cur()) {
       lockSpy();
-      const want = Math.max(before.top, document.querySelector(".topbar").offsetHeight + 12);
+      const want = before.top;
       window.scrollBy({ top: cur().getBoundingClientRect().top - want, behavior: "instant" });
     }
   }
@@ -3548,7 +3733,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     const expAllBtn = document.getElementById("btnToggleAllExp");
     if (expAllBtn) expAllBtn.style.display = on ? "none" : "";
     renderKeepingPlace();
-    showToast(on ? "풀이 모드 켜짐 (정답 숨김)" : "해설 보기 모드");
+    updateStudyTools();
   }
   document.getElementById("quizModeToggle").addEventListener("click", () => setQuizMode(!state.quizMode));
   document.getElementById("btnExitQuiz").addEventListener("click", () => setQuizMode(false));
@@ -3799,7 +3984,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 
   // Keyboard shortcuts (IME-safe)
   document.addEventListener("keydown", e => {
-    if (e.isComposing) return;
+    if (e.isComposing||e.ctrlKey||e.altKey||e.metaKey) return;
     const tag = (e.target && e.target.tagName || "").toUpperCase();
     if (e.key === "Escape") {
       if (!fontPanel.hidden) { toggleFontPanel(false); return; }
@@ -3820,6 +4005,8 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     }
 
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if(document.querySelector("#helpModal.open,#imgModal.open,#sidebar.mobile-open,#drawer.open"))return;
+    if(e.code==="Space" && tag==="BUTTON" && e.target.matches(":focus-visible"))return;
     if (e.key === "/" && state.subject !== "mock") {
       e.preventDefault();
       const fp = document.getElementById("filterPanel");
@@ -3829,7 +4016,17 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
       return;
     }
 
-    if (state.subject === "mock") return;
+    if (state.subject === "mock") {
+      const cards=[...mockQEl.querySelectorAll("article:not([hidden])")];
+      const index=cards.findIndex(c=>c.getBoundingClientRect().bottom>Math.max(215,innerHeight*.35));
+      if(index<0)return;
+      if(/^[1-4]$/.test(e.key)&&!state.mockSubmitted){
+        e.preventDefault();cards[index].querySelector('[data-mock-opt="'+e.key+'"]')?.click();
+      }else if(["ArrowLeft","ArrowRight"].includes(e.key)){
+        e.preventDefault();cards[index+(e.key==="ArrowRight"?1:-1)]?.scrollIntoView({block:"start"});
+      }
+      return;
+    }
     if (document.getElementById("drawer").classList.contains("open")) return;
     if (!state.filteredItems.length) return;
 
@@ -3837,9 +4034,9 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     const curItem = state.filteredItems[state.focusIdx];
     const curVisible = !!(curItem && !isItemHiddenByCollapse(curItem));
 
-    if (k === "j" || e.key === "ArrowDown") {
+    if (k === "j" || e.key === "ArrowDown" || e.key === "ArrowRight") {
       e.preventDefault(); setFocus(state.focusIdx + 1, true);
-    } else if (k === "k" || e.key === "ArrowUp") {
+    } else if (k === "k" || e.key === "ArrowUp" || e.key === "ArrowLeft") {
       e.preventDefault(); setFocus(state.focusIdx - 1, true);
     } else if (k === "q" && curVisible) {
       e.preventDefault(); setStatus(curItem.id, "ok", true);
@@ -3856,15 +4053,132 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     } else if (state.quizMode && ["1", "2", "3", "4"].includes(e.key) && curVisible && !state.quizAnswers[curItem.id]) {
       e.preventDefault();
       const picked = parseInt(e.key, 10);
+      const y=document.querySelector("#questionList .focused [data-opt='"+picked+"']")?.getBoundingClientRect().top;
       state.quizAnswers[curItem.id] = picked;
       state.expOverrides[curItem.id] = true;
       markLastSeen(curItem.id);
       haptic(picked === curItem.ans ? 10 : [15, 25, 15]);
       refreshSingleCard(curItem.id);
+      anchorChoice(curItem.id,picked,y);
     }
   });
+  function anchorChoice(id,n,y){
+    const choice=byId("questionList").querySelector('[data-qid="'+CSS.escape(id)+'"][data-opt="'+n+'"]');
+    if(!choice||!Number.isFinite(y))return;
+    const dy=choice.parentElement.getBoundingClientRect().top-y;
+    if(Math.abs(dy)>0.5)window.scrollBy({top:dy,behavior:"instant"});
+  }
 
   // ==================== MOCK EXAM (Incremental Updates + Flags + Strikeout) ====================
+  const byId = id => document.getElementById(id);
+  const examKey = () => "cw.exam.3." + state.mockRound + (retryIds ? ".retry" : "");
+  let retryIds = null, examFilter = "all", examReady = false;
+  const historyKey = "cw.scores.3";
+  function persistExam() {
+    if (!examReady || state.subject !== "mock") return;
+    const snapshot = {
+      answers: state.mockAnswers, flags: state.mockFlags, strikes: state.mockStrikes,
+      seconds: state.mockSeconds, submitted: state.mockSubmitted, retryIds,
+      paused: !state.mockRunning, position: state.examPosition
+    };
+    try {
+      localStorage.setItem(examKey(), JSON.stringify(snapshot));
+      saveJSON("cw.lastExam", {round:state.mockRound, retry:!!retryIds});
+      byId("saveNote").textContent = "이 브라우저에 저장됨";
+    } catch {
+      byId("saveNote").textContent = "저장 실패 · 브라우저 저장 공간 확인";
+    }
+  }
+  window.addEventListener("pagehide", persistExam);
+  document.addEventListener("visibilitychange", () => { if(document.hidden) persistExam(); });
+  function loadExam(round, retry=false, fresh=null) {
+    examReady = false;
+    stopMockTimer();
+    state.mockRound = round;
+    byId("mockRoundSelect").value = round;
+    retryIds = retry ? [] : null;
+    const saved = fresh ? {} : loadJSON(examKey(), {});
+    retryIds = fresh || saved.retryIds || null;
+    state.mockAnswers = saved.answers || {};
+    state.mockFlags = saved.flags || {};
+    state.mockStrikes = saved.strikes || {};
+    state.mockSeconds = saved.seconds ?? (retryIds ? retryIds.length * 60 : 3600);
+    state.mockSubmitted = !!saved.submitted;
+    byId("btnTimerToggle").textContent=state.mockSubmitted?"채점 완료":"▶ 재개";
+    state.examPosition = saved.position || null;
+    examFilter = "all";
+    byId("mockScoreBoard").style.display = "none";
+    byId("btnMockSubmit").disabled = state.mockSubmitted;
+    byId("btnTimerToggle").disabled = state.mockSubmitted;
+    byId("examBack").hidden = !retryIds;
+    byId("examResume").hidden = !state.examPosition || state.mockSubmitted;
+    byId("examResume").textContent=state.examPosition+"번 이어 풀기";
+    byId("examBack").textContent = "오답 연습 중 · 원래 성적 보기";
+    updateTimerDisplay();
+    examReady = true;
+    if (state.mockSubmitted) submitMockExam(true,true);
+    else {
+      renderMockExam();
+      if (!saved.paused) startMockTimer();
+    }
+    persistExam();
+    showHistory();
+  }
+  function showHistory() {
+    const records = loadJSON(historyKey,[]);
+    byId("scoreLog").hidden = !records.length;
+    byId("scores").innerHTML = records.map(r =>
+      '<div><b>'+esc(r.round)+'</b> · '+esc(r.date)+' · 평균 '+Number(r.avg)+'점<br>1과목 '+Number(r.scores[1])+' · 2과목 '+Number(r.scores[2])+' · 3과목 '+Number(r.scores[3])+'</div>').join("");
+  }
+  function filterExam() {
+    const items = getMockItems();
+    let count = 0;
+    for(const it of items) {
+      const show = examFilter==="all" || (examFilter==="flag" ? state.mockFlags[it.id] : !state.mockAnswers[it.id]);
+      byId("mock-q-"+it.num).hidden = !show;
+      if(show) count++;
+    }
+    document.querySelectorAll("[data-exam]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.exam===examFilter)));
+    byId("examEmpty").hidden = count>0;
+  }
+  document.querySelectorAll("[data-exam]").forEach(b=>b.onclick=()=>{examFilter=b.dataset.exam;filterExam()});
+  byId("examBack").onclick=()=>{persistExam();loadExam(state.mockRound)};
+  byId("examResume").onclick=()=>{
+    examFilter="all";filterExam();
+    byId("mock-q-"+state.examPosition)?.scrollIntoView({block:"start"});
+  };
+  function addAnalysis(sb, wrongs, scores, avg, restoring) {
+    const records=loadJSON(historyKey,[]);
+    const prev=records.find(r=>r.round===state.mockRound);
+    if (!retryIds && !restoring) {
+      records.unshift({round:state.mockRound,date:new Date().toLocaleString("ko-KR"),avg,scores});
+      saveJSON(historyKey,records.slice(0,100));
+    }
+    if (retryIds) {
+      sb.querySelector(".score-board").className="score-board";
+      sb.querySelector("h3").parentElement.textContent="오답 연습 · "+(retryIds.length-wrongs.length)+" / "+retryIds.length+" 정답";
+      sb.querySelector(".score-cards").remove();
+    }
+    const counts=new Map();
+    for(const it of wrongs) counts.set(it.c,(counts.get(it.c)||0)+1);
+    const topics=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([code,n])=>{
+      const title=DATA.meta.sections.find(s=>s.code===code)?.title || code;
+      return '<li>'+esc(title)+' · '+n+'개</li>';
+    }).join("");
+    const delta=prev&&!retryIds&&!restoring ? '같은 회차 직전 평균 '+prev.avg+'점 → '+avg+'점' : '';
+    sb.querySelector(".score-board").insertAdjacentHTML("beforeend",
+      '<div>'+esc(delta)+(topics?'<h4>오답이 많은 단원 · 미응답 포함</h4><ol>'+topics+'</ol><button class="btn btn-primary" id="retryWrong">오답 '+wrongs.length+'개 다시 풀기</button>':'')+'</div>');
+    if(wrongs.length) byId("retryWrong").onclick=()=>{
+      const ids=wrongs.map(it=>it.id);
+      const old=loadJSON("cw.exam.3."+state.mockRound+".retry",null);
+      if(!retryIds && old && !old.submitted && JSON.stringify(old.retryIds)===JSON.stringify(ids)) loadExam(state.mockRound,true);
+      else loadExam(state.mockRound,true,ids);
+      window.scrollTo(0,0);
+    };
+    showHistory();
+    persistExam();
+  }
+
   function initMockView() {
     const sel = document.getElementById("mockRoundSelect");
     if (!sel.options.length) {
@@ -3874,10 +4188,10 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         sel.appendChild(opt);
       });
       sel.value = state.mockRound;
-      sel.addEventListener("change", () => { state.mockRound = sel.value; resetMockExam(); });
+      sel.addEventListener("change", () => { persistExam(); loadExam(sel.value); });
       document.getElementById("btnTimerToggle").addEventListener("click", () => {
         if (state.mockSubmitted) return;
-        if (state.mockRunning) stopMockTimer(); else startMockTimer();
+        if (state.mockRunning) stopMockTimer(); else startMockTimer(); persistExam();
       });
       document.getElementById("btnMockReset").addEventListener("click", resetMockExam);
       document.getElementById("btnMockSubmit").addEventListener("click", () => submitMockExam(false));
@@ -3889,11 +4203,11 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         btn.textContent = collapsed ? "📋 OMR 답안표 펼치기" : "▲ OMR 답안표 접기";
       });
     }
-    renderMockExam();
-    if (!state.mockSubmitted && !state.mockRunning) startMockTimer();
+    const last=loadJSON("cw.lastExam",{});
+    loadExam(DATA.meta.files.includes(last.round)?last.round:state.mockRound,!!last.retry);
   }
   function getMockItems() {
-    return DATA.items.filter(it => it.file === state.mockRound).sort((a, b) => a.num - b.num);
+    return DATA.items.filter(it => it.file === state.mockRound && (!retryIds || retryIds.includes(it.id))).sort((a, b) => a.num - b.num);
   }
   function updateTimerDisplay() {
     const m = Math.floor(state.mockSeconds / 60);
@@ -3906,9 +4220,14 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     stopMockTimer();
     state.mockRunning = true;
     document.getElementById("btnTimerToggle").textContent = "⏸ 일시정지";
+    const deadline=Date.now()+state.mockSeconds*1000;
     state.mockTimerId = setInterval(() => {
-      if (state.mockSeconds > 0) { state.mockSeconds--; updateTimerDisplay(); }
-      else { stopMockTimer(); if (!state.mockSubmitted) submitMockExam(true); }
+      if(state.mockSeconds>0){
+        state.mockSeconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+        updateTimerDisplay();
+        if(state.mockSeconds%5===0) persistExam();
+      }
+      if(state.mockSeconds<=0) { stopMockTimer(); if (!state.mockSubmitted) submitMockExam(true); }
     }, 1000);
   }
   function stopMockTimer() {
@@ -3918,17 +4237,20 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     if (btn) btn.textContent = "▶ 재개";
   }
   function resetMockExam() {
+    if(!confirm("현재 "+(retryIds?"오답 연습":"회차")+"의 답안, 깃발, 남은 시간을 초기화할까요? 연결된 오답 연습도 초기화되고 성적 기록은 유지됩니다.")) return;
     stopMockTimer();
+    if(!retryIds)try{localStorage.removeItem(examKey()+".retry")}catch{}
+    state.examPosition=null; examFilter="all"; byId("examResume").hidden=true; byId("btnTimerToggle").disabled=false;
     state.mockAnswers = {};
     state.mockStrikes = {};
     state.mockFlags = {};
     state.mockSubmitted = false;
-    state.mockSeconds = 3600;
+    state.mockSeconds = retryIds ? retryIds.length * 60 : 3600;
     updateTimerDisplay();
     document.getElementById("mockScoreBoard").style.display = "none";
     document.getElementById("btnMockSubmit").disabled = false;
     renderMockExam();
-    startMockTimer();
+    startMockTimer(); persistExam();
   }
   function updateMockMetaStrip(items) {
     const total = items.length;
@@ -3978,8 +4300,8 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         ${!state.mockSubmitted ? `<button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-mock-flag="${it.id}" aria-pressed="${isFlagged}">🚩 ${isFlagged ? "다시 보기" : "깃발"}</button>` : ""}
       </div>
       <div class="q-text">${esc(it.q)}</div>
-      ${it.tbl ? `<pre class="tbl-box">${esc(it.tbl)}</pre>` : ""}
-      ${it.img ? `<div class="q-img-wrap"><img class="q-img" loading="lazy" src="${esc(it.img)}" data-zoom-src="${esc(it.img)}" alt="문제 첨부 그림"><span class="q-img-caption">그림을 누르면 크게 확대됩니다</span></div>` : ""}
+      ${it.tbl ? `<pre class="tbl-box" tabindex="0" role="button" title="표 확대">${esc(it.tbl)}</pre>` : ""}
+      ${it.img ? `<div class="q-img-wrap"><img class="q-img" role="button" tabindex="0" loading="lazy" src="${esc(it.img)}" data-zoom-src="${esc(it.img)}" alt="문제 첨부 그림"><span class="q-img-caption">그림을 누르면 크게 확대됩니다</span></div>` : ""}
       <div class="opt-list">${optHtml}</div>
       ${expBtn}`;
   }
@@ -3987,13 +4309,26 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     const it = DATA.itemsById[qid];
     if (!it) return;
     const card = document.getElementById("mock-q-" + it.num);
+    const selected=state.mockAnswers[qid];
+    const before=card?.querySelector('[data-mock-opt="'+selected+'"]')?.parentElement.getBoundingClientRect().top;
     if (card) card.innerHTML = buildMockCardInner(it);
+    if(selected&&Number.isFinite(before)){
+      const after=card.querySelector('[data-mock-opt="'+selected+'"]').parentElement.getBoundingClientRect().top;
+      if(Math.abs(after-before)>0.5)window.scrollBy({top:after-before,behavior:"instant"});
+    }
     const cell = document.querySelector(`#mockOmr .omr-cell[data-jump="${it.num}"]`);
     if (cell) {
       cell.classList.toggle("answered", !!state.mockAnswers[qid] && !state.mockSubmitted);
       cell.classList.toggle("flagged", !!state.mockFlags[qid]);
     }
+    state.examPosition=it.num;
     updateMockMetaStrip(getMockItems());
+    persistExam();
+    if(examFilter!=="all") {
+      const y=card.getBoundingClientRect().top;
+      filterExam();
+      if(card.hidden && y<170)window.scrollBy({top:y-170,behavior:"instant"});
+    }
   }
   function renderMockExam() {
     const items = getMockItems();
@@ -4008,6 +4343,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     }).join("");
     omrEl.querySelectorAll(".omr-cell").forEach(btn => {
       btn.addEventListener("click", () => {
+        examFilter="all"; filterExam();
         const target = document.getElementById("mock-q-" + btn.dataset.jump);
         if (target) target.scrollIntoView({ behavior: "smooth", block: isPhone() ? "start" : "center" });
       });
@@ -4015,7 +4351,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 
     const qEl = document.getElementById("mockQuestions");
     qEl.innerHTML = items.map(it => `<article class="q-card" id="mock-q-${it.num}">${buildMockCardInner(it)}</article>`).join("");
-    updateMockMetaStrip(items);
+    updateMockMetaStrip(items); filterExam();
   }
   const mockQEl = document.getElementById("mockQuestions");
   mockQEl.addEventListener("click", e => {
@@ -4061,14 +4397,16 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
     updateMockSingleQuestion(optBtn.dataset.mockQid);
   });
 
-  function submitMockExam(force) {
+  function submitMockExam(force,restoring=false) {
+    if(state.mockSubmitted&&!restoring)return;
     const items = getMockItems();
     const unanswered = items.filter(it => !state.mockAnswers[it.id]).length;
     if (!force && unanswered > 0) {
       if (!confirm(`미응답 문항이 ${unanswered}개 있습니다. 그대로 채점할까요?`)) return;
     }
     stopMockTimer();
-    state.mockSubmitted = true;
+    examFilter="all"; byId("btnTimerToggle").disabled=true; byId("examResume").hidden=true;
+    state.mockSubmitted = true; byId("btnTimerToggle").textContent="채점 완료";
     document.getElementById("btnMockSubmit").disabled = true;
 
     // 과목마다 실제 문항 수로 100점 만점 환산(빠진 문항이 있는 회차는 20문항이 아닐 수 있다)
@@ -4127,11 +4465,155 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
         showToast(`오답 ${wrongs.length}문항을 '모름' 목록에 저장했습니다`);
       });
     }
+    addAnalysis(sb,wrongs,scores,avg,restoring);
     renderMockExam();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function updateStudyTools() {
+    const items=DATA.items.filter(it=>it.c===state.section && (!state.compress||it.is_rep));
+    const count=st=>items.filter(it=>state.progress[it.id]===st).length;
+    const ok=count("ok"), mid=count("mid"), no=count("no");
+    byId("progressLine").textContent="완벽 "+ok+" · 헷갈림 "+mid+" · 모름 "+no+" · 미확인 "+(items.length-ok-mid-no);
+    byId("reviewTab").textContent="복습 "+(mid+no);
+    const stage=state.statusFilter==="weak"?"reviewTab":state.quizMode?"playTab":"readTab";
+    for(const id of ["readTab","playTab","reviewTab"]) byId(id).setAttribute("aria-pressed",String(id===stage));
+    document.body.classList.toggle("practice",stage!=="readTab");
+    byId("solo").setAttribute("aria-pressed",String(document.body.classList.contains("solo")));
+    byId("split").setAttribute("aria-pressed",String(document.body.classList.contains("split")));
+  }
+  function stageChange(id) {
+    if(id==="reviewTab") {
+      for(const it of DATA.items) if(it.c===state.section&&["mid","no"].includes(state.progress[it.id])){
+        delete state.quizAnswers[it.id];delete state.expOverrides[it.id];
+        for(let i=1;i<=4;i++) delete state.strikeouts[it.id+":"+i];
+      }
+    }
+    state.collapsedKws={}; state.collapsedBundles={};
+    state.csOpen=true;
+    resetAllFilters();
+    if(id==="reviewTab") document.querySelector('[data-st="weak"]').click();
+    if(state.quizMode!==(id!=="readTab")) setQuizMode(id!=="readTab");
+    renderCheatsheet();
+    saveUiState();
+    updateStudyTools();
+    if(id==="readTab") window.scrollTo({top:0,behavior:"instant"});
+    else if(!state.filteredItems.length) byId("questionList").scrollIntoView({block:"center",behavior:"instant"});
+    else jumpToQuestions();
+  }
+  for(const id of ["readTab","playTab","reviewTab"]) byId(id).onclick=()=>stageChange(id);
+  for(const id of ["solo","split"]) {
+    document.body.classList.toggle(id,loadJSON("cw."+id,false));
+    byId(id).onclick=()=>{
+      const on=document.body.classList.toggle(id);
+      saveJSON("cw."+id,on);
+      if(id==="solo" && on) {
+        state.collapsedKws={}; state.collapsedBundles={}; renderQuestions();
+        if(!state.quizMode) setQuizMode(true);
+      }
+      updateStudyTools();
+      setFocus(state.focusIdx,true);
+    };
+  }
+  byId("onePrev").onclick=()=>setFocus(state.focusIdx-1,true);
+  byId("oneNext").onclick=goNextQuestion;
+  function syncMenu(){
+    byId("sidebar").inert=isPhone()&&!byId("sidebar").classList.contains("mobile-open");
+    byId("drawer").inert=!byId("drawer").classList.contains("open");
+  }
+  for(const id of ["sidebar","drawer"]) new MutationObserver(syncMenu).observe(byId(id),{attributes:true,attributeFilter:["class"]});
+  phoneMq.addEventListener("change",syncMenu);
+  syncMenu();
+  let startTouch;
+  qListEl.addEventListener("touchstart",e=>{
+    startTouch=e.touches.length===1&&!e.target.closest("pre,img,.q-meta")?e.touches[0]:null;
+  },{passive:true});
+  qListEl.addEventListener("touchend",e=>{
+    if(!startTouch||!document.body.classList.contains("solo"))return;
+    const dx=e.changedTouches[0].clientX-startTouch.clientX,dy=e.changedTouches[0].clientY-startTouch.clientY;
+    startTouch=null;
+    if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)) dx<0?goNextQuestion():setFocus(state.focusIdx-1,true);
+  },{passive:true});
+  const zoom=byId("zoomStudy");
+  function zoomContent(el){
+    const copy=el.cloneNode(true);
+    copy.removeAttribute("data-zoom-src");
+    copy.removeAttribute("role"); copy.removeAttribute("tabindex");
+    byId("zoomBody").replaceChildren(copy);
+    let size=1;
+    function resize(delta){
+      size=Math.max(0.5,Math.min(4,size+delta));
+      if(copy.tagName==="IMG")copy.style.width=(size*100)+"%";
+      else copy.style.fontSize=(size*20)+"px";
+      byId("zoomLevel").textContent=Math.round(size*100)+"%";
+    }
+    byId("zoomIn").onclick=()=>resize(.25);
+    byId("zoomOut").onclick=()=>resize(-.25);
+    zoom.showModal(); resize(0);
+    byId("zoomBody").scrollTo(0,0);
+  }
+  byId("zoomClose").onclick=()=>zoom.close();
+  document.addEventListener("click",e=>{
+    const el=e.target.closest(".q-card img.q-img,.q-card pre.tbl-box,#drawerBody img.q-img,#drawerBody pre.tbl-box");
+    if(el&&!zoom.open){e.stopPropagation();zoomContent(el)}
+  },true);
+  document.addEventListener("keydown",e=>{
+    if(zoom.open||hand.open){e.stopImmediatePropagation();return}
+    if((e.key==="Enter"||e.key===" ")&&e.target.matches("img.q-img,pre.tbl-box")){
+      e.stopImmediatePropagation();e.preventDefault();zoomContent(e.target);
+    }
+  },true);
+  for(const parent of ["subjectTabs","sideSubj","bottomNav"]){
+    const el=byId(parent)||document.querySelector(".bottom-nav");
+    el.prepend(el.querySelector('[data-subj="1"]'));
+  }
+
+  for(const [id,mode] of [["endAll","all"],["endEmpty","empty"],["endFlag","flag"]]){
+    byId(id).onclick=()=>{
+      examFilter=mode;filterExam();
+      const target=mockQEl.querySelector("article:not([hidden])")||byId("examEmpty");
+      target.scrollIntoView({block:"start",behavior:"instant"});
+    };
+  }
+  byId("endTop").onclick=()=>window.scrollTo({top:0,behavior:"instant"});
+  const hand=byId("handPanel");
+  function setHand(right){
+    document.body.classList.toggle("right-hand",right);
+    byId("handSide").textContent=right?"취소선 위치 · 왼쪽":"취소선 위치 · 오른쪽";
+  }
+  setHand(loadJSON("cw.right",true));
+  byId("handSide").onclick=()=>{
+    const right=!document.body.classList.contains("right-hand");
+    setHand(right);saveJSON("cw.right",right);
+  };
+  byId("handMenu").onclick=()=>hand.showModal();
+  const quickActions={
+    handRead:()=>stageChange("readTab"),handPlay:()=>stageChange("playTab"),
+    handReview:()=>stageChange("reviewTab"),handSolo:()=>byId("solo").click(),
+    handSections:openMobileSidebar,handMock:()=>switchSubject("mock"),handClose:()=>{}
+  };
+  for(const [id,action] of Object.entries(quickActions)) byId(id).onclick=()=>{hand.close();action()};
+  byId("handExplain").onclick=()=>{
+    const card=qListEl.querySelector(".focused");
+    if(!card)return;
+    const exp=card.querySelector(".exp-box");
+    if(!exp.classList.contains("hidden")&&exp.getBoundingClientRect().top<130){
+      lockSpy();card.scrollIntoView({block:"start",behavior:"instant"});return;
+    }
+    if(exp.classList.contains("hidden"))card.querySelector(".exp-toggle-btn").click();
+    const box=card.querySelector(".exp-box");
+    lockSpy();
+    window.scrollBy({top:box.getBoundingClientRect().top-byId("quizModeToggle").closest(".topbar").offsetHeight-12,behavior:"instant"});
+  };
+
   // Initial render
+  if(![1,2,3].includes(savedMeta.subject)){
+    state.subject=1;
+    state.section=getSubjectSections(1)[0].code;
+  }
+  document.querySelectorAll(".subj-tab,.bnav-btn,#sideSubj button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.subj===String(state.subject));
+  });
   renderAllStudy();
 })();
 </script>
